@@ -12,7 +12,7 @@ Interactive course materials for **WIX1002 Fundamentals of Programming** at the 
 
 ## Available materials
 
-The website currently contains materials for **Weeks 1–8** in all three sections, with two exceptions that have notice pages: Week 6 has no tutorial or lab because it is the **release of the Viva 1 questions**, and Week 8 has no lecture because it is the **online mid-semester test**. Weeks 9–14 have availability pages and are marked **Coming soon**. The homepage's **NEW** banners currently highlight the **Week 7 Lecture**, **Tutorial 5**, and **Lab 5**.
+The website currently contains materials for **Weeks 1–8** in all three sections, with two exceptions that have notice pages: Week 6 has no tutorial or lab because it is the **release of the Viva 1 questions**, and Week 8 has no lecture because it is the **online mid-semester test**. Weeks 9–14 have availability pages and are marked **Coming soon**. The homepage's **NEW** banners currently highlight **Week 8**: the **Online Mid-Semester Test** notice (in place of a lecture), **Tutorial 6**, and **Lab 6**.
 
 | Teaching week | Lecture | Tutorial | Lab |
 | --- | --- | --- | --- |

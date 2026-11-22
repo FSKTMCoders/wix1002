@@ -64,7 +64,7 @@ Update the [README materials table](../README.md#available-materials) and curren
 
 ## Manage NEW banners separately
 
-The homepage currently highlights the **Week 7 Lecture**, **Tutorial 5**, and **Lab 5** as NEW; the Week 8 release deliberately left these highlights unchanged. NEW banners are an editorial choice, separate from whether a page is available. Publishing or correcting material should retain the current highlights unless the release update also calls for moving them.
+The homepage currently highlights **Week 8** as NEW: the lecture card is a NEW **Online Mid-Semester Test** notice linking to `lectures/week8/` (there is no Week 8 lecture), alongside **Tutorial 6** and **Lab 6**. The highlights were moved in a separate update after the Week 8 release. NEW banners are an editorial choice, separate from whether a page is available. Publishing or correcting material should retain the current highlights unless the release update also calls for moving them.
 
 When moving a highlight, update the corresponding featured card in root `index.html`: its link, displayed week or worksheet number, heading, description, and call to action. The current featured cards use `.available` and `.new-release`; retain the reduced-motion treatment for the animation. Check all three cards rather than assuming their labels share the same number.
 
