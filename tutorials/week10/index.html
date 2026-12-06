@@ -1,1 +1,480 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="WIX1002 Week 10 tutorials materials."><title>Week 10 Tutorials · WIX1002</title><link rel="stylesheet" href="../../assets/course.css"></head><body><header><div class="topbar"><a href="../../" aria-label="WIX1002 course home"><img class="logo" src="https://portal.um.edu.my/frontpage-umportal/assets/images/img-logo-UM-new.webp" alt="Universiti Malaya"></a><span class="courselabel">WIX1002 · TUTORIALS</span><nav class="topnav" aria-label="Course navigation"><a href="../../lectures/">Lectures</a><a href="../../labs/">Labs</a><a href="../../tutorials/" aria-current="page">Tutorials</a></nav></div></header><main><div class="placeholder"><div class="eyebrow">WIX1002 · TUTORIALS · WEEK 10</div><h1>Tutorial materials<br><span>coming soon</span></h1><p>Week 10 tutorials materials have not been released yet.</p><div class="actions"><a class="open" href="../">All weekly tutorials</a><a class="secondary" href="../../">Course home</a></div></div></main><footer><span>Faculty Of Computer Science and Information Technology<br>Universiti Malaya</span><span>WIX1002 · Fundamentals of Programming</span></footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 10 · Tutorial 7 · File Input and Output · WIX1002</title><meta name="description" content="WIX1002 Week 10 Tutorial 7 for JDK 27: ten random integers written to and read from a text file and a binary file, the largest and the average, four file statements to correct, and a sentence converted to 8-bit ASCII binary in a text file and back, with interactive file views and Java models."><style>
+:root{--ink:#18304b;--navy:#092b58;--blue:#175db0;--teal:#087f83;--gold:#efbd44;--paper:#f5f8fc;--line:#d7e3ee;--muted:#51657b}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;font:18px/1.65 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}a{color:var(--blue)}button,input{font:inherit}button,a.button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ecad27;outline-offset:4px}header{height:82px;background:white;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 30px;border-bottom:1px solid var(--line);gap:20px}.brand{display:flex;align-items:center;gap:20px}.brand img{width:188px;height:55px;object-fit:contain}.brand small{font-size:13px;line-height:1.45;color:var(--muted);border-left:1px solid var(--line);padding-left:20px}.tools{display:flex;gap:8px;align-items:center}.secondary{background:white;border:1px solid #b7cce0;color:var(--navy);border-radius:8px;padding:8px 15px;font-size:14px}.button{background:var(--navy);color:white;border:0;border-radius:8px;padding:11px 20px;display:inline-block;text-decoration:none;font-size:16px}.progress{height:3px;background:var(--gold);position:fixed;top:81px;left:0;z-index:30;width:0}.layout{display:grid;grid-template-columns:275px minmax(0,1fr);max-width:1600px;margin:auto}aside{position:sticky;top:85px;height:calc(100vh - 85px);overflow:auto;padding:26px 20px 40px;border-right:1px solid var(--line)}aside h3{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin:0 12px 16px}nav a{display:flex;gap:12px;padding:10px 12px;font-size:13px;line-height:1.4;color:var(--muted);text-decoration:none;border-radius:7px}nav a span{font-weight:700;color:#899aaf}nav a:hover,nav a.active{background:#e5eef9;color:var(--navy)}main{min-width:0;padding:34px 45px 80px}.lesson{background:white;border:1px solid var(--line);border-radius:16px;padding:44px;margin-bottom:32px;box-shadow:0 4px 14px #15375504;scroll-margin-top:100px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:3px;color:var(--teal)}.eyebrow span{color:#8b9eb3}h2{font-size:clamp(30px,3vw,46px);line-height:1.2;letter-spacing:-1.2px;color:var(--navy);margin:14px 0 18px}h3{font-size:21px;line-height:1.35;color:var(--navy);margin:16px 0 10px}p{margin:12px 0}.lead{font-size:21px;line-height:1.55;color:var(--muted);margin-bottom:28px}.accent{color:var(--teal)}.instructor{font-size:22px;font-weight:650}.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}.bigidea{font-size:26px;line-height:1.4;margin:28px 0}.heroart{padding:35px;background:#edf5fb;border-radius:20px;text-align:center}.orbit{border:1px solid #b8cce0;border-radius:10px;background:white;padding:14px;font-size:18px;font-weight:600}.orbit.dark{color:white;background:var(--navy);border:0}.linkline{width:2px;height:25px;background:var(--teal);margin:auto}.heroart p{font-size:14px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}.cards article{border-top:3px solid var(--teal);padding:8px 19px 18px;background:#f4f8fc;border-radius:0 0 9px 9px}.cards p{margin-bottom:0}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin:22px 0}.split>div{min-width:0}.callout{border-left:4px solid var(--teal);background:#eaf7f5;border-radius:0 8px 8px 0;padding:18px 22px;margin:24px 0}.activity{border:1px solid #eed58e;background:#fff9e8;padding:20px 24px;border-radius:10px;margin:24px 0}.activity>b{color:#80601a}.note,.source{font-size:14px;color:var(--muted);margin:20px 0}.note{padding-top:15px;border-top:1px solid var(--line)}pre{background:#102943;color:#e4f2ff;border-radius:10px;padding:22px;overflow:auto;font:15px/1.8 Consolas,"Courier New",monospace;tab-size:4;margin:15px 0}code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:#eaf0f7;padding:2px 5px;border-radius:4px;color:#164880}pre code{background:none;padding:0;color:inherit;font-size:inherit}.tablewrap{overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:16px;text-align:left}th{background:#edf3fa;color:var(--navy);font-size:13px;letter-spacing:.3px}th,td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600}details{border:1px solid var(--line);border-radius:8px;margin:15px 0;background:#fbfdff}summary{cursor:pointer;font-weight:600;padding:15px 19px;color:var(--navy)}details>div,details>p,details>pre{margin:0;padding:0 20px 20px}details>pre{margin:10px 20px 20px;padding:16px}ul,ol{padding-left:24px}li{padding-left:5px;margin:8px 0}.steps{list-style:none;counter-reset:step;padding:0}.steps li{counter-increment:step;position:relative;border-bottom:1px solid var(--line);padding:16px 0 16px 58px;margin:0}.steps li::before{content:counter(step);position:absolute;left:0;top:18px;width:34px;height:34px;border-radius:50%;background:#e7f1fb;color:var(--blue);font-weight:700;text-align:center;line-height:34px}.steps p{margin:5px 0}.ipo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.ipo article{background:#edf4fb;padding:22px;border-radius:12px}.ipo article:nth-child(2){background:#e9f7f4}.ipo article:nth-child(3){background:#fff6da}.ipo span{font-size:12px;letter-spacing:2px;font-weight:700}.ipo label{display:block;font-size:14px}.ipo input{width:100%;border:1px solid #b9cddd;border-radius:6px;padding:10px;background:white}.result{font-size:23px;font-weight:700;color:var(--navy);display:block;margin-top:20px;overflow-wrap:anywhere}.symbols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;text-align:center;font-size:14px}.symbols svg{width:100%;height:90px;fill:#edf4fb;stroke:#175db0;stroke-width:2}.symbols p{margin:5px 0}.flowchart{width:100%;max-height:650px;background:#f7faff;border-radius:12px;padding:10px}.flowchart rect,.flowchart g path{fill:#e4f1fa;stroke:#244f80;stroke-width:2}.flowchart g:has(path) path{fill:#edf8f1}.flowchart text{font:17px "Segoe UI",sans-serif;fill:#18304b}.flowchart .arrow{fill:none;stroke:#244f80;stroke-width:2}.tint{background:#eef4fa;padding:20px;border-radius:10px}.quizitem{padding:24px 0;border-bottom:1px solid var(--line)}.quizitem h3{font-size:19px}.answers{display:grid;gap:8px}.answers button{text-align:left;background:white;border:1px solid #bfd2e4;border-radius:7px;padding:12px 16px;color:var(--ink);font-size:16px}.answers button.selected{border:2px solid var(--blue);background:#eef5ff}.feedback{font-size:16px;padding:12px 0}.correct{color:#076d50}.incorrect{color:#8c431c}.bottomnav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);padding:10px 30px;display:none;align-items:center;justify-content:center;gap:22px;z-index:30}.bottomnav span{font-size:14px;color:var(--muted)}body.teach .layout{display:block;max-width:1250px}body.teach aside{display:none}body.teach main{padding:26px 35px 95px}body.teach .lesson{display:none;margin:0;min-height:calc(100vh - 215px)}body.teach .lesson.current{display:block}body.teach .bottomnav{display:flex}body.teach h2{font-size:42px}footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 50px}#menuButton{display:none}
+@media(max-width:1100px){.layout{grid-template-columns:230px minmax(0,1fr)}main{padding:25px}.lesson{padding:30px}.three,.ipo{grid-template-columns:1fr}.three pre{font-size:14px}.hero{grid-template-columns:1fr}.heroart{display:none}.symbols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){body{font-size:17px}header{padding:10px 15px;height:76px}.brand img{width:145px;height:48px}.brand small{display:none}.tools{gap:5px}.secondary{padding:7px 9px;font-size:12px}.progress{top:75px}#menuButton{display:block}.layout{display:block}aside{display:none;position:fixed;top:76px;left:0;background:white;z-index:19;width:min(340px,90vw);height:calc(100vh - 76px)}body.menu-open aside{display:block}main{padding:18px 12px 50px}.lesson{padding:24px 19px;border-radius:10px}.cards,.split{grid-template-columns:1fr;gap:16px}h2,body.teach h2{font-size:31px}.lead{font-size:19px}.symbols{grid-template-columns:repeat(2,1fr)}body.teach main{padding:18px 12px 90px}.bottomnav{padding:10px}pre{font-size:13px;padding:16px}th,td{padding:12px;font-size:14px}.instructor{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,aside,.tools,.progress,.bottomnav,footer,.button,.secondary{display:none!important}.layout{display:block}main{padding:0}.lesson,body.teach .lesson{display:block!important;min-height:0;border:0;box-shadow:none;padding:16px 0;margin:0 0 30px;break-inside:auto}h2{font-size:27px}.lead{font-size:17px}body{background:white;font-size:13px}pre{white-space:pre-wrap;background:#f0f4f9;color:#162c43;font-size:11px}h2,h3,summary{break-after:avoid}tr,pre,.cards article,.activity{break-inside:avoid}.flowchart{max-height:430px}details>div,details>p{display:block}.heroart{display:none}table{font-size:12px}.quizitem{break-inside:avoid}}
+
+/* Larger lecture typography and explicit form contrast. */
+:root{color-scheme:light}body{font-size:22px;line-height:1.65}.layout{max-width:1800px;grid-template-columns:270px minmax(0,1fr)}main{padding:32px}.lesson{padding:40px}h2,body.teach h2{font-size:clamp(38px,3.5vw,54px)}h3{font-size:26px}.lead{font-size:26px}.instructor{font-size:27px}.bigidea{font-size:31px}.eyebrow{font-size:15px}nav a{font-size:16px}nav a span{font-size:14px}.note,.source{font-size:18px}.brand small{font-size:15px}.secondary{font-size:16px}.button{font-size:20px}.bottomnav span{font-size:18px}pre{font-size:19px;line-height:1.8}table{font-size:20px}th{font-size:17px}.symbols{font-size:19px}.symbols svg{height:110px}.result{font-size:30px}.ipo label{font-size:19px}.ipo span{font-size:16px}.quizitem h3{font-size:24px}.answers button,.feedback{font-size:21px}.orbit{font-size:23px}.heroart p{font-size:18px}.flowchart text{font-size:20px}body.teach .layout{max-width:1600px}.three{grid-template-columns:1fr}.three article{display:grid;grid-template-columns:1fr 1.5fr;column-gap:25px}.three article h3{grid-column:1;grid-row:1}.three article p{grid-column:1;grid-row:2}.three article pre{grid-column:2;grid-row:1 / span 3;font-size:19px;white-space:pre-wrap}.ipo input,.circlelab input{color:#092b58!important;-webkit-text-fill-color:#092b58!important;caret-color:#092b58;opacity:1;color-scheme:light;background:#fff!important;border:2px solid #829fbc;border-radius:8px;font:700 27px/1.4 "Segoe UI",Arial,sans-serif;width:100%;min-height:64px;padding:12px 16px}.ipo input::selection,.circlelab input::selection{background:#cfe5ff;color:#092b58}input:focus-visible{outline:3px solid #e4af29;outline-offset:3px}#screenStatus:not(:empty){position:fixed;top:90px;right:25px;max-width:420px;background:#fff7df;border:1px solid #e3c471;padding:15px;z-index:100;font-size:18px;border-radius:8px}.newvisual{background:#f3f8fe;border:1px solid #cbdced;border-radius:15px;padding:26px;margin:28px 0 34px}.newvisual>svg{display:block;width:100%;height:auto}.newvisual figcaption{font-size:18px;color:#4d647c;margin-top:20px;line-height:1.6}.vtitle{font:700 23px "Segoe UI",Arial,sans-serif;fill:#092b58}.vsub{font:20px "Segoe UI",Arial,sans-serif;fill:#3d5872}.visualkicker,.languagevisual span,.javajourney span,.aiworkflow span,.formularesult span{font-size:15px;color:#087f83;letter-spacing:1.3px;font-weight:700;display:block;margin-bottom:10px}.languagevisual,.javajourney,.aiworkflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.languagevisual>div,.javajourney>div,.aiworkflow>div{padding:20px;background:#fff;border:1px solid #cfdeee;border-radius:10px;min-width:0}.languagevisual strong,.javajourney strong,.aiworkflow strong{display:block;font-size:25px;color:#092b58;margin-bottom:15px}.languagevisual code,.javajourney code{display:block;overflow-wrap:anywhere;font-size:18px;margin-bottom:15px}.languagevisual p,.aiworkflow p{font-size:20px}.languagevisual figcaption{grid-column:1 / -1}.binary{font:23px Consolas,monospace;letter-spacing:2px;color:#175db0;padding:8px;background:#eef5fd}.javajourney small{font-size:19px;display:block;color:#4d647c}.javajourney small code{display:inline;font-size:inherit}.platforms{margin:20px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px;font-size:20px}.platforms span{padding:8px 20px;border:1px solid #aac6e1;border-radius:6px;background:#fff}.selectionlab,.circlelab{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.selectionlab figcaption,.circlelab figcaption{grid-column:1 / -1}.selectionlab label,.circlelab label{font-size:22px;font-weight:600;display:block}.selectionlab input{width:100%;margin:22px 0 4px;accent-color:#175db0;min-height:25px}.rangelabels{display:flex;justify-content:space-between;font-size:18px}.decisionoutput{border-left:4px solid #087f83;padding:20px;background:#e2f5ee;border-radius:0 12px 12px 0}.decisionoutput strong{display:block;font-size:27px;margin:15px 0}.decisionoutput p{font-size:20px}.classframe{padding:22px;border:3px solid #175db0;border-radius:12px;color:#175db0}.methodframe{padding:20px;border:3px solid #087f83;border-radius:10px;margin-top:18px;color:#087f83}.statementframe{padding:18px;border-left:5px solid #bb870b;background:#fff6d9;color:#18304b;margin-top:18px}.statementframe code{font-size:22px;overflow-wrap:anywhere}.statementframe p{font-size:20px}.feedbackstrip{background:#e1f2ed;border-left:5px solid #087f83;padding:18px;margin-top:20px;font-size:21px}.circlelab svg{width:100%;height:auto}.formularesult{padding:18px;background:white;border-radius:9px;margin-top:18px;border:1px solid #cbdced}.formularesult output{font-size:28px;font-weight:700;color:#092b58}#circleFeedback{font-size:19px}.heroart{display:block}
+@media(max-width:1200px){.languagevisual,.javajourney,.aiworkflow{grid-template-columns:1fr}.languagevisual figcaption{grid-column:1}.newvisual>svg{min-width:650px}.newvisual:has(>svg){overflow-x:auto}.ipo{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.heroart{padding:20px}.newvisual .vsub{font-size:21px}.symbols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){body{font-size:20px}header{height:auto;min-height:112px;flex-wrap:wrap;padding:10px 14px;gap:9px}.brand{width:100%}.brand img{width:165px;height:45px}.tools{width:100%;justify-content:space-between}.secondary{font-size:13px;padding:7px 9px}.progress{top:111px}aside{top:112px;height:calc(100vh - 112px)}html{scroll-padding-top:128px}.lesson{scroll-margin-top:128px;padding:25px 20px}main{padding:16px 12px}.lead{font-size:23px}h2,body.teach h2{font-size:36px}h3{font-size:25px}.instructor{font-size:23px}.bigidea{font-size:26px}pre{font-size:17px}.note,.source{font-size:17px}th,td{font-size:18px;padding:12px}.selectionlab,.circlelab{grid-template-columns:1fr}.selectionlab figcaption,.circlelab figcaption{grid-column:1}.three article{display:block}.three article pre{font-size:17px}.newvisual{padding:18px;margin:25px 0}.statementframe code{font-size:17px}.classframe,.methodframe{padding:15px}.heroart p{font-size:18px}.symbols{font-size:17px;grid-template-columns:repeat(2,1fr)}.button{font-size:18px}body.teach main{padding-bottom:100px}.bottomnav span{font-size:16px}}
+@media print{.newvisual{break-inside:avoid;padding:15px;margin:16px 0}.newvisual>svg{min-width:0;max-height:240px}.newvisual figcaption{font-size:11px}.languagevisual,.javajourney,.aiworkflow{grid-template-columns:repeat(3,1fr)}.languagevisual strong,.javajourney strong,.aiworkflow strong{font-size:16px}.newvisual p,.newvisual small{font-size:12px}.newvisual span,.languagevisual code,.javajourney code{font-size:10px}body{font-size:13px}h2,body.teach h2{font-size:27px}h3{font-size:18px}.lead{font-size:17px}table,th,td{font-size:12px}pre,.three article pre{font-size:11px}.note{font-size:11px}.circlelab{grid-template-columns:1fr 1fr}.formularesult output{font-size:18px}.ipo input,.circlelab input{font-size:18px;min-height:40px}#screenStatus{display:none}}
+.facultyname{font-size:25px;line-height:1.55;color:var(--navy);margin:0 0 25px}.facultyname strong{font-weight:700;display:inline-block;margin-top:8px}@media(max-width:760px){.facultyname{font-size:22px}}@media print{.facultyname{font-size:17px}}.coursehome{display:inline-block;color:#087f83;font-size:20px;font-weight:650;text-decoration:none;margin:0 0 22px;padding:8px 0}body.teach .coursehome{font-size:18px;margin-bottom:8px}@media print{.coursehome{display:none}}
+input[type=number],select{color:#092b58;background:#fff;border:2px solid #829fbc;border-radius:8px;font:700 25px/1.4 Arial;padding:12px;width:100%;max-width:340px;display:block;margin:12px 0}input[type=checkbox]{width:23px;height:23px;accent-color:#087f83;vertical-align:middle;margin-right:8px}label{font-size:22px;display:block}.controls{display:flex;flex-wrap:wrap;gap:25px}.trace{display:grid;gap:10px;margin:20px 0}.trace div{padding:12px 16px;border-left:4px solid #9fb3c9;background:#e9f0f7;font-size:21px}.trace div.taken{border-color:#087f83;background:#e2f4ee}.trace div.skipped{opacity:.65}.prompt{border:1px solid #cbdced;background:#f0f6fd;border-radius:12px;padding:25px}.download{margin-bottom:15px}pre{tab-size:4}.heroart .cards{font-size:20px}body.teach .lesson{height:auto} @media print{details{break-inside:auto}.download{display:none}.trace{display:block}}@media(max-width:760px){header{height:125px;display:grid;grid-template-columns:1fr;gap:4px;padding:8px 15px}.brand img{height:45px}.tools{display:flex;justify-content:flex-start;gap:5px}.tools .secondary{font-size:12px;padding:7px 8px}.progress{top:124px}aside{top:125px;height:calc(100vh - 125px)}.lesson{scroll-margin-top:140px}html{scroll-padding-top:140px}.controls{display:block}.controls label{margin:10px 0}.trace div{font-size:18px}label{font-size:20px}}
+@media print{body{font-size:13px}.lead{font-size:17px}h2,body.teach h2{font-size:27px}h3{font-size:18px}pre{font-size:11px}th,td{font-size:12px}.eyebrow,.note,.source{font-size:11px}.newvisual{padding:12px}.result{font-size:17px}.trace div{font-size:13px}.facultyname,.instructor{font-size:17px}input[type=number],select{font-size:15px}.cards{display:block}.cards article{margin-bottom:12px}}
+
+textarea{display:block;width:100%;border:2px solid #829fbc;border-radius:8px;background:#fff;color:#092b58;font:19px/1.6 Consolas,monospace;padding:15px;resize:vertical;margin:12px 0}input[type=number]{color:#092b58;background:white}.complete{padding:15px;background:#eaf7f5;border-radius:8px;margin-top:25px;font-size:19px}.feedback{min-height:40px}.typefeedback{font-size:17px;display:block;margin-top:10px}.flow svg{display:block;max-width:650px;margin:auto}.lesson>label{margin-top:25px}.tools a{color:#092b58;text-decoration:none}.resourcebar{display:flex;gap:12px;flex-wrap:wrap}.resourcebar .secondary{display:inline-block;text-decoration:none}.storage-note{font-size:17px;color:#51657b}#saveStatus:not(:empty){padding:12px;color:#8c431c}.counter{font-size:25px;font-weight:700}.note-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.note-grid{grid-template-columns:1fr}.tools a{font-size:12px}.tools{flex-wrap:wrap}header{height:140px}aside{top:140px;height:calc(100vh - 140px)}.progress{top:139px}.lesson{scroll-margin-top:150px}th,td{font-size:16px}select{font-size:17px;max-width:200px}}@media print{textarea,.complete,.storage-note,.resourcebar,button{display:none}.flow{break-inside:avoid}header{display:none!important}}
+input[type=text]{color:#092b58;background:#fff;border:2px solid #829fbc;border-radius:8px;font:700 25px/1.4 Arial;padding:12px;width:100%;max-width:340px;display:block;margin:12px 0}.controls input[type=number]{max-width:200px}.controls select{max-width:200px}#q3Explorer pre{min-height:60px}#q3Explorer h3{margin-top:0}.numbertiles div.picked{background:#e2f4ee;border-color:#087f83}.dice div{font-size:44px;line-height:1.1;text-align:center}.dice div:last-child{font-size:30px}#commissionRows tr.band td{background:#e2f4ee}#circlePlot{max-width:420px;margin:auto}.split .newvisual>svg{min-width:0}@media(max-width:760px){input[type=text]{font-size:19px}.dice div{font-size:34px}}@media print{input[type=text]{font-size:15px}}
+
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}.tiles span{min-width:58px;text-align:center;border:2px solid #b7cce0;border-radius:7px;background:#fff;padding:6px 6px 4px;font:700 21px/1.3 Consolas,"Courier New",monospace;color:#092b58}.tiles span small{display:block;font:600 14px/1.3 "Segoe UI",Arial,sans-serif;color:#51657b}.tiles span.hit{background:#e2f4ee;border-color:#087f83}table.matrix{width:auto;margin:10px 0}table.matrix td{font:700 21px Consolas,monospace;text-align:right;padding:8px 16px;border:1px solid #d7e3ee;background:#fff}p code,li code,td code{overflow-wrap:anywhere}
+@media(max-width:760px){.tiles span{min-width:44px;font-size:17px}table.matrix td{font-size:16px;padding:6px 9px}}
+@media print{.tiles span{font-size:12px;min-width:28px;padding:2px}table.matrix td{font-size:12px;padding:3px 6px}}
+.choicebar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.choicebar button.selected{border:2px solid var(--blue);background:#eef5ff;color:var(--navy);font-weight:600}.tiles span.changed{background:#fff1d0;border-color:#bb870b}.tiles span.bad{background:#fde6e1;border-color:#b5432a;border-style:dashed}.tiles span.null{color:#8b9eb3;font-size:17px}.tiles.bits span{min-width:66px}table.matrix td.changed{background:#fff1d0;border-color:#bb870b}.trace div.bad{border-color:#b5432a;background:#fde6e1}.vars{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.vars span{background:#fff;border:1px solid #b7cce0;border-radius:7px;padding:5px 12px;font:700 19px Consolas,"Courier New",monospace;color:#092b58}.predictgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:12px 0}.predictgrid label{font:600 19px Consolas,"Courier New",monospace}.predictgrid input[type=number]{max-width:none}.memrows{display:grid;gap:10px;margin:16px 0}.memrows>div{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:700 19px Consolas,"Courier New",monospace;color:#092b58}.memrows .tiles{margin:0}.memrows .nullref{color:#8c431c;background:#fde6e1;border:2px dashed #b5432a;border-radius:7px;padding:4px 10px}.memrows .okref{color:#076d50}#q3Line,#declCode{white-space:pre-wrap}
+@media(max-width:760px){.predictgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.choicebar button{font-size:14px}.tiles.bits span{min-width:44px}.memrows>div,.vars span{font-size:16px}}
+@media print{.choicebar{display:none}.tiles.bits span{min-width:28px}.memrows>div,.vars span{font-size:11px}.predictgrid label{font-size:11px}}
+#q1gTiles span{min-width:210px}#q1hSeen span{min-width:64px;font-size:16px}.memrows>div>span:first-child{min-width:300px}@media(max-width:760px){#q1gTiles span{min-width:140px}.memrows>div>span:first-child{min-width:0}#q1hSeen span{min-width:52px;font-size:13px}}
+.say{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid #087f83;background:#e2f4ee;font-size:19px;line-height:1.5;color:#123}.say:empty{display:none}
+pre.console{background:#102943;color:#e4f2ff;font:18px/1.5 Consolas,"Courier New",monospace;border-radius:8px;padding:12px 16px;min-height:48px;white-space:pre;overflow:auto;margin:14px 0}@media(max-width:760px){pre.console{font-size:15px}}@media print{pre.console{font-size:11px;background:#f0f4f9;color:#162c43;white-space:pre-wrap}}
+table.mini{font-size:17px}table.mini th,table.mini td{padding:8px 12px}table.mini td{font-family:Consolas,"Courier New",monospace}@media(max-width:760px){table.mini{font-size:14px}}
+/* Week 10 · file views */
+/* Week 9 · file input and output visuals */
+.filebox{font:600 19px/1.75 Consolas,"Courier New",monospace;background:#fff;border:2px solid #b7cce0;border-radius:10px;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere;color:#092b58;min-height:52px;margin:6px 0}.filebox .nl{color:#8aa0b5;font-weight:400}.filebox .done{color:#8aa0b5}.filebox .hit{background:#e2f4ee;box-shadow:0 0 0 2px #087f83;border-radius:3px}.filebox .cur{display:inline-block;width:3px;height:1.2em;margin:0 1px;background:#c0562a;vertical-align:-4px;border-radius:2px}.filebox.empty{color:#51657b;font-style:italic;font-weight:400}
+.filehead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font:700 15px "Segoe UI",Arial,sans-serif;color:#51657b;margin-top:12px}.filehead b{color:#087f83;letter-spacing:1.3px}
+.hex{display:flex;flex-wrap:wrap;gap:12px 8px;margin:12px 0}.hex .grp{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}.hex .grp code{font:700 18px Consolas,monospace;padding:6px 9px;border-radius:6px;background:#e5eef9;color:#092b58;border:2px solid #175db0;white-space:normal;overflow-wrap:anywhere}.hex .grp.hdr code{background:#eef2f6;border-color:#9fb3c9;color:#51657b}.hex .grp.blk code{background:#fff1d0;border-color:#bb870b}.hex .grp.v1 code{background:#e2f4ee;border-color:#087f83}.hex .grp.txt code{background:#fff;border-color:#9fb3c9}.hex .grp small{font:600 14px/1.35 "Segoe UI",Arial,sans-serif;color:#51657b;max-width:260px}.hex.tight .grp code{font-size:15px;padding:3px 6px}
+.sizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}.sizes>div{background:#fff;border:1px solid #cfdeee;border-radius:10px;padding:16px 18px;min-width:0}.sizes strong{display:block;font-size:24px;color:#092b58;margin-bottom:4px}
+.wrapfig{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:10px 0}.wrapbox{display:inline-block;border:3px solid #087f83;border-radius:12px;padding:10px 14px;background:#e2f4ee;font:700 19px Consolas,monospace;color:#092b58;text-align:center;overflow-wrap:anywhere}.wrapbox .inner{display:inline-block;border:3px dashed #175db0;border-radius:10px;padding:8px 12px;background:#fff;margin:6px 4px}.wrapbox small,.wrapbox .inner small{display:block;font:600 14px "Segoe UI",Arial,sans-serif;color:#51657b;margin-top:4px}
+.calllog{display:grid;gap:6px;margin:12px 0;font:17px/1.5 Consolas,"Courier New",monospace;max-height:360px;overflow:auto}.calllog div{background:#fff;border-left:4px solid #087f83;padding:6px 12px;overflow-wrap:anywhere}.calllog div.err{border-left-color:#b5432a;background:#fde6e1}.calllog div small{display:block;font:500 15px/1.4 "Segoe UI",Arial,sans-serif;color:#51657b}
+.callbtns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#scBtns button{font:700 17px Consolas,"Courier New",monospace}
+.flist{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:12px 0}.flist label{display:flex;gap:6px;align-items:center;font:600 18px Consolas,monospace;color:#092b58;background:#fff;border:1px solid #cfdeee;border-radius:8px;padding:8px 10px}
+.memrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch;margin:10px 0}.memrow>div{background:#fff;border:1px solid #cfdeee;border-radius:10px;padding:14px 16px;min-width:0}.memrow b{display:block;color:#092b58;font-size:20px}.memrow p{font-size:19px;margin:6px 0 0}.memrow .gone{opacity:.55;text-decoration:line-through}
+.rdrows{display:grid;gap:8px;margin:10px 0}.rdrows>div{display:grid;grid-template-columns:minmax(150px,1fr) minmax(170px,1fr) minmax(0,1.6fr);gap:10px;align-items:center;background:#fff;border:1px solid #cfdeee;border-radius:8px;padding:8px 12px}.rdrows select{margin:0;font-size:18px;padding:6px 8px}.rdrows code{overflow-wrap:anywhere}.rdrows code:empty{visibility:hidden}.rdrows .ok{color:#076d50;font-weight:700}.rdrows .bad{color:#8c431c;font-weight:700}
+.fi td:first-child{font-family:Consolas,monospace;font-weight:700;color:#092b58}
+@media(max-width:900px){.sizes,.memrow{grid-template-columns:1fr}.rdrows>div{grid-template-columns:1fr}}
+@media(max-width:760px){.filebox{font-size:16px}.hex .grp code{font-size:15px}.calllog{font-size:15px}#scBtns button{font-size:15px;padding:7px 9px}.wrapbox{font-size:15px}.flist label{font-size:16px}}
+@media print{.filebox{font-size:11px;padding:4px 8px}.hex .grp code{font-size:10px;padding:2px 4px}.hex .grp small{font-size:9px}.calllog{font-size:10px;max-height:none}.callbtns,.flist{display:none}.wrapbox{font-size:11px}.sizes strong,.memrow b{font-size:14px}.memrow p{font-size:11px}.rdrows>div{font-size:11px}}
+.filebox{max-height:420px;overflow:auto}textarea.inputbox{font:600 18px/1.5 Consolas,"Courier New",monospace}.trace div{overflow-wrap:anywhere}.choicebar button{text-align:left}
+</style></head><body><header><div class="brand"><a href="../../" aria-label="Course home"><img src="https://portal.um.edu.my/frontpage-umportal/assets/images/img-logo-UM-new.webp" alt="Universiti Malaya"></a><small>WIX1002 · WEEK 10<br>Tutorial 07 · JDK 27</small></div><div class="tools"><button class="secondary" id="menuButton">Contents</button><button class="secondary" id="teachButton" aria-pressed="false">Teach mode</button><button class="secondary" id="fullscreenButton">Fullscreen</button><button class="secondary" id="printButton">Print / PDF</button></div></header><div id="screenStatus" role="status"></div><div class="progress"></div><div class="layout"><aside><h3>Week 10 · Tutorial 7</h3><nav><a href="#s1"><span>00</span>Overview and downloads</a><a href="#q1a"><span>1a</span>Ten random integers to integer.txt</a><a href="#q1b"><span>1b</span>Read integer.txt: all and the largest</a><a href="#q1c"><span>1c</span>Ten random integers to integer.dat</a><a href="#q1d"><span>1d</span>Read integer.dat: all and the average</a><a href="#q2a"><span>2a</span>Correct: the file path</a><a href="#q2b"><span>2b</span>Correct: try and catch</a><a href="#q2c"><span>2c</span>Correct: reading data.dat</a><a href="#q2d"><span>2d</span>Correct: writing a char</a><a href="#q3"><span>03</span>A sentence in 8-bit binary</a><a href="#finish"><span>04</span>Check, explain, and run</a></nav></aside><main>
+
+<section class="lesson" id="s1"><div class="eyebrow">WEEK 10 · TUTORIAL 07</div><h2>File Input and Output</h2><p class="lead">Practise the Week 9 lecture: write and read text and binary files, correct file-handling statements, and store a sentence as 8-bit binary codes.</p><p class="facultyname">Faculty Of Computer Science and Information Technology<br><strong>Universiti Malaya</strong></p><p class="instructor">Ts. Dr. Mohamad Hazim Md Hanif</p><div class="resourcebar"><a class="button" href="#q1a">Start Question 1a</a><a class="secondary" download="T-1002-07.pdf" href="T-1002-07.pdf">Download original tutorial PDF</a><a class="secondary" href="../../lectures/week9/">Review Week 9 lecture</a></div><div class="callout">Week 10 uses Tutorial 7 (Week 9 was the Viva 2 session, with no tutorial). Tutorial 7 practises the Week 9 lecture, File Input and Output.</div><p>The original worksheet has three questions. Question 1 writes ten random integers to a text file and to a binary file, and reads each back (parts a to d). Question 2 asks you to correct four sets of file statements. Question 3 stores a sentence as 8-bit ASCII codes in a text file, then reads it back. For each part, decide which stream classes you need and which exceptions to catch before writing code. Original wording remains in the PDF; this page uses JDK 27.</p><p class="counter" id="completionCount" aria-live="polite">0 / 9 parts completed</p><p class="storage-note">Notes and completion ticks are saved in this browser when storage is available. They are not submitted to your tutor. Export your notes before using another device.</p><div class="resourcebar"><button class="secondary" id="exportNotes">Export my notes</button><button class="secondary" id="resetProgress">Clear my notes and progress</button></div><p id="saveStatus" role="status"></p></section>
+
+<section class="lesson" id="q1a"><div class="eyebrow">TUTORIAL 07 · QUESTION 1A</div><h2>Ten random integers to integer.txt</h2><p>Write statements to store ten random integers within 0 to 1000 to a text file named <code>integer.txt</code>.</p><p>“Within 0 to 1000” is read as 0 to 1000 inclusive: <code>generator.nextInt(1001)</code> gives 1001 possible values, 0 to 1000.</p><div class="newvisual"><div class="resourcebar"><button class="button" type="button" id="q1aRun">Run the statements</button></div><div class="filehead"><b>INTEGER.TXT</b><span id="q1aSize"></span></div><div id="q1aFile" class="filebox" aria-live="polite"></div><output id="q1aSay" class="say" aria-live="polite"></output></div><details><summary>Reveal the statements for 1a</summary><div><pre><code>Random generator = new Random();
+try {
+    PrintWriter outputStream = new PrintWriter(new FileOutputStream("integer.txt"));
+    for (int i = 0; i &lt; 10; i++) {
+        outputStream.println(generator.nextInt(1001));   // 0 to 1000 inclusive
+    }
+    outputStream.close();
+} catch (FileNotFoundException e) {
+    System.out.println("Problem with file output");
+}</code></pre><p>Imports: <code>java.io.PrintWriter</code>, <code>java.io.FileOutputStream</code>, <code>java.io.FileNotFoundException</code> and <code>java.util.Random</code>. One number per line makes the file easy to read back. Without <code>close()</code>, <code>integer.txt</code> would stay empty.</p></div></details><label for="notes1a">Your statements and test notes</label><textarea id="notes1a" data-save="notes1a" rows="5" placeholder="Write the statements, then describe how you checked integer.txt."></textarea><label class="complete"><input type="checkbox" data-save="done1a" class="done"> I completed this part and can explain my statements</label></section>
+
+<section class="lesson" id="q1b"><div class="eyebrow">TUTORIAL 07 · QUESTION 1B</div><h2>Read integer.txt: all and the largest</h2><p>Read from the text file generated in a. Display all the integers and the largest integer.</p><div class="newvisual"><p>The file below comes from 1a. Run 1a again to get new numbers.</p><div class="filehead"><b>INTEGER.TXT</b><span>read with Scanner</span></div><div id="q1bFile" class="filebox"></div><div id="q1bTiles" class="tiles" aria-hidden="true"></div><div id="q1bTrace" class="trace" aria-live="polite"></div><span class="visualkicker">CONSOLE OUTPUT</span><pre class="console" id="q1bOut"></pre></div><details><summary>Reveal the statements for 1b</summary><div><pre><code>try {
+    Scanner inputStream = new Scanner(new FileInputStream("integer.txt"));
+    int largest = Integer.MIN_VALUE;
+    System.out.print("integer.txt:");
+    while (inputStream.hasNextInt()) {
+        int value = inputStream.nextInt();
+        System.out.print(" " + value);
+        if (value &gt; largest) {
+            largest = value;
+        }
+    }
+    inputStream.close();
+    System.out.println();
+    System.out.println("Largest: " + largest);
+} catch (FileNotFoundException e) {
+    System.out.println("integer.txt was not found");
+}</code></pre><p><code>hasNextInt()</code> controls the loop, so it also stops safely if the file ends early or holds something that is not a number. Starting <code>largest</code> at <code>Integer.MIN_VALUE</code> works for any integers; starting at 0 works here only because every value is 0 or more.</p></div></details><label for="notes1b">Your statements and test notes</label><textarea id="notes1b" data-save="notes1b" rows="5" placeholder="Write the statements and predict the output for the file above."></textarea><label class="complete"><input type="checkbox" data-save="done1b" class="done"> I completed this part and can explain my statements</label></section>
+
+<section class="lesson" id="q1c"><div class="eyebrow">TUTORIAL 07 · QUESTION 1C</div><h2>Ten random integers to integer.dat</h2><p>Store ten random integers within 0 to 1000 to a binary file named <code>integer.dat</code>.</p><div class="newvisual"><div class="resourcebar"><button class="button" type="button" id="q1cRun">Run the statements</button></div><div class="filehead"><b>INTEGER.DAT IN HEXADECIMAL</b><span id="q1cSize"></span></div><div id="q1cHex" class="hex tight" aria-live="polite"></div><output id="q1cSay" class="say" aria-live="polite"></output></div><details><summary>Reveal the statements for 1c</summary><div><pre><code>try {
+    ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream("integer.dat"));
+    for (int i = 0; i &lt; 10; i++) {
+        outputStream.writeInt(generator.nextInt(1001));
+    }
+    outputStream.close();
+} catch (IOException e) {
+    System.out.println("Problem with file output");
+}</code></pre><p><code>writeInt</code> can throw <code>IOException</code>, so catch <code>IOException</code> (it also covers <code>FileNotFoundException</code>). Every int takes exactly 4 bytes, whatever its value; the file also starts with ObjectOutputStream's 4-byte header and a 2-byte block marker: 4 + 2 + 10 × 4 = 46 bytes.</p></div></details><label for="notes1c">Your statements and test notes</label><textarea id="notes1c" data-save="notes1c" rows="5" placeholder="Write the statements. How large will integer.dat be, and why?"></textarea><label class="complete"><input type="checkbox" data-save="done1c" class="done"> I completed this part and can explain my statements</label></section>
+
+<section class="lesson" id="q1d"><div class="eyebrow">TUTORIAL 07 · QUESTION 1D</div><h2>Read integer.dat: all and the average</h2><p>Read from the binary file generated in c. Display all the integers and the average.</p><p class="source-note">The worksheet says “generated in a c”; the binary file is the one from part c.</p><div class="newvisual"><p>The values below come from 1c. Run 1c again to get new numbers.</p><div id="q1dTiles" class="tiles" aria-hidden="true"></div><div id="q1dTrace" class="trace" aria-live="polite"></div><span class="visualkicker">CONSOLE OUTPUT</span><pre class="console" id="q1dOut"></pre></div><details><summary>Reveal the statements for 1d</summary><div><pre><code>try {
+    ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream("integer.dat"));
+    int sum = 0;
+    int count = 0;
+    System.out.print("integer.dat:");
+    try {
+        while (true) {
+            int value = inputStream.readInt();   // EOFException at the end of the file
+            System.out.print(" " + value);
+            sum += value;
+            count++;
+        }
+    } catch (EOFException e) {
+        // every integer has been read
+    }
+    inputStream.close();
+    System.out.println();
+    System.out.printf("Average: %.2f%n", (double) sum / count);
+} catch (FileNotFoundException e) {
+    System.out.println("integer.dat was not found");
+} catch (IOException e) {
+    System.out.println("Problem with file input");
+}</code></pre><p>The reader does not assume there are ten numbers: it counts them until <code>EOFException</code>. Cast before dividing, or <code>sum / count</code> is integer division.</p></div></details><label for="notes1d">Your statements and test notes</label><textarea id="notes1d" data-save="notes1d" rows="5" placeholder="Write the statements. Check the average with a calculator for one run."></textarea><label class="complete"><input type="checkbox" data-save="done1d" class="done"> I completed this part and can explain my statements</label></section>
+
+<section class="lesson" id="q2a"><div class="eyebrow">TUTORIAL 07 · QUESTION 2A</div><h2>Correct: the file path</h2><p>Correct the error in the statement.</p><pre><code>PrintWriter out = new PrintWriter(new FileOutputStream("d:\data\matrix.txt"));</code></pre><div class="newvisual"><h3>What is wrong?</h3><div class="choicebar" id="q2aQuiz"></div><p class="feedback" aria-live="polite"></p></div><details><summary>Reveal the compiler message and the correction</summary><div><pre class="console">error: illegal escape character
+("d:\data\matrix.txt"));
+     ^
+error: illegal escape character
+("d:\data\matrix.txt"));
+          ^</pre><pre><code>try {
+    PrintWriter out = new PrintWriter(new FileOutputStream("d:\\data\\matrix.txt"));
+    …
+    out.close();
+} catch (FileNotFoundException e) {
+    System.out.println("Problem with file output");
+}</code></pre><p>Inside a String, <code>\</code> starts an escape sequence such as <code>\n</code> or <code>\t</code>; <code>\d</code> and <code>\m</code> are not escapes, so javac stops. Write each backslash twice, or use forward slashes, <code>"d:/data/matrix.txt"</code>, which Java accepts on Windows too. The statement also needs a <code>try</code>/<code>catch</code> for <code>FileNotFoundException</code>, and the folder <code>d:\data</code> must exist at run time.</p></div></details><label for="notes2a">Your correction</label><textarea id="notes2a" data-save="notes2a" rows="4" placeholder="Write the corrected statement and explain the error."></textarea><label class="complete"><input type="checkbox" data-save="done2a" class="done"> I completed this part and can explain my correction</label></section>
+
+<section class="lesson" id="q2b"><div class="eyebrow">TUTORIAL 07 · QUESTION 2B</div><h2>Correct: try and catch</h2><p>Correct the error in the statements.</p><pre><code>try {
+    PrintWriter out = new PrintWriter(new FileOutputStream("data.txt"));
+    out.close();
+} catch (FileNotFoundException e) {
+    System.out.println("Problem with file output");
+}</code></pre><div class="newvisual"><h3>Predict first: does it compile?</h3><div class="choicebar" id="q2bQuiz"></div><p class="feedback" aria-live="polite"></p></div><details><summary>Reveal what javac does, and what to change</summary><div><p>With the three imports (<code>java.io.PrintWriter</code>, <code>java.io.FileOutputStream</code>, <code>java.io.FileNotFoundException</code>), <strong>javac compiles these statements without an error</strong>. <code>new FileOutputStream</code> can throw <code>FileNotFoundException</code>, and this <code>catch</code> handles exactly that; <code>PrintWriter</code>'s constructor and <code>close()</code> throw nothing.</p><p>What is still wrong:</p><ul><li>Without the imports, javac reports <code>cannot find symbol</code> for each class.</li><li>Nothing is written, so the program only creates an empty <code>data.txt</code> (or empties an existing one). Add <code>println</code> statements before <code>close()</code>.</li><li><code>out</code> is declared inside the <code>try</code> block, so it cannot be used after it.</li></ul><pre><code>try {
+    PrintWriter out = new PrintWriter(new FileOutputStream("data.txt"));
+    out.println("WIX1002");
+    out.close();
+} catch (FileNotFoundException e) {
+    System.out.println("Problem with file output");
+}</code></pre><p>Writing <code>catch (IOException e)</code> instead also compiles and is equally correct here, because <code>FileNotFoundException</code> is a kind of <code>IOException</code>. Check which answer your tutor expects.</p></div></details><label for="notes2b">Your correction</label><textarea id="notes2b" data-save="notes2b" rows="4" placeholder="What did you change, and why?"></textarea><label class="complete"><input type="checkbox" data-save="done2b" class="done"> I completed this part and can explain my correction</label></section>
+
+<section class="lesson" id="q2c"><div class="eyebrow">TUTORIAL 07 · QUESTION 2C</div><h2>Correct: reading data.dat</h2><p>Correct the error in the statements.</p><pre><code>int num;
+Scanner a = new Scanner(new FileInputStream("data.dat"));
+num = a.readInt();
+a.close();</code></pre><div class="newvisual"><h3>What is wrong?</h3><div class="choicebar" id="q2cQuiz"></div><p class="feedback" aria-live="polite"></p></div><details><summary>Reveal the compiler message and the correction</summary><div><pre class="console">error: cannot find symbol
+        num = a.readInt();
+               ^
+  symbol:   method readInt()
+  location: variable a of type Scanner</pre><pre><code>int num;
+try {
+    ObjectInputStream a = new ObjectInputStream(new FileInputStream("data.dat"));
+    num = a.readInt();
+    a.close();
+} catch (FileNotFoundException e) {
+    System.out.println("data.dat was not found");
+} catch (IOException e) {
+    System.out.println("Problem with file input");
+}</code></pre><p><code>Scanner</code> reads <strong>text</strong> and has no <code>readInt</code>. A <code>.dat</code> file written with <code>writeInt</code> is binary, so read it with <code>ObjectInputStream</code>. (If data.dat were really a text file, keep the Scanner and call <code>a.nextInt()</code>.) Either way, opening the file needs <code>try</code>/<code>catch</code>.</p></div></details><label for="notes2c">Your correction</label><textarea id="notes2c" data-save="notes2c" rows="4" placeholder="Write the corrected statements and explain the error."></textarea><label class="complete"><input type="checkbox" data-save="done2c" class="done"> I completed this part and can explain my correction</label></section>
+
+<section class="lesson" id="q2d"><div class="eyebrow">TUTORIAL 07 · QUESTION 2D</div><h2>Correct: writing a char</h2><p>Correct the error in the statements.</p><pre><code>ObjectOutputStream o = new ObjectOutputStream(new FileOutputStream("data.dat"));
+o.print('A');
+o.close();</code></pre><div class="newvisual"><h3>What is wrong?</h3><div class="choicebar" id="q2dQuiz"></div><p class="feedback" aria-live="polite"></p></div><details><summary>Reveal the compiler message and the correction</summary><div><pre class="console">error: cannot find symbol
+        o.print('A');
+         ^
+  symbol:   method print(char)
+  location: variable o of type ObjectOutputStream</pre><pre><code>try {
+    ObjectOutputStream o = new ObjectOutputStream(new FileOutputStream("data.dat"));
+    o.writeChar('A');
+    o.close();
+} catch (IOException e) {
+    System.out.println("Problem with file output");
+}</code></pre><p><code>print</code> belongs to <code>PrintWriter</code> (text). <code>ObjectOutputStream</code> writes binary values with <code>writeChar</code>, <code>writeInt</code>, <code>writeDouble</code>, <code>writeUTF</code>, … <code>writeChar('A')</code> writes the two bytes <code>00 41</code>. Catch <code>IOException</code>, which every write method can throw.</p></div></details><label for="notes2d">Your correction</label><textarea id="notes2d" data-save="notes2d" rows="4" placeholder="Write the corrected statements and explain the error."></textarea><label class="complete"><input type="checkbox" data-save="done2d" class="done"> I completed this part and can explain my correction</label></section>
+
+<section class="lesson" id="q3"><div class="eyebrow">TUTORIAL 07 · QUESTION 3</div><h2>A sentence in 8-bit binary</h2><p>Write a program that converts a sentence into binary numbers (8-bit ASCII codes) and stores them in a text file named <code>data.txt</code>. Then, read from the text file and display the sentence.</p><div class="newvisual"><label for="q3In">Sentence</label><input type="text" id="q3In" value="Hi WIX1002!" maxlength="40" autocomplete="off" spellcheck="false" style="max-width:none"><div id="q3Tiles" class="tiles bits" aria-hidden="true"></div><div class="filehead"><b>DATA.TXT</b><span id="q3Size"></span></div><div id="q3File" class="filebox" aria-live="polite"></div><span class="visualkicker">CONSOLE OUTPUT</span><pre class="console" id="q3Out"></pre><output id="q3Say" class="say" aria-live="polite"></output></div><details><summary>Model plan</summary><div><pre><code>READ sentence
+FOR each character c of sentence
+    bits = c's code in base 2, padded on the left with 0s to 8 digits
+    WRITE bits to data.txt, with a space between groups
+CLOSE data.txt
+
+OPEN data.txt
+FOR each group of 8 bits
+    APPEND the character whose code is the group's value in base 2
+DISPLAY the sentence</code></pre><p><code>Integer.toBinaryString(c)</code> gives the digits without leading zeros ('A' → <code>1000001</code>, seven digits); pad to 8. <code>Integer.parseInt(bits, 2)</code> reads a group in base 2, and the cast <code>(char)</code> turns the code back into a character. ASCII codes are 0 to 127, so they always fit in 8 bits; the model rejects other characters.</p></div></details><label for="notes3">Your program and test notes</label><textarea id="notes3" data-save="notes3" rows="5" placeholder="Write your program. Test it with a sentence that has spaces, digits and punctuation."></textarea><label class="complete"><input type="checkbox" data-save="done3" class="done"> I completed this question and can explain my program</label></section>
+
+<section class="lesson" id="finish"><div class="eyebrow">TUTORIAL 07 · REVIEW</div><h2>Check, explain, and run</h2><ol><li>For each part of Question 1, name the two stream objects you created, and the exceptions you caught.</li><li>Explain why <code>integer.txt</code> changes size from run to run but <code>integer.dat</code> is always 46 bytes.</li><li>Explain how 1d knows when to stop reading, although it is not told how many numbers there are.</li><li>For each correction in Question 2, say whether javac or the running program reports the problem.</li><li>In Question 3, why must each code be padded to 8 digits, and why does the reader split the file at spaces?</li></ol><h3>Run the downloaded Java models</h3><pre><code>javac --release 27 RandomIntegerFiles.java CorrectedStatements.java SentenceToBinary.java
+java RandomIntegerFiles
+java CorrectedStatements
+java SentenceToBinary</code></pre><button class="secondary downloadJava" data-program="RandomIntegerFiles.java">Download RandomIntegerFiles.java</button><button class="secondary downloadJava" data-program="CorrectedStatements.java">Download CorrectedStatements.java</button><button class="secondary downloadJava" data-program="SentenceToBinary.java">Download SentenceToBinary.java</button><p>Use JDK 27 for both java and javac. Run them in an empty folder: they create <code>integer.txt</code>, <code>integer.dat</code>, <code>data.txt</code> and <code>data.dat</code> there.</p><details><summary>Full program: RandomIntegerFiles.java</summary><div><pre><code>import java.io.EOFException;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.PrintWriter;
+import java.util.Random;
+import java.util.Scanner;
+
+public class RandomIntegerFiles {
+    public static void main(String[] args) {
+        Random generator = new Random();
+
+        // 1a. Store ten random integers from 0 to 1000 in the text file integer.txt.
+        try {
+            PrintWriter outputStream = new PrintWriter(new FileOutputStream("integer.txt"));
+            for (int i = 0; i &lt; 10; i++) {
+                outputStream.println(generator.nextInt(1001));   // 0 to 1000 inclusive
+            }
+            outputStream.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("Problem with file output");
+        }
+
+        // 1b. Read integer.txt, then display all the integers and the largest.
+        try {
+            Scanner inputStream = new Scanner(new FileInputStream("integer.txt"));
+            int largest = Integer.MIN_VALUE;
+            System.out.print("integer.txt:");
+            while (inputStream.hasNextInt()) {
+                int value = inputStream.nextInt();
+                System.out.print(" " + value);
+                if (value &gt; largest) {
+                    largest = value;
+                }
+            }
+            inputStream.close();
+            System.out.println();
+            System.out.println("Largest: " + largest);
+        } catch (FileNotFoundException e) {
+            System.out.println("integer.txt was not found");
+        }
+
+        // 1c. Store ten random integers from 0 to 1000 in the binary file integer.dat.
+        try {
+            ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream("integer.dat"));
+            for (int i = 0; i &lt; 10; i++) {
+                outputStream.writeInt(generator.nextInt(1001));
+            }
+            outputStream.close();
+        } catch (IOException e) {
+            System.out.println("Problem with file output");
+        }
+
+        // 1d. Read integer.dat, then display all the integers and their average.
+        try {
+            ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream("integer.dat"));
+            int sum = 0;
+            int count = 0;
+            System.out.print("integer.dat:");
+            try {
+                while (true) {
+                    int value = inputStream.readInt();   // EOFException at the end of the file
+                    System.out.print(" " + value);
+                    sum += value;
+                    count++;
+                }
+            } catch (EOFException e) {
+                // every integer has been read
+            }
+            inputStream.close();
+            System.out.println();
+            System.out.printf("Average: %.2f%n", (double) sum / count);
+        } catch (FileNotFoundException e) {
+            System.out.println("integer.dat was not found");
+        } catch (IOException e) {
+            System.out.println("Problem with file input");
+        }
+    }
+}</code></pre></div></details><details><summary>Full program: CorrectedStatements.java</summary><div><pre><code>import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.PrintWriter;
+
+public class CorrectedStatements {
+    public static void main(String[] args) {
+        // 2a. In a String, \ starts an escape sequence: write \\ for each backslash,
+        //     or use / , which Java also accepts on Windows. Opening the file needs try/catch.
+        try {
+            PrintWriter out = new PrintWriter(new FileOutputStream("d:/data/matrix.txt"));
+            // same file: new FileOutputStream("d:\\data\\matrix.txt")
+            out.close();
+            System.out.println("2a: matrix.txt opened");
+        } catch (FileNotFoundException e) {
+            System.out.println("2a: " + e.getMessage());   // no folder d:/data on this computer
+        }
+
+        // 2b. Compiles as given. It still needs the three imports above, and as written
+        //     it only creates (or empties) data.txt: add println statements to write data.
+        try {
+            PrintWriter out = new PrintWriter(new FileOutputStream("data.txt"));
+            out.println("WIX1002");
+            out.close();
+            System.out.println("2b: data.txt written");
+        } catch (FileNotFoundException e) {
+            System.out.println("Problem with file output");
+        }
+
+        // 2d. ObjectOutputStream has no print method: use writeChar, and catch IOException.
+        try {
+            ObjectOutputStream o = new ObjectOutputStream(new FileOutputStream("data.dat"));
+            o.writeInt(2026);
+            o.writeChar('A');
+            o.close();
+            System.out.println("2d: data.dat written");
+        } catch (IOException e) {
+            System.out.println("Problem with file output");
+        }
+
+        // 2c. Scanner has no readInt. data.dat is a binary file, so read it with
+        //     ObjectInputStream (Scanner reads text files with nextInt instead).
+        int num;
+        try {
+            ObjectInputStream a = new ObjectInputStream(new FileInputStream("data.dat"));
+            num = a.readInt();
+            a.close();
+            System.out.println("2c: num = " + num);
+        } catch (FileNotFoundException e) {
+            System.out.println("data.dat was not found");
+        } catch (IOException e) {
+            System.out.println("Problem with file input");
+        }
+    }
+}</code></pre></div></details><details><summary>Full program: SentenceToBinary.java</summary><div><pre><code>import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.PrintWriter;
+import java.util.Scanner;
+
+public class SentenceToBinary {
+    // Postcondition: returns c as 8 binary digits, for example 'A' -&gt; "01000001".
+    // Precondition: c is an ASCII character (code 0 to 127).
+    static String toBits(char c) {
+        String bits = Integer.toBinaryString(c);     // 'A' (65) -&gt; "1000001"
+        while (bits.length() &lt; 8) {
+            bits = "0" + bits;                       // pad on the left to 8 digits
+        }
+        return bits;
+    }
+
+    public static void main(String[] args) {
+        Scanner keyboard = new Scanner(System.in);
+        System.out.print("Enter a sentence: ");
+        String sentence = keyboard.nextLine();
+
+        for (int i = 0; i &lt; sentence.length(); i++) {
+            if (sentence.charAt(i) &gt; 127) {
+                System.out.println("Only ASCII characters (codes 0 to 127) fit in 8 bits.");
+                return;
+            }
+        }
+
+        // Write one 8-bit group per character, separated by spaces.
+        try {
+            PrintWriter outputStream = new PrintWriter(new FileOutputStream("data.txt"));
+            for (int i = 0; i &lt; sentence.length(); i++) {
+                if (i &gt; 0) {
+                    outputStream.print(" ");
+                }
+                outputStream.print(toBits(sentence.charAt(i)));
+            }
+            outputStream.println();
+            outputStream.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("Problem with file output");
+            return;
+        }
+
+        // Read the groups back and turn each one into its character.
+        try {
+            Scanner inputStream = new Scanner(new FileInputStream("data.txt"));
+            String decoded = "";
+            int groups = 0;
+            while (inputStream.hasNext()) {
+                String bits = inputStream.next();
+                decoded += (char) Integer.parseInt(bits, 2);   // base 2: "01000001" -&gt; 65 -&gt; 'A'
+                groups++;
+            }
+            inputStream.close();
+            System.out.println("data.txt holds " + groups + " groups of 8 bits.");
+            System.out.println("Sentence: " + decoded);
+        } catch (FileNotFoundException e) {
+            System.out.println("data.txt was not found");
+        }
+    }
+}</code></pre></div></details><details><summary>Sample output</summary><div><pre><code>java RandomIntegerFiles
+integer.txt: 175 858 840 316 207 230 186 637 639 919
+Largest: 919
+integer.dat: 221 276 766 813 219 661 46 145 850 974
+Average: 497.10
+
+java CorrectedStatements
+2a: d:/data/matrix.txt (No such file or directory)
+2b: data.txt written
+2d: data.dat written
+2c: num = 2026
+
+java SentenceToBinary
+Enter a sentence: Hi WIX1002!
+data.txt holds 11 groups of 8 bits.
+Sentence: Hi WIX1002!</code></pre><p class="note">The random numbers change on every run. The 2a line depends on the computer: on Windows with a <code>d:\data</code> folder, the file opens. CorrectedStatements writes <code>data.dat</code> in 2d before 2c reads it, so it runs 2d first.</p></div></details><div class="callout">Browser demonstrations use JavaScript and do not execute Java. Browser random numbers are independent of Java's <code>Random</code>. Completion is a self-check, not a grade.</div><h3>Optional AI review</h3><p>If AI use is allowed, ask an AI to “read integer.dat with a Scanner and print the average”. Does it notice that a binary file needs <code>ObjectInputStream</code>, or that the average needs a cast? Run its code on your <code>integer.dat</code> and explain what happens.</p><h3>Source and references</h3><p>Based on the supplied Tutorial 7 File Input and Output worksheet, T-1002-07.pdf. All parts of Questions 1, 2 and 3 are covered. Interpretations: “within 0 to 1000” includes both ends; 1d reads the file from 1c (the worksheet says “a c”); 2b compiles as given, so its correction adds output and keeps the imports; Question 3 separates the 8-bit groups with spaces and accepts ASCII characters only.</p><ul><li><a href="../../lectures/week9/">Week 9 lecture: File Input and Output &amp; Vibe Coding</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/io/PrintWriter.html">JDK 27 PrintWriter API</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/Scanner.html">JDK 27 Scanner API</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/io/ObjectOutputStream.html">JDK 27 ObjectOutputStream API</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/io/ObjectInputStream.html">JDK 27 ObjectInputStream API</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Integer.html">JDK 27 Integer API: toBinaryString and parseInt(String, int)</a></li></ul></section></main></div><div class="bottomnav"><button class="secondary" id="prev">← Previous</button><span id="pageCount"></span><button class="button" id="next">Next →</button></div><footer>WIX1002 · Week 10 · Tutorial 7 · JDK 27 · Universiti Malaya</footer><script>
+
+const lessons=[...document.querySelectorAll('.lesson')],links=[...document.querySelectorAll('nav a')];let current=0,teach=false;
+function go(n){current=Math.max(0,Math.min(lessons.length-1,n));lessons.forEach((s,i)=>s.classList.toggle('current',i===current));links.forEach((a,i)=>a.classList.toggle('active',i===current));document.querySelector('#pageCount').textContent=`${current+1} / ${lessons.length}`;document.querySelector('#prev').disabled=current===0;document.querySelector('#next').disabled=current===lessons.length-1;document.querySelector('.progress').style.width=`${(current+1)/lessons.length*100}%`;if(teach){history.replaceState(null,'','#'+lessons[current].id);window.scrollTo(0,0);}}
+links.forEach((a,i)=>a.addEventListener('click',e=>{document.body.classList.remove('menu-open');if(teach){e.preventDefault();go(i);}}));
+document.querySelector('#teachButton').onclick=()=>{teach=!teach;document.body.classList.toggle('teach',teach);document.querySelector('#teachButton').textContent=teach?'Reading mode':'Teach mode';document.querySelector('#teachButton').setAttribute('aria-pressed',String(teach));go(current);if(!teach)lessons[current].scrollIntoView();};
+document.querySelector('#menuButton').onclick=()=>document.body.classList.toggle('menu-open');
+document.querySelector('#prev').onclick=()=>go(current-1);document.querySelector('#next').onclick=()=>go(current+1);
+document.querySelector('a.button[href="#q1a"]').onclick=e=>{if(teach){e.preventDefault();go(1);}};
+document.addEventListener('keydown',e=>{if(!teach||/INPUT|TEXTAREA|SELECT|SUMMARY|BUTTON/.test(e.target.tagName))return;if(e.key==='ArrowRight'){e.preventDefault();go(current+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(current-1);}});
+const observer=new IntersectionObserver(entries=>{if(teach)return;const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);if(visible.length)go(lessons.indexOf(visible[0].target));},{rootMargin:'-140px 0px -40% 0px',threshold:[0,.1,.3]});lessons.forEach(s=>observer.observe(s));go(Math.max(0,lessons.findIndex(s=>'#'+s.id===location.hash)));
+document.querySelector('#fullscreenButton').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){document.querySelector('#screenStatus').textContent='Fullscreen is unavailable in this viewer. Open this page in a browser tab.';}};
+document.addEventListener('fullscreenchange',()=>document.querySelector('#fullscreenButton').textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen');
+document.querySelector('#printButton').onclick=()=>{const ds=[...document.querySelectorAll('details')],states=ds.map(d=>d.open);ds.forEach(d=>d.open=true);window.print();ds.forEach((d,i)=>d.open=states[i]);};
+const stored=[...document.querySelectorAll('[data-save]')],storageKey='wix1002-week10-tutorial7-v1';
+function updateProgress(){document.querySelector('#completionCount').textContent=[...document.querySelectorAll('.done')].filter(e=>e.checked).length+' / 9 parts completed';}
+function snapshot(){return Object.fromEntries(stored.map(e=>[e.dataset.save,e.type==='checkbox'?e.checked:e.value]));}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(snapshot()));}catch(e){document.querySelector('#saveStatus').textContent='Browser storage is unavailable. Export your notes before leaving.';}updateProgress();}
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');stored.forEach(e=>{if(Object.hasOwn(saved,e.dataset.save)){if(e.type==='checkbox')e.checked=saved[e.dataset.save]===true;else if(typeof saved[e.dataset.save]==='string')e.value=saved[e.dataset.save];}});}catch(e){document.querySelector('#saveStatus').textContent='Saved notes could not be restored. You can still use and export this page.';}
+stored.forEach(e=>e.addEventListener(e.type==='checkbox'?'change':'input',persist));updateProgress();
+function download(text,name,type='text/plain'){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+document.querySelector('#exportNotes').onclick=()=>download('WIX1002 · Week 10 · Tutorial 7\n\n'+stored.filter(e=>e.type!=='checkbox').map(e=>e.dataset.save+'\n'+e.value).join('\n\n')+'\n\nCompleted: '+[...document.querySelectorAll('.done')].filter(e=>e.checked).length+'/9\n','Tutorial7-MyNotes.txt');
+document.querySelector('#resetProgress').onclick=()=>{if(!confirm('Clear your saved notes and completion ticks for Tutorial 7?'))return;stored.forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value='';});persist();document.querySelectorAll('.feedback').forEach(e=>e.textContent='');};
+function normaliseOutput(s){return s.replace(/\r\n/g,'\n').replace(/\n+$/,'');}
+document.querySelectorAll('[data-output]').forEach(b=>b.onclick=()=>{const answer=normaliseOutput(document.getElementById(b.dataset.output).value),expected=b.dataset.expected,ok=answer===expected;const f=b.nextElementSibling;f.className='feedback '+(ok?'correct':'incorrect');f.textContent=ok?'The output matches. Now explain the statements and line breaks.':'Check spaces, quotation marks, spelling, and line breaks. A final newline is ignored.';});
+function intValue(id){const e=document.getElementById(id);if(e.value.trim()==='')return null;const v=Number(e.value);return Number.isInteger(v)&&v>=-2147483648&&v<=2147483647?v:null;}
+function setTrace(id,rows){document.getElementById(id).replaceChildren(...rows.map(([t,c])=>{const d=document.createElement('div');d.textContent=t;if(c)d.className=c;return d;}));}
+function tileRow(id,items){document.getElementById(id).replaceChildren(...items.map(([v,label,cls])=>{const s=document.createElement('span');s.textContent=v;if(label!==undefined&&label!==''){const sm=document.createElement('small');sm.textContent=label;s.appendChild(sm);}if(cls)s.className=cls;return s;}));}
+function feedback(el,ok,yes,no){el.className='feedback '+(ok?'correct':'incorrect');el.textContent=ok?yes:no;}
+const on=(id,ev,fn)=>document.getElementById(id).addEventListener(ev,fn);
+
+// ---- shared file-view helpers (Week 10 tutorial and lab)
+const byId=id=>document.getElementById(id);
+function mk(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+const hex2=b=>b.toString(16).toUpperCase().padStart(2,'0');
+const hexStr=a=>a.map(hex2).join(' ');
+const utf8=new TextEncoder();
+function intBytes(n){const v=new DataView(new ArrayBuffer(4));v.setInt32(0,n);return [...new Uint8Array(v.buffer)];}
+function charBytes(c){const u=c.charCodeAt(0);return [u>>8,u&255];}
+function utfBytes(s){const out=[];for(const ch of s.split('')){const u=ch.charCodeAt(0);if(u>=1&&u<=0x7f)out.push(u);else if(u<=0x7ff)out.push(0xc0|u>>6,0x80|u&63);else out.push(0xe0|u>>12,0x80|(u>>6)&63,0x80|u&63);}return out;}
+function writeUTFBytes(s){const b=utfBytes(s);return [b.length>>8,b.length&255,...b];}
+// ObjectOutputStream: a 4-byte header, then block-data markers (77 n for up to 255 bytes, 7A + 4-byte length up to 1024).
+function oosGroups(n){const g=[{bytes:[0xAC,0xED,0x00,0x05],label:'stream header',cls:'hdr'}];if(n>0)g.push({bytes:n<=255?[0x77,n]:[0x7A,0,0,n>>8,n&255],label:`block marker: ${n} bytes of data`,cls:'blk'});return g;}
+const oosSize=n=>4+(n===0?0:n<=255?2:5)+n;
+function hexGroups(id,groups){byId(id).replaceChildren(...groups.map(g=>{const d=mk('div',undefined,'grp'+(g.cls?' '+g.cls:''));d.append(mk('code',g.bytes.length?hexStr(g.bytes):'(none)'),mk('small',g.label));return d;}));}
+// A text file with visible line breaks (↵). hit = [start, end) to highlight.
+function renderFile(id,text,hit,emptyMsg){const box=byId(id);box.replaceChildren();box.classList.toggle('empty',text==='');if(text===''){box.append(mk('span',emptyMsg||'(empty file: 0 bytes)'));return;}let buf='',bc='';const flush=()=>{if(buf){box.append(bc?mk('span',buf,bc):document.createTextNode(buf));buf='';}};for(let i=0;i<text.length;i++){const c=text[i],k=hit&&i>=hit[0]&&i<hit[1]?'hit':'';if(c==='\n'){flush();box.append(mk('span','↵','nl'+(k?' '+k:'')),document.createTextNode('\n'));bc='';continue;}if(k!==bc){flush();bc=k;}buf+=c;}flush();}
+// String.format("%.<d>f", x): Java rounds the shortest decimal form of the double HALF_UP.
+function javaFixed(x,d){if(Number.isNaN(x))return 'NaN';if(!Number.isFinite(x))return x>0?'Infinity':'-Infinity';const neg=x<0||Object.is(x,-0);let [m,e]=Math.abs(x).toExponential().split('e');let digits=m.replace('.',''),point=Number(e)+1;if(point<=0){digits='0'.repeat(1-point)+digits;point=1;}const need=point+d;digits=digits.padEnd(need+1,'0');const arr=digits.slice(0,need).split('').map(Number);if(digits[need]>='5'){let i=arr.length-1;while(i>=0&&arr[i]===9){arr[i]=0;i--;}if(i<0){arr.unshift(1);point++;}else arr[i]++;}const s=arr.join(''),ip=s.slice(0,point).replace(/^0+(?=\d)/,''),fp=s.slice(point);return (neg?'-':'')+ip+(d>0?'.'+fp:'');}
+const padR=(s,w)=>s+' '.repeat(Math.max(0,w-s.length)),padL=(s,w)=>' '.repeat(Math.max(0,w-s.length))+s;
+const randInt=n=>Math.floor(Math.random()*n);
+// A small choice quiz: buttons in #id, feedback in the next .feedback element.
+function choiceQuiz(id,options,answer,why,hint){const box=byId(id),fb=box.nextElementSibling;options.forEach((o,j)=>{const b=mk('button',o,'secondary');b.type='button';b.addEventListener('click',()=>{box.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');const ok=j===answer;fb.className='feedback '+(ok?'correct':'incorrect');fb.textContent=ok?'Correct. '+why:'Not quite. '+hint;});box.appendChild(b);});}
+
+// ---- 1a and 1b: integer.txt
+let txtValues=[];
+function q1aRun(){txtValues=Array.from({length:10},()=>randInt(1001));const text=txtValues.map(v=>v+'\n').join('');renderFile('q1aFile',text);byId('q1aSize').textContent=`${utf8.encode(text).length} bytes · 10 lines`;byId('q1aSay').textContent=`Ten println calls wrote one number per line. Each line takes one byte per digit plus the line break, so the size changes with the numbers (here ${utf8.encode(text).length} bytes).`;q1b();}
+function q1b(){const text=txtValues.map(v=>v+'\n').join('');renderFile('q1bFile',text);let largest=null;const rows=[['largest = Integer.MIN_VALUE','taken']];txtValues.forEach(v=>{const bigger=largest===null||v>largest;rows.push([`nextInt() → ${v}`+(bigger?` · ${v} > ${largest===null?'MIN_VALUE':largest}, so largest = ${v}`:` · not larger than ${largest}`),bigger?'taken':'skipped']);if(bigger)largest=v;});rows.push(['hasNextInt() → false: the loop ends','taken']);setTrace('q1bTrace',rows);tileRow('q1bTiles',txtValues.map((v,i)=>[v,`#${i+1}`,v===largest?'hit':'']));byId('q1bOut').textContent=`integer.txt: ${txtValues.join(' ')}\nLargest: ${largest}`;}
+byId('q1aRun').addEventListener('click',q1aRun);q1aRun();
+
+// ---- 1c and 1d: integer.dat
+let datValues=[];
+function q1cRun(){datValues=Array.from({length:10},()=>randInt(1001));hexGroups('q1cHex',[...oosGroups(40),...datValues.map((v,i)=>({bytes:intBytes(v),label:`writeInt(${v})`,cls:i%2?'':'v1'}))]);byId('q1cSize').textContent=`${oosSize(40)} bytes`;byId('q1cSay').textContent='Every writeInt adds exactly 4 bytes, most significant byte first. 4 (header) + 2 (block marker) + 10 × 4 = 46 bytes, whatever the numbers are.';q1d();}
+function q1d(){let sum=0;const rows=[];datValues.forEach((v,i)=>{sum+=v;rows.push([`readInt() → ${v} · sum = ${sum}, count = ${i+1}`,'taken']);});rows.push(['readInt() → EOFException: no bytes left, so the loop ends','skipped']);setTrace('q1dTrace',rows);tileRow('q1dTiles',datValues.map((v,i)=>[v,`#${i+1}`]));byId('q1dOut').textContent=`integer.dat: ${datValues.join(' ')}\nAverage: ${javaFixed(sum/datValues.length,2)}`;}
+byId('q1cRun').addEventListener('click',q1cRun);q1cRun();
+
+// ---- 2a to 2d: choice checks
+choiceQuiz('q2aQuiz',['The file name is too long','\\d and \\m are not valid escape sequences in a String','PrintWriter cannot write .txt files'],1,'javac reports “illegal escape character”. Write "d:\\\\data\\\\matrix.txt" or "d:/data/matrix.txt", inside a try block.','Look at what a backslash means inside a Java String.');
+choiceQuiz('q2bQuiz',['It does not compile: the catch must be IOException','It compiles, but it writes nothing to data.txt','It does not compile: close() must be outside the try block'],1,'With the imports, javac accepts it; FileNotFoundException is exactly what new FileOutputStream throws. The only output is an empty data.txt.','Which statement can throw an exception, and which exception is it?');
+choiceQuiz('q2cQuiz',['Scanner has no readInt method: use ObjectInputStream for a binary file','num must be declared as double','data.dat must be renamed data.txt'],0,'javac reports “cannot find symbol … method readInt()”. Read a binary file with ObjectInputStream.readInt(), inside try and catch.','Which class has readInt?');
+choiceQuiz('q2dQuiz',['A char must be written in double quotes','ObjectOutputStream has no print method: use writeChar','close() must be called twice'],1,'javac reports “cannot find symbol … method print(char)”. writeChar(\'A\') writes the bytes 00 41.','Which class has print, and which has writeChar?');
+
+// ---- 3: a sentence in 8-bit binary
+function q3(){const s=byId('q3In').value;const bad=[...s].filter(c=>c.length>1||c.charCodeAt(0)>127);if(bad.length){tileRow('q3Tiles',[]);renderFile('q3File','');byId('q3Size').textContent='';byId('q3Out').textContent='Enter a sentence: '+s+'\nOnly ASCII characters (codes 0 to 127) fit in 8 bits.';byId('q3Say').textContent=`“${bad[0]}” is not an ASCII character, so it has no 8-bit ASCII code. The model stops with a message.`;return;}
+const groups=[...s].map(c=>c.charCodeAt(0).toString(2).padStart(8,'0'));const text=groups.join(' ')+'\n';tileRow('q3Tiles',[...s].map((c,i)=>[groups[i],c===' '?'space':`'${c}' ${c.charCodeAt(0)}`]));renderFile('q3File',text);byId('q3Size').textContent=`${utf8.encode(text).length} bytes`;
+byId('q3Out').textContent=`Enter a sentence: ${s}\ndata.txt holds ${groups.length} groups of 8 bits.\nSentence: ${groups.map(g=>String.fromCharCode(parseInt(g,2))).join('')}`;byId('q3Say').textContent=s===''?'An empty sentence writes an empty line: there are no groups to read back.':`Each character becomes 8 digits plus a space: ${s.length} characters make a ${utf8.encode(text).length}-byte file, about 9 times longer than the sentence. Reading splits at the spaces and turns each group back into a character with Integer.parseInt(bits, 2).`;}
+byId('q3In').addEventListener('input',q3);q3();
+const programs={"RandomIntegerFiles.java": "import java.io.EOFException;\nimport java.io.FileInputStream;\nimport java.io.FileNotFoundException;\nimport java.io.FileOutputStream;\nimport java.io.IOException;\nimport java.io.ObjectInputStream;\nimport java.io.ObjectOutputStream;\nimport java.io.PrintWriter;\nimport java.util.Random;\nimport java.util.Scanner;\n\npublic class RandomIntegerFiles {\n    public static void main(String[] args) {\n        Random generator = new Random();\n\n        // 1a. Store ten random integers from 0 to 1000 in the text file integer.txt.\n        try {\n            PrintWriter outputStream = new PrintWriter(new FileOutputStream(\"integer.txt\"));\n            for (int i = 0; i < 10; i++) {\n                outputStream.println(generator.nextInt(1001));   // 0 to 1000 inclusive\n            }\n            outputStream.close();\n        } catch (FileNotFoundException e) {\n            System.out.println(\"Problem with file output\");\n        }\n\n        // 1b. Read integer.txt, then display all the integers and the largest.\n        try {\n            Scanner inputStream = new Scanner(new FileInputStream(\"integer.txt\"));\n            int largest = Integer.MIN_VALUE;\n            System.out.print(\"integer.txt:\");\n            while (inputStream.hasNextInt()) {\n                int value = inputStream.nextInt();\n                System.out.print(\" \" + value);\n                if (value > largest) {\n                    largest = value;\n                }\n            }\n            inputStream.close();\n            System.out.println();\n            System.out.println(\"Largest: \" + largest);\n        } catch (FileNotFoundException e) {\n            System.out.println(\"integer.txt was not found\");\n        }\n\n        // 1c. Store ten random integers from 0 to 1000 in the binary file integer.dat.\n        try {\n            ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream(\"integer.dat\"));\n            for (int i = 0; i < 10; i++) {\n                outputStream.writeInt(generator.nextInt(1001));\n            }\n            outputStream.close();\n        } catch (IOException e) {\n            System.out.println(\"Problem with file output\");\n        }\n\n        // 1d. Read integer.dat, then display all the integers and their average.\n        try {\n            ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream(\"integer.dat\"));\n            int sum = 0;\n            int count = 0;\n            System.out.print(\"integer.dat:\");\n            try {\n                while (true) {\n                    int value = inputStream.readInt();   // EOFException at the end of the file\n                    System.out.print(\" \" + value);\n                    sum += value;\n                    count++;\n                }\n            } catch (EOFException e) {\n                // every integer has been read\n            }\n            inputStream.close();\n            System.out.println();\n            System.out.printf(\"Average: %.2f%n\", (double) sum / count);\n        } catch (FileNotFoundException e) {\n            System.out.println(\"integer.dat was not found\");\n        } catch (IOException e) {\n            System.out.println(\"Problem with file input\");\n        }\n    }\n}\n", "CorrectedStatements.java": "import java.io.FileInputStream;\nimport java.io.FileNotFoundException;\nimport java.io.FileOutputStream;\nimport java.io.IOException;\nimport java.io.ObjectInputStream;\nimport java.io.ObjectOutputStream;\nimport java.io.PrintWriter;\n\npublic class CorrectedStatements {\n    public static void main(String[] args) {\n        // 2a. In a String, \\ starts an escape sequence: write \\\\ for each backslash,\n        //     or use / , which Java also accepts on Windows. Opening the file needs try/catch.\n        try {\n            PrintWriter out = new PrintWriter(new FileOutputStream(\"d:/data/matrix.txt\"));\n            // same file: new FileOutputStream(\"d:\\\\data\\\\matrix.txt\")\n            out.close();\n            System.out.println(\"2a: matrix.txt opened\");\n        } catch (FileNotFoundException e) {\n            System.out.println(\"2a: \" + e.getMessage());   // no folder d:/data on this computer\n        }\n\n        // 2b. Compiles as given. It still needs the three imports above, and as written\n        //     it only creates (or empties) data.txt: add println statements to write data.\n        try {\n            PrintWriter out = new PrintWriter(new FileOutputStream(\"data.txt\"));\n            out.println(\"WIX1002\");\n            out.close();\n            System.out.println(\"2b: data.txt written\");\n        } catch (FileNotFoundException e) {\n            System.out.println(\"Problem with file output\");\n        }\n\n        // 2d. ObjectOutputStream has no print method: use writeChar, and catch IOException.\n        try {\n            ObjectOutputStream o = new ObjectOutputStream(new FileOutputStream(\"data.dat\"));\n            o.writeInt(2026);\n            o.writeChar('A');\n            o.close();\n            System.out.println(\"2d: data.dat written\");\n        } catch (IOException e) {\n            System.out.println(\"Problem with file output\");\n        }\n\n        // 2c. Scanner has no readInt. data.dat is a binary file, so read it with\n        //     ObjectInputStream (Scanner reads text files with nextInt instead).\n        int num;\n        try {\n            ObjectInputStream a = new ObjectInputStream(new FileInputStream(\"data.dat\"));\n            num = a.readInt();\n            a.close();\n            System.out.println(\"2c: num = \" + num);\n        } catch (FileNotFoundException e) {\n            System.out.println(\"data.dat was not found\");\n        } catch (IOException e) {\n            System.out.println(\"Problem with file input\");\n        }\n    }\n}\n", "SentenceToBinary.java": "import java.io.FileInputStream;\nimport java.io.FileNotFoundException;\nimport java.io.FileOutputStream;\nimport java.io.PrintWriter;\nimport java.util.Scanner;\n\npublic class SentenceToBinary {\n    // Postcondition: returns c as 8 binary digits, for example 'A' -> \"01000001\".\n    // Precondition: c is an ASCII character (code 0 to 127).\n    static String toBits(char c) {\n        String bits = Integer.toBinaryString(c);     // 'A' (65) -> \"1000001\"\n        while (bits.length() < 8) {\n            bits = \"0\" + bits;                       // pad on the left to 8 digits\n        }\n        return bits;\n    }\n\n    public static void main(String[] args) {\n        Scanner keyboard = new Scanner(System.in);\n        System.out.print(\"Enter a sentence: \");\n        String sentence = keyboard.nextLine();\n\n        for (int i = 0; i < sentence.length(); i++) {\n            if (sentence.charAt(i) > 127) {\n                System.out.println(\"Only ASCII characters (codes 0 to 127) fit in 8 bits.\");\n                return;\n            }\n        }\n\n        // Write one 8-bit group per character, separated by spaces.\n        try {\n            PrintWriter outputStream = new PrintWriter(new FileOutputStream(\"data.txt\"));\n            for (int i = 0; i < sentence.length(); i++) {\n                if (i > 0) {\n                    outputStream.print(\" \");\n                }\n                outputStream.print(toBits(sentence.charAt(i)));\n            }\n            outputStream.println();\n            outputStream.close();\n        } catch (FileNotFoundException e) {\n            System.out.println(\"Problem with file output\");\n            return;\n        }\n\n        // Read the groups back and turn each one into its character.\n        try {\n            Scanner inputStream = new Scanner(new FileInputStream(\"data.txt\"));\n            String decoded = \"\";\n            int groups = 0;\n            while (inputStream.hasNext()) {\n                String bits = inputStream.next();\n                decoded += (char) Integer.parseInt(bits, 2);   // base 2: \"01000001\" -> 65 -> 'A'\n                groups++;\n            }\n            inputStream.close();\n            System.out.println(\"data.txt holds \" + groups + \" groups of 8 bits.\");\n            System.out.println(\"Sentence: \" + decoded);\n        } catch (FileNotFoundException e) {\n            System.out.println(\"data.txt was not found\");\n        }\n    }\n}\n"};
+document.querySelectorAll(".downloadJava").forEach(b=>b.onclick=()=>download(programs[b.dataset.program],b.dataset.program));
+</script></body></html>

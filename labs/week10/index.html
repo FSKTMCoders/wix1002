@@ -1,1 +1,515 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="WIX1002 Week 10 labs materials."><title>Week 10 Labs · WIX1002</title><link rel="stylesheet" href="../../assets/course.css"></head><body><header><div class="topbar"><a href="../../" aria-label="WIX1002 course home"><img class="logo" src="https://portal.um.edu.my/frontpage-umportal/assets/images/img-logo-UM-new.webp" alt="Universiti Malaya"></a><span class="courselabel">WIX1002 · LABS</span><nav class="topnav" aria-label="Course navigation"><a href="../../lectures/">Lectures</a><a href="../../labs/" aria-current="page">Labs</a><a href="../../tutorials/">Tutorials</a></nav></div></header><main><div class="placeholder"><div class="eyebrow">WIX1002 · LABS · WEEK 10</div><h1>Lab materials<br><span>coming soon</span></h1><p>Week 10 labs materials have not been released yet.</p><div class="actions"><a class="open" href="../">All weekly labs</a><a class="secondary" href="../../">Course home</a></div></div></main><footer><span>Faculty Of Computer Science and Information Technology<br>Universiti Malaya</span><span>WIX1002 · Fundamentals of Programming</span></footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 10 · Lab 7 · File Input and Output · WIX1002</title><meta name="description" content="WIX1002 Week 10 Lab 7 for JDK 27: a course table in a binary file and a lookup by code, a web page saved to index.htm, each line of a text file reversed, character, word and line counts, person.dat records sorted by name, and product and order files merged, with interactive file views, data files and Java models."><style>
+:root{--ink:#18304b;--navy:#092b58;--blue:#175db0;--teal:#087f83;--gold:#efbd44;--paper:#f5f8fc;--line:#d7e3ee;--muted:#51657b}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;font:18px/1.65 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}a{color:var(--blue)}button,input{font:inherit}button,a.button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ecad27;outline-offset:4px}header{height:82px;background:white;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 30px;border-bottom:1px solid var(--line);gap:20px}.brand{display:flex;align-items:center;gap:20px}.brand img{width:188px;height:55px;object-fit:contain}.brand small{font-size:13px;line-height:1.45;color:var(--muted);border-left:1px solid var(--line);padding-left:20px}.tools{display:flex;gap:8px;align-items:center}.secondary{background:white;border:1px solid #b7cce0;color:var(--navy);border-radius:8px;padding:8px 15px;font-size:14px}.button{background:var(--navy);color:white;border:0;border-radius:8px;padding:11px 20px;display:inline-block;text-decoration:none;font-size:16px}.progress{height:3px;background:var(--gold);position:fixed;top:81px;left:0;z-index:30;width:0}.layout{display:grid;grid-template-columns:275px minmax(0,1fr);max-width:1600px;margin:auto}aside{position:sticky;top:85px;height:calc(100vh - 85px);overflow:auto;padding:26px 20px 40px;border-right:1px solid var(--line)}aside h3{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin:0 12px 16px}nav a{display:flex;gap:12px;padding:10px 12px;font-size:13px;line-height:1.4;color:var(--muted);text-decoration:none;border-radius:7px}nav a span{font-weight:700;color:#899aaf}nav a:hover,nav a.active{background:#e5eef9;color:var(--navy)}main{min-width:0;padding:34px 45px 80px}.lesson{background:white;border:1px solid var(--line);border-radius:16px;padding:44px;margin-bottom:32px;box-shadow:0 4px 14px #15375504;scroll-margin-top:100px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:3px;color:var(--teal)}.eyebrow span{color:#8b9eb3}h2{font-size:clamp(30px,3vw,46px);line-height:1.2;letter-spacing:-1.2px;color:var(--navy);margin:14px 0 18px}h3{font-size:21px;line-height:1.35;color:var(--navy);margin:16px 0 10px}p{margin:12px 0}.lead{font-size:21px;line-height:1.55;color:var(--muted);margin-bottom:28px}.accent{color:var(--teal)}.instructor{font-size:22px;font-weight:650}.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}.bigidea{font-size:26px;line-height:1.4;margin:28px 0}.heroart{padding:35px;background:#edf5fb;border-radius:20px;text-align:center}.orbit{border:1px solid #b8cce0;border-radius:10px;background:white;padding:14px;font-size:18px;font-weight:600}.orbit.dark{color:white;background:var(--navy);border:0}.linkline{width:2px;height:25px;background:var(--teal);margin:auto}.heroart p{font-size:14px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}.cards article{border-top:3px solid var(--teal);padding:8px 19px 18px;background:#f4f8fc;border-radius:0 0 9px 9px}.cards p{margin-bottom:0}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin:22px 0}.split>div{min-width:0}.callout{border-left:4px solid var(--teal);background:#eaf7f5;border-radius:0 8px 8px 0;padding:18px 22px;margin:24px 0}.activity{border:1px solid #eed58e;background:#fff9e8;padding:20px 24px;border-radius:10px;margin:24px 0}.activity>b{color:#80601a}.note,.source{font-size:14px;color:var(--muted);margin:20px 0}.note{padding-top:15px;border-top:1px solid var(--line)}pre{background:#102943;color:#e4f2ff;border-radius:10px;padding:22px;overflow:auto;font:15px/1.8 Consolas,"Courier New",monospace;tab-size:4;margin:15px 0}code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:#eaf0f7;padding:2px 5px;border-radius:4px;color:#164880}pre code{background:none;padding:0;color:inherit;font-size:inherit}.tablewrap{overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:16px;text-align:left}th{background:#edf3fa;color:var(--navy);font-size:13px;letter-spacing:.3px}th,td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600}details{border:1px solid var(--line);border-radius:8px;margin:15px 0;background:#fbfdff}summary{cursor:pointer;font-weight:600;padding:15px 19px;color:var(--navy)}details>div,details>p,details>pre{margin:0;padding:0 20px 20px}details>pre{margin:10px 20px 20px;padding:16px}ul,ol{padding-left:24px}li{padding-left:5px;margin:8px 0}.steps{list-style:none;counter-reset:step;padding:0}.steps li{counter-increment:step;position:relative;border-bottom:1px solid var(--line);padding:16px 0 16px 58px;margin:0}.steps li::before{content:counter(step);position:absolute;left:0;top:18px;width:34px;height:34px;border-radius:50%;background:#e7f1fb;color:var(--blue);font-weight:700;text-align:center;line-height:34px}.steps p{margin:5px 0}.ipo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.ipo article{background:#edf4fb;padding:22px;border-radius:12px}.ipo article:nth-child(2){background:#e9f7f4}.ipo article:nth-child(3){background:#fff6da}.ipo span{font-size:12px;letter-spacing:2px;font-weight:700}.ipo label{display:block;font-size:14px}.ipo input{width:100%;border:1px solid #b9cddd;border-radius:6px;padding:10px;background:white}.result{font-size:23px;font-weight:700;color:var(--navy);display:block;margin-top:20px;overflow-wrap:anywhere}.symbols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;text-align:center;font-size:14px}.symbols svg{width:100%;height:90px;fill:#edf4fb;stroke:#175db0;stroke-width:2}.symbols p{margin:5px 0}.flowchart{width:100%;max-height:650px;background:#f7faff;border-radius:12px;padding:10px}.flowchart rect,.flowchart g path{fill:#e4f1fa;stroke:#244f80;stroke-width:2}.flowchart g:has(path) path{fill:#edf8f1}.flowchart text{font:17px "Segoe UI",sans-serif;fill:#18304b}.flowchart .arrow{fill:none;stroke:#244f80;stroke-width:2}.tint{background:#eef4fa;padding:20px;border-radius:10px}.quizitem{padding:24px 0;border-bottom:1px solid var(--line)}.quizitem h3{font-size:19px}.answers{display:grid;gap:8px}.answers button{text-align:left;background:white;border:1px solid #bfd2e4;border-radius:7px;padding:12px 16px;color:var(--ink);font-size:16px}.answers button.selected{border:2px solid var(--blue);background:#eef5ff}.feedback{font-size:16px;padding:12px 0}.correct{color:#076d50}.incorrect{color:#8c431c}.bottomnav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);padding:10px 30px;display:none;align-items:center;justify-content:center;gap:22px;z-index:30}.bottomnav span{font-size:14px;color:var(--muted)}body.teach .layout{display:block;max-width:1250px}body.teach aside{display:none}body.teach main{padding:26px 35px 95px}body.teach .lesson{display:none;margin:0;min-height:calc(100vh - 215px)}body.teach .lesson.current{display:block}body.teach .bottomnav{display:flex}body.teach h2{font-size:42px}footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 50px}#menuButton{display:none}
+@media(max-width:1100px){.layout{grid-template-columns:230px minmax(0,1fr)}main{padding:25px}.lesson{padding:30px}.three,.ipo{grid-template-columns:1fr}.three pre{font-size:14px}.hero{grid-template-columns:1fr}.heroart{display:none}.symbols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){body{font-size:17px}header{padding:10px 15px;height:76px}.brand img{width:145px;height:48px}.brand small{display:none}.tools{gap:5px}.secondary{padding:7px 9px;font-size:12px}.progress{top:75px}#menuButton{display:block}.layout{display:block}aside{display:none;position:fixed;top:76px;left:0;background:white;z-index:19;width:min(340px,90vw);height:calc(100vh - 76px)}body.menu-open aside{display:block}main{padding:18px 12px 50px}.lesson{padding:24px 19px;border-radius:10px}.cards,.split{grid-template-columns:1fr;gap:16px}h2,body.teach h2{font-size:31px}.lead{font-size:19px}.symbols{grid-template-columns:repeat(2,1fr)}body.teach main{padding:18px 12px 90px}.bottomnav{padding:10px}pre{font-size:13px;padding:16px}th,td{padding:12px;font-size:14px}.instructor{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,aside,.tools,.progress,.bottomnav,footer,.button,.secondary{display:none!important}.layout{display:block}main{padding:0}.lesson,body.teach .lesson{display:block!important;min-height:0;border:0;box-shadow:none;padding:16px 0;margin:0 0 30px;break-inside:auto}h2{font-size:27px}.lead{font-size:17px}body{background:white;font-size:13px}pre{white-space:pre-wrap;background:#f0f4f9;color:#162c43;font-size:11px}h2,h3,summary{break-after:avoid}tr,pre,.cards article,.activity{break-inside:avoid}.flowchart{max-height:430px}details>div,details>p{display:block}.heroart{display:none}table{font-size:12px}.quizitem{break-inside:avoid}}
+
+/* Larger lecture typography and explicit form contrast. */
+:root{color-scheme:light}body{font-size:22px;line-height:1.65}.layout{max-width:1800px;grid-template-columns:270px minmax(0,1fr)}main{padding:32px}.lesson{padding:40px}h2,body.teach h2{font-size:clamp(38px,3.5vw,54px)}h3{font-size:26px}.lead{font-size:26px}.instructor{font-size:27px}.bigidea{font-size:31px}.eyebrow{font-size:15px}nav a{font-size:16px}nav a span{font-size:14px}.note,.source{font-size:18px}.brand small{font-size:15px}.secondary{font-size:16px}.button{font-size:20px}.bottomnav span{font-size:18px}pre{font-size:19px;line-height:1.8}table{font-size:20px}th{font-size:17px}.symbols{font-size:19px}.symbols svg{height:110px}.result{font-size:30px}.ipo label{font-size:19px}.ipo span{font-size:16px}.quizitem h3{font-size:24px}.answers button,.feedback{font-size:21px}.orbit{font-size:23px}.heroart p{font-size:18px}.flowchart text{font-size:20px}body.teach .layout{max-width:1600px}.three{grid-template-columns:1fr}.three article{display:grid;grid-template-columns:1fr 1.5fr;column-gap:25px}.three article h3{grid-column:1;grid-row:1}.three article p{grid-column:1;grid-row:2}.three article pre{grid-column:2;grid-row:1 / span 3;font-size:19px;white-space:pre-wrap}.ipo input,.circlelab input{color:#092b58!important;-webkit-text-fill-color:#092b58!important;caret-color:#092b58;opacity:1;color-scheme:light;background:#fff!important;border:2px solid #829fbc;border-radius:8px;font:700 27px/1.4 "Segoe UI",Arial,sans-serif;width:100%;min-height:64px;padding:12px 16px}.ipo input::selection,.circlelab input::selection{background:#cfe5ff;color:#092b58}input:focus-visible{outline:3px solid #e4af29;outline-offset:3px}#screenStatus:not(:empty){position:fixed;top:90px;right:25px;max-width:420px;background:#fff7df;border:1px solid #e3c471;padding:15px;z-index:100;font-size:18px;border-radius:8px}.newvisual{background:#f3f8fe;border:1px solid #cbdced;border-radius:15px;padding:26px;margin:28px 0 34px}.newvisual>svg{display:block;width:100%;height:auto}.newvisual figcaption{font-size:18px;color:#4d647c;margin-top:20px;line-height:1.6}.vtitle{font:700 23px "Segoe UI",Arial,sans-serif;fill:#092b58}.vsub{font:20px "Segoe UI",Arial,sans-serif;fill:#3d5872}.visualkicker,.languagevisual span,.javajourney span,.aiworkflow span,.formularesult span{font-size:15px;color:#087f83;letter-spacing:1.3px;font-weight:700;display:block;margin-bottom:10px}.languagevisual,.javajourney,.aiworkflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.languagevisual>div,.javajourney>div,.aiworkflow>div{padding:20px;background:#fff;border:1px solid #cfdeee;border-radius:10px;min-width:0}.languagevisual strong,.javajourney strong,.aiworkflow strong{display:block;font-size:25px;color:#092b58;margin-bottom:15px}.languagevisual code,.javajourney code{display:block;overflow-wrap:anywhere;font-size:18px;margin-bottom:15px}.languagevisual p,.aiworkflow p{font-size:20px}.languagevisual figcaption{grid-column:1 / -1}.binary{font:23px Consolas,monospace;letter-spacing:2px;color:#175db0;padding:8px;background:#eef5fd}.javajourney small{font-size:19px;display:block;color:#4d647c}.javajourney small code{display:inline;font-size:inherit}.platforms{margin:20px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px;font-size:20px}.platforms span{padding:8px 20px;border:1px solid #aac6e1;border-radius:6px;background:#fff}.selectionlab,.circlelab{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.selectionlab figcaption,.circlelab figcaption{grid-column:1 / -1}.selectionlab label,.circlelab label{font-size:22px;font-weight:600;display:block}.selectionlab input{width:100%;margin:22px 0 4px;accent-color:#175db0;min-height:25px}.rangelabels{display:flex;justify-content:space-between;font-size:18px}.decisionoutput{border-left:4px solid #087f83;padding:20px;background:#e2f5ee;border-radius:0 12px 12px 0}.decisionoutput strong{display:block;font-size:27px;margin:15px 0}.decisionoutput p{font-size:20px}.classframe{padding:22px;border:3px solid #175db0;border-radius:12px;color:#175db0}.methodframe{padding:20px;border:3px solid #087f83;border-radius:10px;margin-top:18px;color:#087f83}.statementframe{padding:18px;border-left:5px solid #bb870b;background:#fff6d9;color:#18304b;margin-top:18px}.statementframe code{font-size:22px;overflow-wrap:anywhere}.statementframe p{font-size:20px}.feedbackstrip{background:#e1f2ed;border-left:5px solid #087f83;padding:18px;margin-top:20px;font-size:21px}.circlelab svg{width:100%;height:auto}.formularesult{padding:18px;background:white;border-radius:9px;margin-top:18px;border:1px solid #cbdced}.formularesult output{font-size:28px;font-weight:700;color:#092b58}#circleFeedback{font-size:19px}.heroart{display:block}
+@media(max-width:1200px){.languagevisual,.javajourney,.aiworkflow{grid-template-columns:1fr}.languagevisual figcaption{grid-column:1}.newvisual>svg{min-width:650px}.newvisual:has(>svg){overflow-x:auto}.ipo{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.heroart{padding:20px}.newvisual .vsub{font-size:21px}.symbols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){body{font-size:20px}header{height:auto;min-height:112px;flex-wrap:wrap;padding:10px 14px;gap:9px}.brand{width:100%}.brand img{width:165px;height:45px}.tools{width:100%;justify-content:space-between}.secondary{font-size:13px;padding:7px 9px}.progress{top:111px}aside{top:112px;height:calc(100vh - 112px)}html{scroll-padding-top:128px}.lesson{scroll-margin-top:128px;padding:25px 20px}main{padding:16px 12px}.lead{font-size:23px}h2,body.teach h2{font-size:36px}h3{font-size:25px}.instructor{font-size:23px}.bigidea{font-size:26px}pre{font-size:17px}.note,.source{font-size:17px}th,td{font-size:18px;padding:12px}.selectionlab,.circlelab{grid-template-columns:1fr}.selectionlab figcaption,.circlelab figcaption{grid-column:1}.three article{display:block}.three article pre{font-size:17px}.newvisual{padding:18px;margin:25px 0}.statementframe code{font-size:17px}.classframe,.methodframe{padding:15px}.heroart p{font-size:18px}.symbols{font-size:17px;grid-template-columns:repeat(2,1fr)}.button{font-size:18px}body.teach main{padding-bottom:100px}.bottomnav span{font-size:16px}}
+@media print{.newvisual{break-inside:avoid;padding:15px;margin:16px 0}.newvisual>svg{min-width:0;max-height:240px}.newvisual figcaption{font-size:11px}.languagevisual,.javajourney,.aiworkflow{grid-template-columns:repeat(3,1fr)}.languagevisual strong,.javajourney strong,.aiworkflow strong{font-size:16px}.newvisual p,.newvisual small{font-size:12px}.newvisual span,.languagevisual code,.javajourney code{font-size:10px}body{font-size:13px}h2,body.teach h2{font-size:27px}h3{font-size:18px}.lead{font-size:17px}table,th,td{font-size:12px}pre,.three article pre{font-size:11px}.note{font-size:11px}.circlelab{grid-template-columns:1fr 1fr}.formularesult output{font-size:18px}.ipo input,.circlelab input{font-size:18px;min-height:40px}#screenStatus{display:none}}
+.facultyname{font-size:25px;line-height:1.55;color:var(--navy);margin:0 0 25px}.facultyname strong{font-weight:700;display:inline-block;margin-top:8px}@media(max-width:760px){.facultyname{font-size:22px}}@media print{.facultyname{font-size:17px}}.coursehome{display:inline-block;color:#087f83;font-size:20px;font-weight:650;text-decoration:none;margin:0 0 22px;padding:8px 0}body.teach .coursehome{font-size:18px;margin-bottom:8px}@media print{.coursehome{display:none}}
+input[type=number],select{color:#092b58;background:#fff;border:2px solid #829fbc;border-radius:8px;font:700 25px/1.4 Arial;padding:12px;width:100%;max-width:340px;display:block;margin:12px 0}input[type=checkbox]{width:23px;height:23px;accent-color:#087f83;vertical-align:middle;margin-right:8px}label{font-size:22px;display:block}.controls{display:flex;flex-wrap:wrap;gap:25px}.trace{display:grid;gap:10px;margin:20px 0}.trace div{padding:12px 16px;border-left:4px solid #9fb3c9;background:#e9f0f7;font-size:21px}.trace div.taken{border-color:#087f83;background:#e2f4ee}.trace div.skipped{opacity:.65}.prompt{border:1px solid #cbdced;background:#f0f6fd;border-radius:12px;padding:25px}.download{margin-bottom:15px}pre{tab-size:4}.heroart .cards{font-size:20px}body.teach .lesson{height:auto} @media print{details{break-inside:auto}.download{display:none}.trace{display:block}}@media(max-width:760px){header{height:125px;display:grid;grid-template-columns:1fr;gap:4px;padding:8px 15px}.brand img{height:45px}.tools{display:flex;justify-content:flex-start;gap:5px}.tools .secondary{font-size:12px;padding:7px 8px}.progress{top:124px}aside{top:125px;height:calc(100vh - 125px)}.lesson{scroll-margin-top:140px}html{scroll-padding-top:140px}.controls{display:block}.controls label{margin:10px 0}.trace div{font-size:18px}label{font-size:20px}}
+@media print{body{font-size:13px}.lead{font-size:17px}h2,body.teach h2{font-size:27px}h3{font-size:18px}pre{font-size:11px}th,td{font-size:12px}.eyebrow,.note,.source{font-size:11px}.newvisual{padding:12px}.result{font-size:17px}.trace div{font-size:13px}.facultyname,.instructor{font-size:17px}input[type=number],select{font-size:15px}.cards{display:block}.cards article{margin-bottom:12px}}
+
+textarea{display:block;width:100%;border:2px solid #829fbc;border-radius:8px;background:#fff;color:#092b58;font:19px/1.6 Consolas,monospace;padding:15px;resize:vertical;margin:12px 0}input[type=number]{color:#092b58;background:white}.complete{padding:15px;background:#eaf7f5;border-radius:8px;margin-top:25px;font-size:19px}.feedback{min-height:40px}.typefeedback{font-size:17px;display:block;margin-top:10px}.flow svg{display:block;max-width:650px;margin:auto}.lesson>label{margin-top:25px}.tools a{color:#092b58;text-decoration:none}.resourcebar{display:flex;gap:12px;flex-wrap:wrap}.resourcebar .secondary{display:inline-block;text-decoration:none}.storage-note{font-size:17px;color:#51657b}#saveStatus:not(:empty){padding:12px;color:#8c431c}.counter{font-size:25px;font-weight:700}.note-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.note-grid{grid-template-columns:1fr}.tools a{font-size:12px}.tools{flex-wrap:wrap}header{height:140px}aside{top:140px;height:calc(100vh - 140px)}.progress{top:139px}.lesson{scroll-margin-top:150px}th,td{font-size:16px}select{font-size:17px;max-width:200px}}@media print{textarea,.complete,.storage-note,.resourcebar,button{display:none}.flow{break-inside:avoid}header{display:none!important}}
+input[type=text]{color:#092b58;background:#fff;border:2px solid #829fbc;border-radius:8px;font:700 25px/1.4 Arial;padding:12px;width:100%;max-width:340px;display:block;margin:12px 0}.controls input[type=number]{max-width:200px}.controls select{max-width:200px}#q3Explorer pre{min-height:60px}#q3Explorer h3{margin-top:0}.numbertiles div.picked{background:#e2f4ee;border-color:#087f83}.dice div{font-size:44px;line-height:1.1;text-align:center}.dice div:last-child{font-size:30px}#commissionRows tr.band td{background:#e2f4ee}#circlePlot{max-width:420px;margin:auto}.split .newvisual>svg{min-width:0}@media(max-width:760px){input[type=text]{font-size:19px}.dice div{font-size:34px}}@media print{input[type=text]{font-size:15px}}
+
+.trace div{overflow-wrap:anywhere}.source-note{font-size:18px;color:#51657b}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0}.tiles span{min-width:52px;text-align:center;border:2px solid #b7cce0;border-radius:7px;background:#fff;padding:5px 5px 3px;font:700 20px/1.3 Consolas,"Courier New",monospace;color:#092b58}.tiles span small{display:block;font:600 13px/1.3 "Segoe UI",Arial,sans-serif;color:#51657b;white-space:nowrap}.tiles span.hit{background:#e2f4ee;border-color:#087f83}.tiles span.min,.tiles span.cmp{background:#fff1d0;border-color:#bb870b}.tiles span.rej{background:#fde6e1;border-color:#b5432a;text-decoration:line-through}.tiles span.miss{opacity:.45}.tiles span.out{opacity:.38}table.numeric td{text-align:right;font-family:Consolas,monospace}table.numeric td:first-child{text-align:left}table.numeric td.total{font-weight:700;color:#092b58}p code,li code,td code,.callout code{overflow-wrap:anywhere}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:17px;color:var(--muted);margin-top:10px}.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;border:2px solid;vertical-align:-2px;margin-right:6px}.say{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid #087f83;background:#e2f4ee;font-size:19px;line-height:1.5;color:#123}.say:empty{display:none}
+/* Week 8 · Lab 6 methods visuals */
+.dots{margin:14px 0 6px;color:#087f83;font:18px/1.15 Consolas,"Courier New",monospace;letter-spacing:3px}.emptyrow{font-size:16px;color:#51657b}
+.tiles span.over{background:#fde6e1;border-color:#b5432a}
+pre.console{background:#102943;color:#e4f2ff;font:18px/1.5 Consolas,"Courier New",monospace;border-radius:8px;padding:12px 16px;min-height:48px;white-space:pre;overflow:auto;margin:14px 0}
+table.mini{font-size:17px}table.mini th,table.mini td{padding:8px 12px}table.mini td{font-family:Consolas,"Courier New",monospace}tr.hitrow td{background:#e2f4ee}
+.newvisual .controls{margin:10px 0;align-items:flex-end}.newvisual h3{margin-top:22px}
+@media(max-width:760px){.dots{font-size:14px;letter-spacing:2px}pre.console{font-size:15px}table.mini{font-size:14px}table.mini th,table.mini td{padding:6px 8px}}
+@media print{pre.console{font-size:11px;background:#f0f4f9;color:#162c43;white-space:pre-wrap}.dots{font-size:10px}table.mini{font-size:11px}.tiles span.over{background:#fde6e1}}
+/* Week 10 · file views */
+/* Week 9 · file input and output visuals */
+.filebox{font:600 19px/1.75 Consolas,"Courier New",monospace;background:#fff;border:2px solid #b7cce0;border-radius:10px;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere;color:#092b58;min-height:52px;margin:6px 0}.filebox .nl{color:#8aa0b5;font-weight:400}.filebox .done{color:#8aa0b5}.filebox .hit{background:#e2f4ee;box-shadow:0 0 0 2px #087f83;border-radius:3px}.filebox .cur{display:inline-block;width:3px;height:1.2em;margin:0 1px;background:#c0562a;vertical-align:-4px;border-radius:2px}.filebox.empty{color:#51657b;font-style:italic;font-weight:400}
+.filehead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font:700 15px "Segoe UI",Arial,sans-serif;color:#51657b;margin-top:12px}.filehead b{color:#087f83;letter-spacing:1.3px}
+.hex{display:flex;flex-wrap:wrap;gap:12px 8px;margin:12px 0}.hex .grp{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}.hex .grp code{font:700 18px Consolas,monospace;padding:6px 9px;border-radius:6px;background:#e5eef9;color:#092b58;border:2px solid #175db0;white-space:normal;overflow-wrap:anywhere}.hex .grp.hdr code{background:#eef2f6;border-color:#9fb3c9;color:#51657b}.hex .grp.blk code{background:#fff1d0;border-color:#bb870b}.hex .grp.v1 code{background:#e2f4ee;border-color:#087f83}.hex .grp.txt code{background:#fff;border-color:#9fb3c9}.hex .grp small{font:600 14px/1.35 "Segoe UI",Arial,sans-serif;color:#51657b;max-width:260px}.hex.tight .grp code{font-size:15px;padding:3px 6px}
+.sizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}.sizes>div{background:#fff;border:1px solid #cfdeee;border-radius:10px;padding:16px 18px;min-width:0}.sizes strong{display:block;font-size:24px;color:#092b58;margin-bottom:4px}
+.wrapfig{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:10px 0}.wrapbox{display:inline-block;border:3px solid #087f83;border-radius:12px;padding:10px 14px;background:#e2f4ee;font:700 19px Consolas,monospace;color:#092b58;text-align:center;overflow-wrap:anywhere}.wrapbox .inner{display:inline-block;border:3px dashed #175db0;border-radius:10px;padding:8px 12px;background:#fff;margin:6px 4px}.wrapbox small,.wrapbox .inner small{display:block;font:600 14px "Segoe UI",Arial,sans-serif;color:#51657b;margin-top:4px}
+.calllog{display:grid;gap:6px;margin:12px 0;font:17px/1.5 Consolas,"Courier New",monospace;max-height:360px;overflow:auto}.calllog div{background:#fff;border-left:4px solid #087f83;padding:6px 12px;overflow-wrap:anywhere}.calllog div.err{border-left-color:#b5432a;background:#fde6e1}.calllog div small{display:block;font:500 15px/1.4 "Segoe UI",Arial,sans-serif;color:#51657b}
+.callbtns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#scBtns button{font:700 17px Consolas,"Courier New",monospace}
+.flist{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:12px 0}.flist label{display:flex;gap:6px;align-items:center;font:600 18px Consolas,monospace;color:#092b58;background:#fff;border:1px solid #cfdeee;border-radius:8px;padding:8px 10px}
+.memrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch;margin:10px 0}.memrow>div{background:#fff;border:1px solid #cfdeee;border-radius:10px;padding:14px 16px;min-width:0}.memrow b{display:block;color:#092b58;font-size:20px}.memrow p{font-size:19px;margin:6px 0 0}.memrow .gone{opacity:.55;text-decoration:line-through}
+.rdrows{display:grid;gap:8px;margin:10px 0}.rdrows>div{display:grid;grid-template-columns:minmax(150px,1fr) minmax(170px,1fr) minmax(0,1.6fr);gap:10px;align-items:center;background:#fff;border:1px solid #cfdeee;border-radius:8px;padding:8px 12px}.rdrows select{margin:0;font-size:18px;padding:6px 8px}.rdrows code{overflow-wrap:anywhere}.rdrows code:empty{visibility:hidden}.rdrows .ok{color:#076d50;font-weight:700}.rdrows .bad{color:#8c431c;font-weight:700}
+.fi td:first-child{font-family:Consolas,monospace;font-weight:700;color:#092b58}
+@media(max-width:900px){.sizes,.memrow{grid-template-columns:1fr}.rdrows>div{grid-template-columns:1fr}}
+@media(max-width:760px){.filebox{font-size:16px}.hex .grp code{font-size:15px}.calllog{font-size:15px}#scBtns button{font-size:15px;padding:7px 9px}.wrapbox{font-size:15px}.flist label{font-size:16px}}
+@media print{.filebox{font-size:11px;padding:4px 8px}.hex .grp code{font-size:10px;padding:2px 4px}.hex .grp small{font-size:9px}.calllog{font-size:10px;max-height:none}.callbtns,.flist{display:none}.wrapbox{font-size:11px}.sizes strong,.memrow b{font-size:14px}.memrow p{font-size:11px}.rdrows>div{font-size:11px}}
+.filebox{max-height:420px;overflow:auto}textarea.inputbox{font:600 18px/1.5 Consolas,"Courier New",monospace}.trace div{overflow-wrap:anywhere}.choicebar button{text-align:left}
+</style></head><body><header><div class="brand"><a href="../../" aria-label="Course home"><img src="https://portal.um.edu.my/frontpage-umportal/assets/images/img-logo-UM-new.webp" alt="Universiti Malaya"></a><small>WIX1002 · WEEK 10<br>Lab 07 · JDK 27</small></div><div class="tools"><button class="secondary" id="menuButton">Contents</button><button class="secondary" id="teachButton" aria-pressed="false">Teach mode</button><button class="secondary" id="fullscreenButton">Fullscreen</button><button class="secondary" id="printButton">Print / PDF</button></div></header><div id="screenStatus" role="status"></div><div class="progress"></div><div class="layout"><aside><h3>Week 10 · Lab 7</h3><nav><a href="#s1"><span>00</span>Overview and downloads</a><a href="#q1"><span>01</span>Course names in a binary file</a><a href="#q2"><span>02</span>Save a web page to index.htm</a><a href="#q3"><span>03</span>Reverse every line</a><a href="#q4"><span>04</span>Characters, words and lines</a><a href="#q5"><span>05</span>person.dat sorted by name</a><a href="#q6"><span>06</span>Merge products and orders</a><a href="#finish"><span>07</span>Run, test, and explain</a></nav></aside><main><section class="lesson" id="s1"><div class="eyebrow">WEEK 10 · LAB 07</div><h2>File Input and Output</h2><p class="lead">Six programs that apply the Week 9 lecture: a binary file of course records, a web page copied into a text file, line-by-line text processing, records read from a binary file and sorted, and two text files merged.</p><p class="facultyname">Faculty Of Computer Science and Information Technology<br><strong>Universiti Malaya</strong></p><p class="instructor">Ts. Dr. Mohamad Hazim Md Hanif</p><div class="resourcebar"><a class="button" href="#q1">Start Question 1</a><a class="secondary" download="L-1002-07.pdf" href="L-1002-07.pdf">Download original Lab 7 PDF</a><a class="secondary" download="Lab07.zip" href="Lab07.zip">Download the Lab 7 data files (Lab07.zip)</a><a class="secondary" href="../../lectures/week9/">Review Week 9 lecture</a><a class="secondary" href="../../tutorials/week10/">Tutorial 7</a></div><div class="callout">Week 10 uses Lab 7 (Week 9 was the Viva 2 session, with no lab). Lab 7 practises the Week 9 lecture, File Input and Output. Put the data files in the folder your program runs from (in NetBeans, the project folder).</div><div class="tablewrap"><table class="mini"><thead><tr><th>File in Lab07.zip</th><th>Size</th><th>Used by</th></tr></thead><tbody><tr><td>person.dat</td><td>103 bytes</td><td>Question 5 (binary: 5 records)</td></tr><tr><td>product.txt</td><td>178 bytes</td><td>Question 6 (7 products)</td></tr><tr><td>order.txt</td><td>83 bytes</td><td>Question 6 (5 orders)</td></tr><tr><td>course.txt</td><td>241 bytes</td><td>No question names it; the models for Questions 3 and 4 use it as a sample text file</td></tr><tr><td>lecturer.txt</td><td>214 bytes</td><td>No question names it; also a good test file for Questions 3 and 4</td></tr></tbody></table></div><p class="counter" id="completionCount" aria-live="polite">0 / 6 tasks completed</p><p class="storage-note">Notes and completion ticks are saved in this browser when storage is available. They are not submitted or graded. Export your notes before changing devices.</p><div class="resourcebar"><button class="secondary" id="exportNotes">Export my lab notes</button><button class="secondary" id="resetProgress">Clear my notes and progress</button><a class="secondary" id="downloadAll" download="Lab7-JDK27-Models.zip" href="Lab7-JDK27-Models.zip">Download all Java models and data files (ZIP)</a></div><p id="saveStatus" role="status"></p></section>
+
+<section class="lesson" id="q1"><div class="eyebrow">LAB 07 · QUESTION 01</div><h2>Course names in a binary file</h2><p class="lead">Write a program that stores the table below in a binary file named coursename.dat. Then, ask the user to enter a course code. The program displays the course name from coursename.dat.</p><div class="tablewrap"><table class="mini"><thead><tr><th>Course Code</th><th>Course Name</th></tr></thead><tbody><tr><td>WXES1116</td><td>Programming I</td></tr><tr><td>WXES1115</td><td>Data Structure</td></tr><tr><td>WXES1110</td><td>Operating System</td></tr><tr><td>WXES1112</td><td>Computing Mathematics I</td></tr></tbody></table></div><div class="newvisual"><div class="filehead"><b>COURSENAME.DAT IN HEXADECIMAL</b><span id="q1Size"></span></div><div id="q1Hex" class="hex tight"></div><label for="q1Code">Enter a course code</label><input type="text" id="q1Code" value="WXES1110" maxlength="20" autocomplete="off" spellcheck="false"><div id="q1Trace" class="trace" aria-live="polite"></div><pre class="console" id="q1Out"></pre></div><details><summary>Model plan</summary><div><pre><code>WRITE coursename.dat: for each row, writeUTF(code), then writeUTF(name)
+READ wanted code from the keyboard
+OPEN coursename.dat
+REPEAT until found or EOFException
+    code = readUTF(), name = readUTF()
+    IF code equals wanted (ignoring case) THEN found = name
+DISPLAY found, or "not found"</code></pre><p>Read the pairs in the same order and with the same method as they were written: two <code>readUTF</code> calls per record. Comparing with <code>equalsIgnoreCase</code> accepts <code>wxes1116</code> too; the model also trims spaces from the input.</p></div></details><details><summary>Reveal complete JDK 27 program</summary><div><pre><code>import java.io.EOFException;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.util.Scanner;
+
+public class CourseNameBinary {
+    public static void main(String[] args) {
+        String[] codes = {"WXES1116", "WXES1115", "WXES1110", "WXES1112"};
+        String[] names = {"Programming I", "Data Structure", "Operating System", "Computing Mathematics I"};
+
+        // 1. Store the table: a course code, then its name, for every row.
+        try {
+            ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream("coursename.dat"));
+            for (int i = 0; i &lt; codes.length; i++) {
+                outputStream.writeUTF(codes[i]);
+                outputStream.writeUTF(names[i]);
+            }
+            outputStream.close();
+        } catch (IOException e) {
+            System.out.println("Problem with file output");
+            return;
+        }
+
+        // 2. Ask for a code, then search coursename.dat for it.
+        Scanner keyboard = new Scanner(System.in);
+        System.out.print("Enter a course code: ");
+        String wanted = keyboard.nextLine().trim();
+
+        String found = null;
+        try {
+            ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream("coursename.dat"));
+            try {
+                while (found == null) {
+                    String code = inputStream.readUTF();
+                    String name = inputStream.readUTF();
+                    if (code.equalsIgnoreCase(wanted)) {
+                        found = name;
+                    }
+                }
+            } catch (EOFException e) {
+                // the end of the file: the code is not in it
+            }
+            inputStream.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("coursename.dat was not found");
+            return;
+        } catch (IOException e) {
+            System.out.println("Problem with file input");
+            return;
+        }
+
+        if (found != null) {
+            System.out.println("Course name: " + found);
+        } else {
+            System.out.println("No course with code " + wanted + " in coursename.dat");
+        }
+    }
+}</code></pre><button class="secondary downloadJava" data-program="CourseNameBinary.java">Download CourseNameBinary.java</button><h3>Sample runs</h3><pre class="console">Enter a course code: WXES1110
+Course name: Operating System</pre><pre class="console">Enter a course code: WXES9999
+No course with code WXES9999 in coursename.dat</pre></div></details><label for="notes1">Your code, predicted results, and test notes</label><textarea id="notes1" data-save="notes1" rows="5" placeholder="Write your plan, code attempt, or evidence from running the Java program."></textarea><label class="complete"><input type="checkbox" class="done" data-save="done1"> I ran my program, checked its result, and can explain it</label></section>
+
+<section class="lesson" id="q2"><div class="eyebrow">LAB 07 · QUESTION 02</div><h2>Save a web page to index.htm</h2><p class="lead">The code below reads the contents of a web page. Write the contents of the web page into a text file named index.htm.</p><pre><code>import java.util.Scanner;
+import java.net.URL;
+import java.io.InputStream;
+import java.net.URLConnection;
+…
+try {
+    URL u = new URL("http://www.fsktm.um.edu.my");
+    URLConnection cnn = u.openConnection();
+    InputStream stream = cnn.getInputStream();
+    Scanner in = new Scanner(stream);
+
+} catch (IOException e) {
+    System.out.println("IO Error:" + e.getMessage());
+}</code></pre><p>A web page arrives as an <strong>input stream</strong>, just like a file: wrap it in a <code>Scanner</code>, then copy it line by line to a <code>PrintWriter</code> on <code>index.htm</code>.</p><div class="callout"><b>Updates for JDK 27 and today's website.</b> <code>new URL(String)</code> still compiles but is deprecated (javac -Xlint reports <code>[deprecation] URL(String) in URL has been deprecated</code>); use <code>URI.create("…").toURL()</code>. The host <code>www.fsktm.um.edu.my</code> no longer exists (Java reports <code>IO Error:www.fsktm.um.edu.my</code>, from an <code>UnknownHostException</code>), so the model reads <code>https://fsktm.um.edu.my</code>. The model also sets connect and read timeouts, so a slow server cannot freeze it.</div><div class="newvisual"><h3>Copy a stream line by line</h3><p>Edit what the server sends; the loop copies it into index.htm. (The browser cannot fetch the real page here.)</p><label for="q2In">The page the server sends</label><textarea id="q2In" class="inputbox" spellcheck="false" maxlength="800" style="min-height:170px">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;title&gt;Faculty of Computer Science and Information Technology&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Welcome to FSKTM&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea><div class="filehead"><b>INDEX.HTM</b><span id="q2Size"></span></div><div id="q2File" class="filebox" aria-live="polite"></div><pre class="console" id="q2Out"></pre></div><details><summary>Reveal complete JDK 27 program</summary><div><pre><code>import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.PrintWriter;
+import java.net.URI;
+import java.net.URL;
+import java.net.URLConnection;
+import java.util.Scanner;
+
+public class WebPageToFile {
+    public static void main(String[] args) {
+        try {
+            // new URL(String) is deprecated since JDK 20; URI.create(...).toURL() is the replacement.
+            // The worksheet's http://www.fsktm.um.edu.my no longer exists; the faculty site is now:
+            URL u = URI.create("https://fsktm.um.edu.my").toURL();
+            URLConnection cnn = u.openConnection();
+            cnn.setConnectTimeout(10000);   // give up after 10 seconds instead of waiting forever
+            cnn.setReadTimeout(10000);
+            InputStream stream = cnn.getInputStream();
+            Scanner in = new Scanner(stream);
+            PrintWriter out = new PrintWriter(new FileOutputStream("index.htm"));
+
+            int lines = 0;
+            while (in.hasNextLine()) {          // copy the page line by line
+                out.println(in.nextLine());
+                lines++;
+            }
+            in.close();
+            out.close();
+            System.out.println(lines + " lines written to index.htm");
+        } catch (IOException e) {
+            System.out.println("IO Error:" + e.getMessage());
+        }
+    }
+}</code></pre><button class="secondary downloadJava" data-program="WebPageToFile.java">Download WebPageToFile.java</button><h3>Sample run (December 2026)</h3><pre class="console">831 lines written to index.htm</pre><p>The number of lines changes whenever the faculty updates its page. Open <code>index.htm</code> in a browser: it shows the page's text, though its pictures and styles may be missing, because those are separate files on the server. Without network access the program prints <code>IO Error:</code> and the reason.</p></div></details><label for="notes2">Your code, predicted results, and test notes</label><textarea id="notes2" data-save="notes2" rows="5" placeholder="Write your plan, code attempt, or evidence from running the Java program."></textarea><label class="complete"><input type="checkbox" class="done" data-save="done2"> I ran my program, checked its result, and can explain it</label></section>
+
+<section class="lesson" id="q3"><div class="eyebrow">LAB 07 · QUESTION 03</div><h2>Reverse every line</h2><p class="lead">Write the statements that replace each line of a text file with its reverse and save the result to a new text file named reverse.txt.</p><div class="newvisual"><label for="q3In">The input text file (course.txt from Lab07.zip)</label><textarea id="q3In" class="inputbox" spellcheck="false" maxlength="1200" style="min-height:190px"></textarea><div class="filehead"><b>REVERSE.TXT</b><span id="q3Size"></span></div><div id="q3File" class="filebox" aria-live="polite"></div><pre class="console" id="q3Out"></pre></div><details><summary>Model plan</summary><div><pre><code>METHOD reverse(line)
+    result = ""
+    FOR i = last index DOWN TO 0
+        result = result + line's character at i
+    RETURN result
+
+OPEN the input file (BufferedReader) and reverse.txt (PrintWriter)
+WHILE readLine() is not null
+    WRITE reverse(line) as one line of reverse.txt
+CLOSE both files</code></pre><p>The worksheet does not name the input file; the model reads <code>course.txt</code> unless you give another name when you run it (<code>java ReverseLines lecturer.txt</code>). <code>new StringBuilder(line).reverse().toString()</code> is a one-line alternative to the loop.</p></div></details><details><summary>Reveal complete JDK 27 program</summary><div><pre><code>import java.io.BufferedReader;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.PrintWriter;
+
+public class ReverseLines {
+    // Postcondition: returns the characters of line in reverse order.
+    static String reverse(String line) {
+        String result = "";
+        for (int i = line.length() - 1; i &gt;= 0; i--) {
+            result += line.charAt(i);
+        }
+        return result;
+    }
+
+    public static void main(String[] args) {
+        String inputName = args.length &gt; 0 ? args[0] : "course.txt";   // any text file
+        try {
+            BufferedReader inputStream = new BufferedReader(new FileReader(inputName));
+            PrintWriter outputStream = new PrintWriter(new FileOutputStream("reverse.txt"));
+            String line;
+            int count = 0;
+            while ((line = inputStream.readLine()) != null) {
+                outputStream.println(reverse(line));
+                count++;
+            }
+            inputStream.close();
+            outputStream.close();
+            System.out.println(count + " lines of " + inputName + " reversed into reverse.txt");
+        } catch (FileNotFoundException e) {
+            System.out.println(inputName + " was not found");
+        } catch (IOException e) {
+            System.out.println("Error reading from file");
+        }
+    }
+}</code></pre><button class="secondary downloadJava" data-program="ReverseLines.java">Download ReverseLines.java</button><h3>Sample run</h3><pre class="console">25 lines of course.txt reversed into reverse.txt</pre></div></details><label for="notes3">Your code, predicted results, and test notes</label><textarea id="notes3" data-save="notes3" rows="5" placeholder="Write your plan, code attempt, or evidence from running the Java program."></textarea><label class="complete"><input type="checkbox" class="done" data-save="done3"> I ran my program, checked its result, and can explain it</label></section>
+
+<section class="lesson" id="q4"><div class="eyebrow">LAB 07 · QUESTION 04</div><h2>Characters, words and lines</h2><p class="lead">Write a program that displays the number of characters, words and lines in a text file. Assume that each word is separated by one space character.</p><div class="newvisual"><label for="q4In">The text file (course.txt from Lab07.zip)</label><textarea id="q4In" class="inputbox" spellcheck="false" maxlength="1200" style="min-height:190px"></textarea><div class="tablewrap"><table class="mini numeric"><thead><tr><th>Line</th><th>Text</th><th>Characters</th><th>Words</th></tr></thead><tbody id="q4Rows"></tbody></table></div><pre class="console" id="q4Out"></pre><output id="q4Say" class="say" aria-live="polite"></output></div><details><summary>Model plan</summary><div><pre><code>characters = 0, words = 0, lines = 0
+WHILE readLine() is not null
+    lines = lines + 1
+    characters = characters + line.length()
+    IF the line is not empty THEN words = words + number of parts of line.split(" ")
+DISPLAY characters, words, lines</code></pre><p>The model counts the characters on each line and leaves out the line breaks: <code>readLine</code> removes them. The Lab07 files end their lines with two bytes (<code>\r\n</code>, Windows style), so <code>course.txt</code> has 193 characters but is 241 bytes long (24 line breaks × 2 bytes). Say which you count. An empty line has no words, although <code>"".split(" ")</code> returns one empty part.</p></div></details><details><summary>Reveal complete JDK 27 program</summary><div><pre><code>import java.io.BufferedReader;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
+
+public class FileStatistics {
+    public static void main(String[] args) {
+        String inputName = args.length &gt; 0 ? args[0] : "course.txt";   // any text file
+        int characters = 0;
+        int words = 0;
+        int lines = 0;
+        try {
+            BufferedReader inputStream = new BufferedReader(new FileReader(inputName));
+            String line;
+            while ((line = inputStream.readLine()) != null) {
+                lines++;
+                characters += line.length();            // line breaks are not counted
+                if (!line.isEmpty()) {
+                    words += line.split(" ").length;    // one space between words
+                }
+            }
+            inputStream.close();
+        } catch (FileNotFoundException e) {
+            System.out.println(inputName + " was not found");
+            return;
+        } catch (IOException e) {
+            System.out.println("Error reading from file");
+            return;
+        }
+        System.out.println("File: " + inputName);
+        System.out.println("Characters: " + characters);
+        System.out.println("Words: " + words);
+        System.out.println("Lines: " + lines);
+    }
+}</code></pre><button class="secondary downloadJava" data-program="FileStatistics.java">Download FileStatistics.java</button><h3>Sample runs</h3><pre class="console">File: course.txt
+Characters: 193
+Words: 35
+Lines: 25</pre><pre class="console">File: lecturer.txt
+Characters: 168
+Words: 33
+Lines: 24</pre></div></details><label for="notes4">Your code, predicted results, and test notes</label><textarea id="notes4" data-save="notes4" rows="5" placeholder="Write your plan, code attempt, or evidence from running the Java program."></textarea><label class="complete"><input type="checkbox" class="done" data-save="done4"> I ran my program, checked its result, and can explain it</label></section>
+
+<section class="lesson" id="q5"><div class="eyebrow">LAB 07 · QUESTION 05</div><h2>person.dat sorted by name</h2><p class="lead">Write a program that reads data from the binary file person.dat. Then, display the name, age and gender (M – Male, F – Female) in ascending order, sorted by name.</p><pre><code>&lt;int: the total number of records&gt;
+&lt;String: name&gt;&lt;int: age&gt;&lt;char: gender&gt;
+&lt;String: name&gt;&lt;int: age&gt;&lt;char: gender&gt;
+…</code></pre><p>In Java terms: one <code>readInt()</code> for the count, then <code>readUTF()</code>, <code>readInt()</code> and <code>readChar()</code> for each record.</p><div class="newvisual"><div class="filehead"><b>PERSON.DAT IN HEXADECIMAL (103 BYTES)</b><span>one colour band per record</span></div><div id="q5Hex" class="hex tight"></div><h3>Records in file order</h3><div class="tablewrap"><table class="mini"><thead><tr><th>#</th><th>readUTF()</th><th>readInt()</th><th>readChar()</th></tr></thead><tbody id="q5Rows"></tbody></table></div><h3>After sorting by name</h3><pre class="console" id="q5Out"></pre></div><details><summary>Model plan</summary><div><pre><code>OPEN person.dat (ObjectInputStream)
+total = readInt()
+CREATE arrays names[total], ages[total], genders[total]
+FOR i = 0 TO total - 1
+    names[i] = readUTF(), ages[i] = readInt(), genders[i] = readChar()
+BUBBLE SORT by name (compareTo); swap the age and gender with each name
+DISPLAY each row, M as Male and F as Female</code></pre><p>The count at the start of the file tells the program how large to make the arrays and how many records to read, so it needs no <code>EOFException</code> loop. Parallel arrays must be swapped together; the Week 10 lecture shows how a <code>Person</code> class keeps the three values in one object.</p></div></details><details><summary>Reveal complete JDK 27 program</summary><div><pre><code>import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+
+public class PersonSort {
+    public static void main(String[] args) {
+        String[] names;
+        int[] ages;
+        char[] genders;
+
+        // person.dat: an int (the number of records), then name (UTF), age (int), gender (char) per record.
+        try {
+            ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream("person.dat"));
+            int total = inputStream.readInt();
+            names = new String[total];
+            ages = new int[total];
+            genders = new char[total];
+            for (int i = 0; i &lt; total; i++) {
+                names[i] = inputStream.readUTF();
+                ages[i] = inputStream.readInt();
+                genders[i] = inputStream.readChar();
+            }
+            inputStream.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("person.dat was not found");
+            return;
+        } catch (IOException e) {
+            System.out.println("Problem with file input");
+            return;
+        }
+
+        // Bubble sort by name; move the age and gender with each name.
+        for (int pass = 0; pass &lt; names.length - 1; pass++) {
+            for (int i = 0; i &lt; names.length - 1 - pass; i++) {
+                if (names[i].compareTo(names[i + 1]) &gt; 0) {
+                    String n = names[i]; names[i] = names[i + 1]; names[i + 1] = n;
+                    int a = ages[i]; ages[i] = ages[i + 1]; ages[i + 1] = a;
+                    char g = genders[i]; genders[i] = genders[i + 1]; genders[i + 1] = g;
+                }
+            }
+        }
+
+        System.out.printf("%-15s %4s  %s%n", "Name", "Age", "Gender");
+        for (int i = 0; i &lt; names.length; i++) {
+            String gender = genders[i] == 'M' ? "Male" : genders[i] == 'F' ? "Female" : "Unknown";
+            System.out.printf("%-15s %4d  %s%n", names[i], ages[i], gender);
+        }
+    }
+}</code></pre><button class="secondary downloadJava" data-program="PersonSort.java">Download PersonSort.java</button><h3>Output with person.dat from Lab07.zip</h3><pre class="console">Name             Age  Gender
+Alvin Tan         26  Male
+Mohamad Ali       24  Male
+Mutu Samy         29  Male
+Siti Nuraini      27  Female
+Tan Mei Kuan      19  Female</pre></div></details><label for="notes5">Your code, predicted results, and test notes</label><textarea id="notes5" data-save="notes5" rows="5" placeholder="Write your plan, code attempt, or evidence from running the Java program."></textarea><label class="complete"><input type="checkbox" class="done" data-save="done5"> I ran my program, checked its result, and can explain it</label></section>
+
+<section class="lesson" id="q6"><div class="eyebrow">LAB 07 · QUESTION 06</div><h2>Merge products and orders</h2><p class="lead">Write a program that merges data from the two text files product.txt and order.txt. product.txt contains ProductID, ProductName and ProductPrice separated by commas. order.txt contains OrderID, ProductID and OrderQuantity separated by commas. Display the ProductID, ProductName, OrderQuantity, PricePerUnit and TotalPrice for each order.</p><p>You can use <code>String.split()</code>, <code>Integer.parseInt(String)</code> and <code>Double.parseDouble(String)</code>.</p><div class="newvisual"><div class="split"><div><label for="q6Prod">product.txt</label><textarea id="q6Prod" class="inputbox" spellcheck="false" maxlength="800" style="min-height:200px"></textarea></div><div><label for="q6Ord">order.txt</label><textarea id="q6Ord" class="inputbox" spellcheck="false" maxlength="600" style="min-height:200px"></textarea></div></div><div class="tablewrap"><table class="mini"><thead><tr><th>Order line</th><th>split(",")</th><th>Lookup in product.txt</th></tr></thead><tbody id="q6Rows"></tbody></table></div><span class="visualkicker">CONSOLE OUTPUT</span><pre class="console" id="q6Out"></pre><output id="q6Say" class="say" aria-live="polite"></output></div><div class="callout"><b>A data quirk.</b> The first line of product.txt is <code>SK020,Enfagrow A+,36,79</code>: the price is written with a comma, so <code>split(",")</code> gives four parts and <code>Double.parseDouble(parts[2])</code> reads 36, not 36.79. No order uses SK020, so the output is unaffected, but a program that read the last part as the price would get 79.</div><details><summary>Reveal complete JDK 27 program</summary><div><pre><code>import java.io.BufferedReader;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
+
+public class ProductOrderMerge {
+    public static void main(String[] args) {
+        String[] ids = new String[100];
+        String[] names = new String[100];
+        double[] prices = new double[100];
+        int count = 0;
+
+        // 1. product.txt: ProductID,ProductName,ProductPrice on each line.
+        try {
+            BufferedReader inputStream = new BufferedReader(new FileReader("product.txt"));
+            String line;
+            while ((line = inputStream.readLine()) != null &amp;&amp; count &lt; ids.length) {
+                String[] parts = line.split(",");
+                ids[count] = parts[0];
+                names[count] = parts[1];
+                prices[count] = Double.parseDouble(parts[2]);
+                count++;
+            }
+            inputStream.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("product.txt was not found");
+            return;
+        } catch (IOException e) {
+            System.out.println("Error reading product.txt");
+            return;
+        }
+
+        // 2. order.txt: OrderID,ProductID,OrderQuantity. Look up each product.
+        try {
+            BufferedReader inputStream = new BufferedReader(new FileReader("order.txt"));
+            System.out.printf("%-10s %-22s %8s %13s %10s%n", "ProductID", "ProductName", "Quantity", "PricePerUnit", "Total");
+            String line;
+            while ((line = inputStream.readLine()) != null) {
+                String[] parts = line.split(",");
+                String productId = parts[1];
+                int quantity = Integer.parseInt(parts[2]);
+                int index = -1;
+                for (int i = 0; i &lt; count &amp;&amp; index == -1; i++) {
+                    if (ids[i].equals(productId)) {
+                        index = i;
+                    }
+                }
+                if (index == -1) {
+                    System.out.println(parts[0] + ": product " + productId + " is not in product.txt");
+                } else {
+                    System.out.printf("%-10s %-22s %8d %13.2f %10.2f%n", productId, names[index],
+                            quantity, prices[index], quantity * prices[index]);
+                }
+            }
+            inputStream.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("order.txt was not found");
+        } catch (IOException e) {
+            System.out.println("Error reading order.txt");
+        }
+    }
+}</code></pre><button class="secondary downloadJava" data-program="ProductOrderMerge.java">Download ProductOrderMerge.java</button><h3>Output with the Lab07.zip files (matches the worksheet)</h3><pre class="console">ProductID  ProductName            Quantity  PricePerUnit      Total
+SK079      Dettol Natural               20          4.99      99.80
+SK013      100 Plus                     74          6.49     480.26
+SK088      Jasmine Pearl                27         37.99    1025.73
+SK042      Ayamas Nuget Crispy          60          9.99     599.40
+SK066      Ali Cafe                     79          8.99     710.21</pre></div></details><label for="notes6">Your code, predicted results, and test notes</label><textarea id="notes6" data-save="notes6" rows="5" placeholder="Write your plan, code attempt, or evidence from running the Java program."></textarea><label class="complete"><input type="checkbox" class="done" data-save="done6"> I ran my program, checked its result, and can explain it</label></section>
+
+<section class="lesson" id="finish"><div class="eyebrow">LAB 07 · COMPLETION</div><h2>Run, test, and explain</h2><ol><li>Download <a href="Lab7-JDK27-Models.zip" download="Lab7-JDK27-Models.zip">Lab7-JDK27-Models.zip</a> and unzip it: it holds the six models, a README and the five data files, in one folder.</li><li>Confirm java --version and javac --version both report JDK 27.</li><li>Compile and run from that folder:</li></ol><pre><code>javac --release 27 *.java
+java CourseNameBinary
+java WebPageToFile
+java ReverseLines
+java FileStatistics lecturer.txt
+java PersonSort
+java ProductOrderMerge</code></pre><p>The models catch each file exception and print a message, read data with the classes from the Week 9 lecture, and need no preview features or external libraries. Question 2 needs network access.</p><div class="callout">Browser activities use JavaScript to demonstrate the programs. They do not compile your Java code or read files on your computer.</div><h3>Show your tutor</h3><p>Show all six programs, with these tests: Question 1 finds <code>WXES1110</code> (Operating System) and reports a code that is not in the table; Question 2 creates <code>index.htm</code> and you can open it in a browser; Question 3 turns <code>WMES1105</code> into <code>5011SEMW</code> and keeps empty lines empty; Question 4 gives 193 characters, 35 words and 25 lines for <code>course.txt</code>; Question 5 lists Alvin Tan first and Tan Mei Kuan last; Question 6 prints the worksheet's five rows, with a total of 1025.73 for SK088.</p><h3>Optional AI review</h3><p>If AI use is allowed, ask it to review a Question 6 program that reads the price with <code>parts[parts.length - 1]</code>, or a Question 5 program that sorts the names but not the ages. Predict which output changes before reading the AI answer, then explain it with the data files.</p><h3>Source and references</h3><ul><li>Original source: L-1002-07.pdf, Lab 7: File Input and Output, and Lab07.zip (person.dat, product.txt, order.txt, course.txt, lecturer.txt). All six tasks are covered. Question 2 uses the current faculty address and <code>URI.create(…).toURL()</code>; Questions 3 and 4 read <code>course.txt</code> by default because the worksheet names no input file.</li><li><a href="../../lectures/week9/">Week 9 lecture: File Input and Output &amp; Vibe Coding</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/io/BufferedReader.html">JDK 27 BufferedReader API</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/io/ObjectInputStream.html">JDK 27 ObjectInputStream API</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/net/URL.html">JDK 27 URL API (including the deprecated constructors)</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html#split(java.lang.String)">JDK 27 String.split</a></li></ul><p class="source-note">Behaviour the worksheet does not specify (upper or lower case course codes, the input file for Questions 3 and 4, whether line breaks count as characters, and the output layout of Question 5) is stated in each model.</p></section></main></div><div class="bottomnav"><button class="secondary" id="prev">← Previous</button><span id="pageCount"></span><button class="button" id="next">Next →</button></div><footer>WIX1002 · Week 10 · Lab 7 · JDK 27 · Universiti Malaya</footer><script>
+
+const lessons=[...document.querySelectorAll('.lesson')],links=[...document.querySelectorAll('nav a')];let current=0,teach=false;
+function go(n){current=Math.max(0,Math.min(lessons.length-1,n));lessons.forEach((s,i)=>s.classList.toggle('current',i===current));links.forEach((a,i)=>a.classList.toggle('active',i===current));document.querySelector('#pageCount').textContent=`${current+1} / ${lessons.length}`;document.querySelector('#prev').disabled=current===0;document.querySelector('#next').disabled=current===lessons.length-1;document.querySelector('.progress').style.width=`${(current+1)/lessons.length*100}%`;if(teach){history.replaceState(null,'','#'+lessons[current].id);window.scrollTo(0,0);}}
+links.forEach((a,i)=>a.addEventListener('click',e=>{document.body.classList.remove('menu-open');if(teach){e.preventDefault();go(i);}}));
+document.querySelector('#teachButton').onclick=()=>{teach=!teach;document.body.classList.toggle('teach',teach);document.querySelector('#teachButton').textContent=teach?'Reading mode':'Teach mode';document.querySelector('#teachButton').setAttribute('aria-pressed',String(teach));go(current);if(!teach)lessons[current].scrollIntoView();};
+document.querySelector('#menuButton').onclick=()=>document.body.classList.toggle('menu-open');
+document.querySelector('#prev').onclick=()=>go(current-1);document.querySelector('#next').onclick=()=>go(current+1);
+document.querySelector('a.button[href="#q1"]').onclick=e=>{if(teach){e.preventDefault();go(1);}};
+document.addEventListener('keydown',e=>{if(!teach||/INPUT|TEXTAREA|SELECT|SUMMARY|BUTTON/.test(e.target.tagName))return;if(e.key==='ArrowRight'){e.preventDefault();go(current+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(current-1);}});
+const observer=new IntersectionObserver(entries=>{if(teach)return;const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);if(visible.length)go(lessons.indexOf(visible[0].target));},{rootMargin:'-140px 0px -40% 0px',threshold:[0,.1,.3]});lessons.forEach(s=>observer.observe(s));go(Math.max(0,lessons.findIndex(s=>'#'+s.id===location.hash)));
+document.querySelector('#fullscreenButton').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){document.querySelector('#screenStatus').textContent='Fullscreen is unavailable in this viewer. Open this page in a browser tab.';}};
+document.addEventListener('fullscreenchange',()=>document.querySelector('#fullscreenButton').textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen');
+document.querySelector('#printButton').onclick=()=>{const ds=[...document.querySelectorAll('details')],states=ds.map(d=>d.open);ds.forEach(d=>d.open=true);window.print();ds.forEach((d,i)=>d.open=states[i]);};
+const stored=[...document.querySelectorAll('[data-save]')],storageKey='wix1002-week10-lab7-v1';
+function updateProgress(){document.querySelector('#completionCount').textContent=[...document.querySelectorAll('.done')].filter(e=>e.checked).length+' / 6 tasks completed';}
+function snapshot(){return Object.fromEntries(stored.map(e=>[e.dataset.save,e.type==='checkbox'?e.checked:e.value]));}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(snapshot()));}catch(e){document.querySelector('#saveStatus').textContent='Browser storage is unavailable. Export your notes before leaving.';}updateProgress();}
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');stored.forEach(e=>{if(Object.hasOwn(saved,e.dataset.save)){if(e.type==='checkbox')e.checked=saved[e.dataset.save]===true;else if(typeof saved[e.dataset.save]==='string')e.value=saved[e.dataset.save];}});}catch(e){document.querySelector('#saveStatus').textContent='Saved notes could not be restored. You can still use and export this page.';}
+stored.forEach(e=>e.addEventListener(e.type==='checkbox'?'change':'input',persist));updateProgress();
+function download(text,name,type='text/plain'){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+document.querySelector('#exportNotes').onclick=()=>download('WIX1002 · Week 10 · Lab 7\n\n'+stored.filter(e=>e.tagName==='TEXTAREA').map(e=>e.dataset.save+'\n'+e.value).join('\n\n')+'\n\nCompleted: '+[...document.querySelectorAll('.done')].filter(e=>e.checked).length+'/6\n','Lab7-MyNotes.txt');
+document.querySelector('#resetProgress').onclick=()=>{if(!confirm('Clear your saved notes and completion ticks for Lab 7?'))return;stored.forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value='';});persist();document.querySelectorAll('.feedback').forEach(e=>e.textContent='');};
+
+function numberValue(id){const e=document.getElementById(id);if(e.value.trim()==='')return null;const v=Number(e.value);return Number.isFinite(v)?v:null;}
+function intValue(id){const v=numberValue(id);return v!==null&&Number.isInteger(v)&&v>=-2147483648&&v<=2147483647?v:null;}
+function setTrace(id,rows){document.getElementById(id).replaceChildren(...rows.map(r=>{const [t,c]=Array.isArray(r)?r:[r,''];const d=document.createElement('div');d.textContent=t;if(c)d.className=c;return d;}));}
+function tileRow(id,items){document.getElementById(id).replaceChildren(...items.map(([v,label,cls])=>{const s=document.createElement('span');s.textContent=v;if(label){const sm=document.createElement('small');sm.textContent=label;s.appendChild(sm);}if(cls)s.className=cls;return s;}));}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+const rnd=n=>Math.floor(Math.random()*n);
+const $=id=>document.getElementById(id);
+function rowsOf(id,rows){$(id).replaceChildren(...rows.map(r=>{const tr=document.createElement('tr');if(r.cls)tr.className=r.cls;(r.cells||r).forEach(c=>{const td=document.createElement('td');td.textContent=c;tr.appendChild(td);});return tr;}));}
+
+// ---- shared file-view helpers (Week 10 tutorial and lab)
+const byId=id=>document.getElementById(id);
+function mk(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+const hex2=b=>b.toString(16).toUpperCase().padStart(2,'0');
+const hexStr=a=>a.map(hex2).join(' ');
+const utf8=new TextEncoder();
+function intBytes(n){const v=new DataView(new ArrayBuffer(4));v.setInt32(0,n);return [...new Uint8Array(v.buffer)];}
+function charBytes(c){const u=c.charCodeAt(0);return [u>>8,u&255];}
+function utfBytes(s){const out=[];for(const ch of s.split('')){const u=ch.charCodeAt(0);if(u>=1&&u<=0x7f)out.push(u);else if(u<=0x7ff)out.push(0xc0|u>>6,0x80|u&63);else out.push(0xe0|u>>12,0x80|(u>>6)&63,0x80|u&63);}return out;}
+function writeUTFBytes(s){const b=utfBytes(s);return [b.length>>8,b.length&255,...b];}
+// ObjectOutputStream: a 4-byte header, then block-data markers (77 n for up to 255 bytes, 7A + 4-byte length up to 1024).
+function oosGroups(n){const g=[{bytes:[0xAC,0xED,0x00,0x05],label:'stream header',cls:'hdr'}];if(n>0)g.push({bytes:n<=255?[0x77,n]:[0x7A,0,0,n>>8,n&255],label:`block marker: ${n} bytes of data`,cls:'blk'});return g;}
+const oosSize=n=>4+(n===0?0:n<=255?2:5)+n;
+function hexGroups(id,groups){byId(id).replaceChildren(...groups.map(g=>{const d=mk('div',undefined,'grp'+(g.cls?' '+g.cls:''));d.append(mk('code',g.bytes.length?hexStr(g.bytes):'(none)'),mk('small',g.label));return d;}));}
+// A text file with visible line breaks (↵). hit = [start, end) to highlight.
+function renderFile(id,text,hit,emptyMsg){const box=byId(id);box.replaceChildren();box.classList.toggle('empty',text==='');if(text===''){box.append(mk('span',emptyMsg||'(empty file: 0 bytes)'));return;}let buf='',bc='';const flush=()=>{if(buf){box.append(bc?mk('span',buf,bc):document.createTextNode(buf));buf='';}};for(let i=0;i<text.length;i++){const c=text[i],k=hit&&i>=hit[0]&&i<hit[1]?'hit':'';if(c==='\n'){flush();box.append(mk('span','↵','nl'+(k?' '+k:'')),document.createTextNode('\n'));bc='';continue;}if(k!==bc){flush();bc=k;}buf+=c;}flush();}
+// String.format("%.<d>f", x): Java rounds the shortest decimal form of the double HALF_UP.
+function javaFixed(x,d){if(Number.isNaN(x))return 'NaN';if(!Number.isFinite(x))return x>0?'Infinity':'-Infinity';const neg=x<0||Object.is(x,-0);let [m,e]=Math.abs(x).toExponential().split('e');let digits=m.replace('.',''),point=Number(e)+1;if(point<=0){digits='0'.repeat(1-point)+digits;point=1;}const need=point+d;digits=digits.padEnd(need+1,'0');const arr=digits.slice(0,need).split('').map(Number);if(digits[need]>='5'){let i=arr.length-1;while(i>=0&&arr[i]===9){arr[i]=0;i--;}if(i<0){arr.unshift(1);point++;}else arr[i]++;}const s=arr.join(''),ip=s.slice(0,point).replace(/^0+(?=\d)/,''),fp=s.slice(point);return (neg?'-':'')+ip+(d>0?'.'+fp:'');}
+const padR=(s,w)=>s+' '.repeat(Math.max(0,w-s.length)),padL=(s,w)=>' '.repeat(Math.max(0,w-s.length))+s;
+const randInt=n=>Math.floor(Math.random()*n);
+// A small choice quiz: buttons in #id, feedback in the next .feedback element.
+function choiceQuiz(id,options,answer,why,hint){const box=byId(id),fb=box.nextElementSibling;options.forEach((o,j)=>{const b=mk('button',o,'secondary');b.type='button';b.addEventListener('click',()=>{box.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');const ok=j===answer;fb.className='feedback '+(ok?'correct':'incorrect');fb.textContent=ok?'Correct. '+why:'Not quite. '+hint;});box.appendChild(b);});}
+
+// ---- data from Lab07.zip (line breaks shown as \n)
+const COURSE_TXT="WMES1105\nPrinciple of Information Systems\n2009\n1\n74\nWXES1109\nSystems and Computers Organization\n2009\n1\n60\nWXES1112\nComputing Mathematics 1\n2009\n2\n82\nWXES1114\nProgramming I\n2009\n2\n52\nGXEX1411\nEthnic Relations\n2009\n2\n43",PRODUCT_TXT="SK020,Enfagrow A+,36,79\nSK042,Ayamas Nuget Crispy,9.99\nSK013,100 Plus,6.49\nSK066,Ali Cafe,8.99\nSK079,Dettol Natural,4.99\nSK088,Jasmine Pearl,37.99\nSK023,Johnson PH 5.5,5.99",ORDER_TXT="ORD001,SK079,20\nORD002,SK013,74\nORD003,SK088,27\nORD004,SK042,60\nORD005,SK066,79",PERSON_DAT=[172, 237, 0, 5, 119, 97, 0, 0, 0, 5, 0, 11, 77, 111, 104, 97, 109, 97, 100, 32, 65, 108, 105, 0, 0, 0, 24, 0, 77, 0, 12, 83, 105, 116, 105, 32, 78, 117, 114, 97, 105, 110, 105, 0, 0, 0, 27, 0, 70, 0, 12, 84, 97, 110, 32, 77, 101, 105, 32, 75, 117, 97, 110, 0, 0, 0, 19, 0, 70, 0, 9, 77, 117, 116, 117, 32, 83, 97, 109, 121, 0, 0, 0, 29, 0, 77, 0, 9, 65, 108, 118, 105, 110, 32, 84, 97, 110, 0, 0, 0, 26, 0, 77];
+// BufferedReader.readLine / Scanner.nextLine: a final line break does not start another line.
+function fileLines(text){if(text==='')return [];const ls=text.split(/\r\n|\n|\r/);if(/(\r\n|\n|\r)$/.test(text))ls.pop();return ls;}
+const javaSplit=(s,sep)=>{const p=s.split(sep);while(p.length>1&&p[p.length-1]==='')p.pop();return p;};
+const jtrim=s=>s.replace(/^[\u0000- ]+|[\u0000- ]+$/g,'');
+function parseIntJ(s){if(!/^[+-]?\d+$/.test(s))return null;const n=Number(s);return n>=-2147483648&&n<=2147483647?n:null;}
+function parseDoubleJ(s){const t=jtrim(s);if(!/^[+-]?(NaN|Infinity|((\d+\.?\d*|\.\d+)([eE][+-]?\d+)?)[fFdD]?)$/.test(t))return null;return Number(t.replace(/[fFdD]$/,''));}
+
+// ---- Q1 course names in a binary file
+const Q1_CODES=['WXES1116','WXES1115','WXES1110','WXES1112'],Q1_NAMES=['Programming I','Data Structure','Operating System','Computing Mathematics I'];
+(function(){const groups=[];let n=0;Q1_CODES.forEach((c,i)=>{const a=writeUTFBytes(c),b=writeUTFBytes(Q1_NAMES[i]);n+=a.length+b.length;groups.push({bytes:a,label:`writeUTF("${c}")`,cls:i%2?'':'v1'},{bytes:b,label:`writeUTF("${Q1_NAMES[i]}")`,cls:i%2?'':'v1'});});hexGroups('q1Hex',[...oosGroups(n),...groups]);byId('q1Size').textContent=`${oosSize(n)} bytes`;})();
+function q1(){const raw=byId('q1Code').value,wanted=raw.trim();const rows=[];let found=null;for(let i=0;i<Q1_CODES.length&&found===null;i++){const hit=Q1_CODES[i].toLowerCase()===wanted.toLowerCase();rows.push([`readUTF() → "${Q1_CODES[i]}", readUTF() → "${Q1_NAMES[i]}" · ${hit?'equalsIgnoreCase: a match, so the loop stops':`not ${wanted===''?'the empty code':wanted}`}`,hit?'taken':'skipped']);if(hit)found=Q1_NAMES[i];}if(found===null)rows.push(['readUTF() → EOFException: the end of the file, and no match','skipped']);setTrace('q1Trace',rows);byId('q1Out').textContent=`Enter a course code: ${raw}\n`+(found!==null?`Course name: ${found}`:`No course with code ${wanted} in coursename.dat`);}
+byId('q1Code').addEventListener('input',q1);q1();
+
+// ---- Q2 copy a stream to index.htm
+function q2(){const ls=fileLines(byId('q2In').value),text=ls.map(l=>l+'\n').join('');renderFile('q2File',text,null,'(index.htm is empty: the server sent nothing)');byId('q2Size').textContent=`${utf8.encode(text).length} bytes`;byId('q2Out').textContent=`${ls.length} lines written to index.htm`;}
+byId('q2In').addEventListener('input',q2);q2();
+
+// ---- Q3 reverse every line
+function revLine(s){let r='';for(let i=s.length-1;i>=0;i--)r+=s[i];return r;}
+function q3(){const ls=fileLines(byId('q3In').value),text=ls.map(l=>revLine(l)+'\n').join('');renderFile('q3File',text,null,'(reverse.txt is empty: the input file has no lines)');byId('q3Size').textContent=`${ls.length} line${ls.length===1?'':'s'}`;byId('q3Out').textContent=`${ls.length} lines of course.txt reversed into reverse.txt`;}
+byId('q3In').value=COURSE_TXT;byId('q3In').addEventListener('input',q3);q3();
+
+// ---- Q4 characters, words and lines
+function q4(){const ls=fileLines(byId('q4In').value);let ch=0,w=0,double=false;const rows=ls.map((l,i)=>{const words=l===''?0:l.split(' ').length;if(/ {2}|^ | $/.test(l))double=true;ch+=l.length;w+=words;return [String(i+1),l===''?'(empty line)':l,String(l.length),String(words)];});rowsOf('q4Rows',rows.length?rows:[['—','(no lines)','0','0']]);byId('q4Out').textContent=`File: course.txt\nCharacters: ${ch}\nWords: ${w}\nLines: ${ls.length}`;byId('q4Say').textContent=double?'Some line has two spaces in a row, or a space at its start or end. split(" ") then makes an empty “word”, so the word count is too high: the worksheet assumes exactly one space between words.':`Characters count the letters, digits, spaces and symbols on each line, not the line breaks. ${ls.length} lines.`;}
+byId('q4In').value=COURSE_TXT;byId('q4In').addEventListener('input',q4);q4();
+
+// ---- Q5 person.dat
+(function(){const b=PERSON_DAT;let p=6;const groups=[{bytes:b.slice(0,4),label:'stream header',cls:'hdr'},{bytes:b.slice(4,6),label:`block marker: ${b[5]} bytes of data`,cls:'blk'}];const dv=k=>new DataView(new Uint8Array(b.slice(p,p+k)).buffer);
+const total=dv(4).getInt32(0);groups.push({bytes:b.slice(p,p+4),label:`readInt() → ${total} records`,cls:'blk'});p+=4;const recs=[];
+for(let r=0;r<total;r++){const len=b[p]<<8|b[p+1];const name=String.fromCharCode(...b.slice(p+2,p+2+len));groups.push({bytes:b.slice(p,p+2+len),label:`readUTF() → "${name}"`,cls:r%2?'':'v1'});p+=2+len;const age=dv(4).getInt32(0);groups.push({bytes:b.slice(p,p+4),label:`readInt() → ${age}`,cls:r%2?'':'v1'});p+=4;const g=String.fromCharCode(dv(2).getUint16(0));groups.push({bytes:b.slice(p,p+2),label:`readChar() → '${g}'`,cls:r%2?'':'v1'});p+=2;recs.push({name,age,g});}
+hexGroups('q5Hex',groups);rowsOf('q5Rows',recs.map((r,i)=>[String(i+1),`"${r.name}"`,String(r.age),`'${r.g}'`]));
+const s=recs.slice();for(let pass=0;pass<s.length-1;pass++)for(let i=0;i<s.length-1-pass;i++)if(s[i].name>s[i+1].name){const t=s[i];s[i]=s[i+1];s[i+1]=t;}
+byId('q5Out').textContent=[`${padR('Name',15)} ${padL('Age',4)}  Gender`,...s.map(r=>`${padR(r.name,15)} ${padL(String(r.age),4)}  ${r.g==='M'?'Male':r.g==='F'?'Female':'Unknown'}`)].join('\n');})();
+
+// ---- Q6 merge products and orders
+function q6(){const ids=[],names=[],prices=[];let err=null;
+for(const line of fileLines(byId('q6Prod').value)){if(ids.length>=100)break;const p=javaSplit(line,',');if(p.length<3){err=`java.lang.ArrayIndexOutOfBoundsException: Index ${p.length} out of bounds for length ${p.length}`;break;}const price=parseDoubleJ(p[2]);if(price===null){err=jtrim(p[2])===''?'java.lang.NumberFormatException: empty String':`java.lang.NumberFormatException: For input string: "${jtrim(p[2])}"`;break;}ids.push(p[0]);names.push(p[1]);prices.push(price);}
+if(err){rowsOf('q6Rows',[]);byId('q6Out').textContent=`Exception in thread "main" ${err}\n\t…\n\tat ProductOrderMerge.main(ProductOrderMerge.java)`;byId('q6Say').textContent='A line of product.txt does not have the form ID,Name,Price, so reading product.txt fails. The program catches only IOException, so it stops.';return;}
+const out=[`${padR('ProductID',10)} ${padR('ProductName',22)} ${padL('Quantity',8)} ${padL('PricePerUnit',13)} ${padL('Total',10)}`],rows=[];let missing=0;
+for(const line of fileLines(byId('q6Ord').value)){const p=javaSplit(line,',');if(p.length<3){out.push(`Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index ${p.length} out of bounds for length ${p.length}`);rows.push([line,`${p.length} part${p.length===1?'':'s'}`,'the line has no quantity']);break;}const qty=parseIntJ(p[2]);if(qty===null){out.push(`Exception in thread "main" java.lang.NumberFormatException: For input string: "${p[2]}"`);rows.push([line,p.join(' | '),'the quantity is not an int']);break;}
+const k=ids.indexOf(p[1]);if(k<0){missing++;out.push(`${p[0]}: product ${p[1]} is not in product.txt`);rows.push([line,p.join(' | '),'not found']);}else{out.push(`${padR(p[1],10)} ${padR(names[k],22)} ${padL(String(qty),8)} ${padL(javaFixed(prices[k],2),13)} ${padL(javaFixed(qty*prices[k],2),10)}`);rows.push([line,p.join(' | '),`line ${k+1}: ${names[k]}, ${javaFixed(prices[k],2)} × ${qty} = ${javaFixed(qty*prices[k],2)}`]);}}
+rowsOf('q6Rows',rows);byId('q6Out').textContent=out.join('\n');byId('q6Say').textContent=`${ids.length} products read into three parallel arrays. Each order is looked up with a linear search on the ProductID.`+(missing?` ${missing} order${missing===1?' has':'s have'} a ProductID that is not in product.txt.`:'');}
+byId('q6Prod').value=PRODUCT_TXT;byId('q6Ord').value=ORDER_TXT;['q6Prod','q6Ord'].forEach(id=>byId(id).addEventListener('input',q6));q6();
+const programs={"CourseNameBinary.java": "import java.io.EOFException;\nimport java.io.FileInputStream;\nimport java.io.FileNotFoundException;\nimport java.io.FileOutputStream;\nimport java.io.IOException;\nimport java.io.ObjectInputStream;\nimport java.io.ObjectOutputStream;\nimport java.util.Scanner;\n\npublic class CourseNameBinary {\n    public static void main(String[] args) {\n        String[] codes = {\"WXES1116\", \"WXES1115\", \"WXES1110\", \"WXES1112\"};\n        String[] names = {\"Programming I\", \"Data Structure\", \"Operating System\", \"Computing Mathematics I\"};\n\n        // 1. Store the table: a course code, then its name, for every row.\n        try {\n            ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream(\"coursename.dat\"));\n            for (int i = 0; i < codes.length; i++) {\n                outputStream.writeUTF(codes[i]);\n                outputStream.writeUTF(names[i]);\n            }\n            outputStream.close();\n        } catch (IOException e) {\n            System.out.println(\"Problem with file output\");\n            return;\n        }\n\n        // 2. Ask for a code, then search coursename.dat for it.\n        Scanner keyboard = new Scanner(System.in);\n        System.out.print(\"Enter a course code: \");\n        String wanted = keyboard.nextLine().trim();\n\n        String found = null;\n        try {\n            ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream(\"coursename.dat\"));\n            try {\n                while (found == null) {\n                    String code = inputStream.readUTF();\n                    String name = inputStream.readUTF();\n                    if (code.equalsIgnoreCase(wanted)) {\n                        found = name;\n                    }\n                }\n            } catch (EOFException e) {\n                // the end of the file: the code is not in it\n            }\n            inputStream.close();\n        } catch (FileNotFoundException e) {\n            System.out.println(\"coursename.dat was not found\");\n            return;\n        } catch (IOException e) {\n            System.out.println(\"Problem with file input\");\n            return;\n        }\n\n        if (found != null) {\n            System.out.println(\"Course name: \" + found);\n        } else {\n            System.out.println(\"No course with code \" + wanted + \" in coursename.dat\");\n        }\n    }\n}\n", "WebPageToFile.java": "import java.io.FileOutputStream;\nimport java.io.IOException;\nimport java.io.InputStream;\nimport java.io.PrintWriter;\nimport java.net.URI;\nimport java.net.URL;\nimport java.net.URLConnection;\nimport java.util.Scanner;\n\npublic class WebPageToFile {\n    public static void main(String[] args) {\n        try {\n            // new URL(String) is deprecated since JDK 20; URI.create(...).toURL() is the replacement.\n            // The worksheet's http://www.fsktm.um.edu.my no longer exists; the faculty site is now:\n            URL u = URI.create(\"https://fsktm.um.edu.my\").toURL();\n            URLConnection cnn = u.openConnection();\n            cnn.setConnectTimeout(10000);   // give up after 10 seconds instead of waiting forever\n            cnn.setReadTimeout(10000);\n            InputStream stream = cnn.getInputStream();\n            Scanner in = new Scanner(stream);\n            PrintWriter out = new PrintWriter(new FileOutputStream(\"index.htm\"));\n\n            int lines = 0;\n            while (in.hasNextLine()) {          // copy the page line by line\n                out.println(in.nextLine());\n                lines++;\n            }\n            in.close();\n            out.close();\n            System.out.println(lines + \" lines written to index.htm\");\n        } catch (IOException e) {\n            System.out.println(\"IO Error:\" + e.getMessage());\n        }\n    }\n}\n", "ReverseLines.java": "import java.io.BufferedReader;\nimport java.io.FileNotFoundException;\nimport java.io.FileOutputStream;\nimport java.io.FileReader;\nimport java.io.IOException;\nimport java.io.PrintWriter;\n\npublic class ReverseLines {\n    // Postcondition: returns the characters of line in reverse order.\n    static String reverse(String line) {\n        String result = \"\";\n        for (int i = line.length() - 1; i >= 0; i--) {\n            result += line.charAt(i);\n        }\n        return result;\n    }\n\n    public static void main(String[] args) {\n        String inputName = args.length > 0 ? args[0] : \"course.txt\";   // any text file\n        try {\n            BufferedReader inputStream = new BufferedReader(new FileReader(inputName));\n            PrintWriter outputStream = new PrintWriter(new FileOutputStream(\"reverse.txt\"));\n            String line;\n            int count = 0;\n            while ((line = inputStream.readLine()) != null) {\n                outputStream.println(reverse(line));\n                count++;\n            }\n            inputStream.close();\n            outputStream.close();\n            System.out.println(count + \" lines of \" + inputName + \" reversed into reverse.txt\");\n        } catch (FileNotFoundException e) {\n            System.out.println(inputName + \" was not found\");\n        } catch (IOException e) {\n            System.out.println(\"Error reading from file\");\n        }\n    }\n}\n", "FileStatistics.java": "import java.io.BufferedReader;\nimport java.io.FileNotFoundException;\nimport java.io.FileReader;\nimport java.io.IOException;\n\npublic class FileStatistics {\n    public static void main(String[] args) {\n        String inputName = args.length > 0 ? args[0] : \"course.txt\";   // any text file\n        int characters = 0;\n        int words = 0;\n        int lines = 0;\n        try {\n            BufferedReader inputStream = new BufferedReader(new FileReader(inputName));\n            String line;\n            while ((line = inputStream.readLine()) != null) {\n                lines++;\n                characters += line.length();            // line breaks are not counted\n                if (!line.isEmpty()) {\n                    words += line.split(\" \").length;    // one space between words\n                }\n            }\n            inputStream.close();\n        } catch (FileNotFoundException e) {\n            System.out.println(inputName + \" was not found\");\n            return;\n        } catch (IOException e) {\n            System.out.println(\"Error reading from file\");\n            return;\n        }\n        System.out.println(\"File: \" + inputName);\n        System.out.println(\"Characters: \" + characters);\n        System.out.println(\"Words: \" + words);\n        System.out.println(\"Lines: \" + lines);\n    }\n}\n", "PersonSort.java": "import java.io.FileInputStream;\nimport java.io.FileNotFoundException;\nimport java.io.IOException;\nimport java.io.ObjectInputStream;\n\npublic class PersonSort {\n    public static void main(String[] args) {\n        String[] names;\n        int[] ages;\n        char[] genders;\n\n        // person.dat: an int (the number of records), then name (UTF), age (int), gender (char) per record.\n        try {\n            ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream(\"person.dat\"));\n            int total = inputStream.readInt();\n            names = new String[total];\n            ages = new int[total];\n            genders = new char[total];\n            for (int i = 0; i < total; i++) {\n                names[i] = inputStream.readUTF();\n                ages[i] = inputStream.readInt();\n                genders[i] = inputStream.readChar();\n            }\n            inputStream.close();\n        } catch (FileNotFoundException e) {\n            System.out.println(\"person.dat was not found\");\n            return;\n        } catch (IOException e) {\n            System.out.println(\"Problem with file input\");\n            return;\n        }\n\n        // Bubble sort by name; move the age and gender with each name.\n        for (int pass = 0; pass < names.length - 1; pass++) {\n            for (int i = 0; i < names.length - 1 - pass; i++) {\n                if (names[i].compareTo(names[i + 1]) > 0) {\n                    String n = names[i]; names[i] = names[i + 1]; names[i + 1] = n;\n                    int a = ages[i]; ages[i] = ages[i + 1]; ages[i + 1] = a;\n                    char g = genders[i]; genders[i] = genders[i + 1]; genders[i + 1] = g;\n                }\n            }\n        }\n\n        System.out.printf(\"%-15s %4s  %s%n\", \"Name\", \"Age\", \"Gender\");\n        for (int i = 0; i < names.length; i++) {\n            String gender = genders[i] == 'M' ? \"Male\" : genders[i] == 'F' ? \"Female\" : \"Unknown\";\n            System.out.printf(\"%-15s %4d  %s%n\", names[i], ages[i], gender);\n        }\n    }\n}\n", "ProductOrderMerge.java": "import java.io.BufferedReader;\nimport java.io.FileNotFoundException;\nimport java.io.FileReader;\nimport java.io.IOException;\n\npublic class ProductOrderMerge {\n    public static void main(String[] args) {\n        String[] ids = new String[100];\n        String[] names = new String[100];\n        double[] prices = new double[100];\n        int count = 0;\n\n        // 1. product.txt: ProductID,ProductName,ProductPrice on each line.\n        try {\n            BufferedReader inputStream = new BufferedReader(new FileReader(\"product.txt\"));\n            String line;\n            while ((line = inputStream.readLine()) != null && count < ids.length) {\n                String[] parts = line.split(\",\");\n                ids[count] = parts[0];\n                names[count] = parts[1];\n                prices[count] = Double.parseDouble(parts[2]);\n                count++;\n            }\n            inputStream.close();\n        } catch (FileNotFoundException e) {\n            System.out.println(\"product.txt was not found\");\n            return;\n        } catch (IOException e) {\n            System.out.println(\"Error reading product.txt\");\n            return;\n        }\n\n        // 2. order.txt: OrderID,ProductID,OrderQuantity. Look up each product.\n        try {\n            BufferedReader inputStream = new BufferedReader(new FileReader(\"order.txt\"));\n            System.out.printf(\"%-10s %-22s %8s %13s %10s%n\", \"ProductID\", \"ProductName\", \"Quantity\", \"PricePerUnit\", \"Total\");\n            String line;\n            while ((line = inputStream.readLine()) != null) {\n                String[] parts = line.split(\",\");\n                String productId = parts[1];\n                int quantity = Integer.parseInt(parts[2]);\n                int index = -1;\n                for (int i = 0; i < count && index == -1; i++) {\n                    if (ids[i].equals(productId)) {\n                        index = i;\n                    }\n                }\n                if (index == -1) {\n                    System.out.println(parts[0] + \": product \" + productId + \" is not in product.txt\");\n                } else {\n                    System.out.printf(\"%-10s %-22s %8d %13.2f %10.2f%n\", productId, names[index],\n                            quantity, prices[index], quantity * prices[index]);\n                }\n            }\n            inputStream.close();\n        } catch (FileNotFoundException e) {\n            System.out.println(\"order.txt was not found\");\n        } catch (IOException e) {\n            System.out.println(\"Error reading order.txt\");\n        }\n    }\n}\n"};
+document.querySelectorAll(".downloadJava").forEach(b=>b.onclick=()=>download(programs[b.dataset.program],b.dataset.program));
+</script></body></html>
