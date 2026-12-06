@@ -1,1 +1,923 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="WIX1002 Week 9 lectures materials."><title>Week 9 Lectures · WIX1002</title><link rel="stylesheet" href="../../assets/course.css"></head><body><header><div class="topbar"><a href="../../" aria-label="WIX1002 course home"><img class="logo" src="https://portal.um.edu.my/frontpage-umportal/assets/images/img-logo-UM-new.webp" alt="Universiti Malaya"></a><span class="courselabel">WIX1002 · LECTURES</span><nav class="topnav" aria-label="Course navigation"><a href="../../lectures/" aria-current="page">Lectures</a><a href="../../labs/">Labs</a><a href="../../tutorials/">Tutorials</a></nav></div></header><main><div class="placeholder"><div class="eyebrow">WIX1002 · LECTURES · WEEK 09</div><h1>Lecture notes<br><span>coming soon</span></h1><p>Week 9 lectures materials have not been released yet.</p><div class="actions"><a class="open" href="../">All weekly lectures</a><a class="secondary" href="../../">Course home</a></div></div></main><footer><span>Faculty Of Computer Science and Information Technology<br>Universiti Malaya</span><span>WIX1002 · Fundamentals of Programming</span></footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="WIX1002 Week 9 file input and output for JDK 27: text and binary files, streams, try and catch for file exceptions, writing text files with PrintWriter, overwrite and append, reading text files with Scanner and BufferedReader, a Scanner cursor simulator, the File class and directory listings, writing and reading binary files with ObjectOutputStream and ObjectInputStream, EOFException, a byte viewer, common errors, and vibe coding review."><title>Week 9 · File Input and Output &amp; Vibe Coding · WIX1002</title><style>
+:root{--ink:#18304b;--navy:#092b58;--blue:#175db0;--teal:#087f83;--gold:#efbd44;--paper:#f5f8fc;--line:#d7e3ee;--muted:#51657b}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;font:18px/1.65 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}a{color:var(--blue)}button,input{font:inherit}button,a.button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ecad27;outline-offset:4px}header{height:82px;background:white;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 30px;border-bottom:1px solid var(--line);gap:20px}.brand{display:flex;align-items:center;gap:20px}.brand img{width:188px;height:55px;object-fit:contain}.brand small{font-size:13px;line-height:1.45;color:var(--muted);border-left:1px solid var(--line);padding-left:20px}.tools{display:flex;gap:8px;align-items:center}.secondary{background:white;border:1px solid #b7cce0;color:var(--navy);border-radius:8px;padding:8px 15px;font-size:14px}.button{background:var(--navy);color:white;border:0;border-radius:8px;padding:11px 20px;display:inline-block;text-decoration:none;font-size:16px}.progress{height:3px;background:var(--gold);position:fixed;top:81px;left:0;z-index:30;width:0}.layout{display:grid;grid-template-columns:275px minmax(0,1fr);max-width:1600px;margin:auto}aside{position:sticky;top:85px;height:calc(100vh - 85px);overflow:auto;padding:26px 20px 40px;border-right:1px solid var(--line)}aside h3{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin:0 12px 16px}nav a{display:flex;gap:12px;padding:10px 12px;font-size:13px;line-height:1.4;color:var(--muted);text-decoration:none;border-radius:7px}nav a span{font-weight:700;color:#899aaf}nav a:hover,nav a.active{background:#e5eef9;color:var(--navy)}main{min-width:0;padding:34px 45px 80px}.lesson{background:white;border:1px solid var(--line);border-radius:16px;padding:44px;margin-bottom:32px;box-shadow:0 4px 14px #15375504;scroll-margin-top:100px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:3px;color:var(--teal)}.eyebrow span{color:#8b9eb3}h2{font-size:clamp(30px,3vw,46px);line-height:1.2;letter-spacing:-1.2px;color:var(--navy);margin:14px 0 18px}h3{font-size:21px;line-height:1.35;color:var(--navy);margin:16px 0 10px}p{margin:12px 0}.lead{font-size:21px;line-height:1.55;color:var(--muted);margin-bottom:28px}.accent{color:var(--teal)}.instructor{font-size:22px;font-weight:650}.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}.bigidea{font-size:26px;line-height:1.4;margin:28px 0}.heroart{padding:35px;background:#edf5fb;border-radius:20px;text-align:center}.orbit{border:1px solid #b8cce0;border-radius:10px;background:white;padding:14px;font-size:18px;font-weight:600}.orbit.dark{color:white;background:var(--navy);border:0}.linkline{width:2px;height:25px;background:var(--teal);margin:auto}.heroart p{font-size:14px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}.cards article{border-top:3px solid var(--teal);padding:8px 19px 18px;background:#f4f8fc;border-radius:0 0 9px 9px}.cards p{margin-bottom:0}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin:22px 0}.split>div{min-width:0}.callout{border-left:4px solid var(--teal);background:#eaf7f5;border-radius:0 8px 8px 0;padding:18px 22px;margin:24px 0}.activity{border:1px solid #eed58e;background:#fff9e8;padding:20px 24px;border-radius:10px;margin:24px 0}.activity>b{color:#80601a}.note,.source{font-size:14px;color:var(--muted);margin:20px 0}.note{padding-top:15px;border-top:1px solid var(--line)}pre{background:#102943;color:#e4f2ff;border-radius:10px;padding:22px;overflow:auto;font:15px/1.8 Consolas,"Courier New",monospace;tab-size:4;margin:15px 0}code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:#eaf0f7;padding:2px 5px;border-radius:4px;color:#164880}pre code{background:none;padding:0;color:inherit;font-size:inherit}.tablewrap{overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:16px;text-align:left}th{background:#edf3fa;color:var(--navy);font-size:13px;letter-spacing:.3px}th,td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600}details{border:1px solid var(--line);border-radius:8px;margin:15px 0;background:#fbfdff}summary{cursor:pointer;font-weight:600;padding:15px 19px;color:var(--navy)}details>div,details>p,details>pre{margin:0;padding:0 20px 20px}details>pre{margin:10px 20px 20px;padding:16px}ul,ol{padding-left:24px}li{padding-left:5px;margin:8px 0}.steps{list-style:none;counter-reset:step;padding:0}.steps li{counter-increment:step;position:relative;border-bottom:1px solid var(--line);padding:16px 0 16px 58px;margin:0}.steps li::before{content:counter(step);position:absolute;left:0;top:18px;width:34px;height:34px;border-radius:50%;background:#e7f1fb;color:var(--blue);font-weight:700;text-align:center;line-height:34px}.steps p{margin:5px 0}.ipo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.ipo article{background:#edf4fb;padding:22px;border-radius:12px}.ipo article:nth-child(2){background:#e9f7f4}.ipo article:nth-child(3){background:#fff6da}.ipo span{font-size:12px;letter-spacing:2px;font-weight:700}.ipo label{display:block;font-size:14px}.ipo input{width:100%;border:1px solid #b9cddd;border-radius:6px;padding:10px;background:white}.result{font-size:23px;font-weight:700;color:var(--navy);display:block;margin-top:20px;overflow-wrap:anywhere}.symbols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;text-align:center;font-size:14px}.symbols svg{width:100%;height:90px;fill:#edf4fb;stroke:#175db0;stroke-width:2}.symbols p{margin:5px 0}.flowchart{width:100%;max-height:650px;background:#f7faff;border-radius:12px;padding:10px}.flowchart rect,.flowchart g path{fill:#e4f1fa;stroke:#244f80;stroke-width:2}.flowchart g:has(path) path{fill:#edf8f1}.flowchart text{font:17px "Segoe UI",sans-serif;fill:#18304b}.flowchart .arrow{fill:none;stroke:#244f80;stroke-width:2}.tint{background:#eef4fa;padding:20px;border-radius:10px}.quizitem{padding:24px 0;border-bottom:1px solid var(--line)}.quizitem h3{font-size:19px}.answers{display:grid;gap:8px}.answers button{text-align:left;background:white;border:1px solid #bfd2e4;border-radius:7px;padding:12px 16px;color:var(--ink);font-size:16px}.answers button.selected{border:2px solid var(--blue);background:#eef5ff}.feedback{font-size:16px;padding:12px 0}.correct{color:#076d50}.incorrect{color:#8c431c}.bottomnav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);padding:10px 30px;display:none;align-items:center;justify-content:center;gap:22px;z-index:30}.bottomnav span{font-size:14px;color:var(--muted)}body.teach .layout{display:block;max-width:1250px}body.teach aside{display:none}body.teach main{padding:26px 35px 95px}body.teach .lesson{display:none;margin:0;min-height:calc(100vh - 215px)}body.teach .lesson.current{display:block}body.teach .bottomnav{display:flex}body.teach h2{font-size:42px}footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 50px}#menuButton{display:none}
+@media(max-width:1100px){.layout{grid-template-columns:230px minmax(0,1fr)}main{padding:25px}.lesson{padding:30px}.three,.ipo{grid-template-columns:1fr}.three pre{font-size:14px}.hero{grid-template-columns:1fr}.heroart{display:none}.symbols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){body{font-size:17px}header{padding:10px 15px;height:76px}.brand img{width:145px;height:48px}.brand small{display:none}.tools{gap:5px}.secondary{padding:7px 9px;font-size:12px}.progress{top:75px}#menuButton{display:block}.layout{display:block}aside{display:none;position:fixed;top:76px;left:0;background:white;z-index:19;width:min(340px,90vw);height:calc(100vh - 76px)}body.menu-open aside{display:block}main{padding:18px 12px 50px}.lesson{padding:24px 19px;border-radius:10px}.cards,.split{grid-template-columns:1fr;gap:16px}h2,body.teach h2{font-size:31px}.lead{font-size:19px}.symbols{grid-template-columns:repeat(2,1fr)}body.teach main{padding:18px 12px 90px}.bottomnav{padding:10px}pre{font-size:13px;padding:16px}th,td{padding:12px;font-size:14px}.instructor{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,aside,.tools,.progress,.bottomnav,footer,.button,.secondary{display:none!important}.layout{display:block}main{padding:0}.lesson,body.teach .lesson{display:block!important;min-height:0;border:0;box-shadow:none;padding:16px 0;margin:0 0 30px;break-inside:auto}h2{font-size:27px}.lead{font-size:17px}body{background:white;font-size:13px}pre{white-space:pre-wrap;background:#f0f4f9;color:#162c43;font-size:11px}h2,h3,summary{break-after:avoid}tr,pre,.cards article,.activity{break-inside:avoid}.flowchart{max-height:430px}details>div,details>p{display:block}.heroart{display:none}table{font-size:12px}.quizitem{break-inside:avoid}}
+
+/* Larger lecture typography and explicit form contrast. */
+:root{color-scheme:light}body{font-size:22px;line-height:1.65}.layout{max-width:1800px;grid-template-columns:270px minmax(0,1fr)}main{padding:32px}.lesson{padding:40px}h2,body.teach h2{font-size:clamp(38px,3.5vw,54px)}h3{font-size:26px}.lead{font-size:26px}.instructor{font-size:27px}.bigidea{font-size:31px}.eyebrow{font-size:15px}nav a{font-size:16px}nav a span{font-size:14px}.note,.source{font-size:18px}.brand small{font-size:15px}.secondary{font-size:16px}.button{font-size:20px}.bottomnav span{font-size:18px}pre{font-size:19px;line-height:1.8}table{font-size:20px}th{font-size:17px}.symbols{font-size:19px}.symbols svg{height:110px}.result{font-size:30px}.ipo label{font-size:19px}.ipo span{font-size:16px}.quizitem h3{font-size:24px}.answers button,.feedback{font-size:21px}.orbit{font-size:23px}.heroart p{font-size:18px}.flowchart text{font-size:20px}body.teach .layout{max-width:1600px}.three{grid-template-columns:1fr}.three article{display:grid;grid-template-columns:1fr 1.5fr;column-gap:25px}.three article h3{grid-column:1;grid-row:1}.three article p{grid-column:1;grid-row:2}.three article pre{grid-column:2;grid-row:1 / span 3;font-size:19px;white-space:pre-wrap}.ipo input,.circlelab input{color:#092b58!important;-webkit-text-fill-color:#092b58!important;caret-color:#092b58;opacity:1;color-scheme:light;background:#fff!important;border:2px solid #829fbc;border-radius:8px;font:700 27px/1.4 "Segoe UI",Arial,sans-serif;width:100%;min-height:64px;padding:12px 16px}.ipo input::selection,.circlelab input::selection{background:#cfe5ff;color:#092b58}input:focus-visible{outline:3px solid #e4af29;outline-offset:3px}#screenStatus:not(:empty){position:fixed;top:90px;right:25px;max-width:420px;background:#fff7df;border:1px solid #e3c471;padding:15px;z-index:100;font-size:18px;border-radius:8px}.newvisual{background:#f3f8fe;border:1px solid #cbdced;border-radius:15px;padding:26px;margin:28px 0 34px}.newvisual>svg{display:block;width:100%;height:auto}.newvisual figcaption{font-size:18px;color:#4d647c;margin-top:20px;line-height:1.6}.vtitle{font:700 23px "Segoe UI",Arial,sans-serif;fill:#092b58}.vsub{font:20px "Segoe UI",Arial,sans-serif;fill:#3d5872}.visualkicker,.languagevisual span,.javajourney span,.aiworkflow span,.formularesult span{font-size:15px;color:#087f83;letter-spacing:1.3px;font-weight:700;display:block;margin-bottom:10px}.languagevisual,.javajourney,.aiworkflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.languagevisual>div,.javajourney>div,.aiworkflow>div{padding:20px;background:#fff;border:1px solid #cfdeee;border-radius:10px;min-width:0}.languagevisual strong,.javajourney strong,.aiworkflow strong{display:block;font-size:25px;color:#092b58;margin-bottom:15px}.languagevisual code,.javajourney code{display:block;overflow-wrap:anywhere;font-size:18px;margin-bottom:15px}.languagevisual p,.aiworkflow p{font-size:20px}.languagevisual figcaption{grid-column:1 / -1}.binary{font:23px Consolas,monospace;letter-spacing:2px;color:#175db0;padding:8px;background:#eef5fd}.javajourney small{font-size:19px;display:block;color:#4d647c}.javajourney small code{display:inline;font-size:inherit}.platforms{margin:20px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px;font-size:20px}.platforms span{padding:8px 20px;border:1px solid #aac6e1;border-radius:6px;background:#fff}.selectionlab,.circlelab{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.selectionlab figcaption,.circlelab figcaption{grid-column:1 / -1}.selectionlab label,.circlelab label{font-size:22px;font-weight:600;display:block}.selectionlab input{width:100%;margin:22px 0 4px;accent-color:#175db0;min-height:25px}.rangelabels{display:flex;justify-content:space-between;font-size:18px}.decisionoutput{border-left:4px solid #087f83;padding:20px;background:#e2f5ee;border-radius:0 12px 12px 0}.decisionoutput strong{display:block;font-size:27px;margin:15px 0}.decisionoutput p{font-size:20px}.classframe{padding:22px;border:3px solid #175db0;border-radius:12px;color:#175db0}.methodframe{padding:20px;border:3px solid #087f83;border-radius:10px;margin-top:18px;color:#087f83}.statementframe{padding:18px;border-left:5px solid #bb870b;background:#fff6d9;color:#18304b;margin-top:18px}.statementframe code{font-size:22px;overflow-wrap:anywhere}.statementframe p{font-size:20px}.feedbackstrip{background:#e1f2ed;border-left:5px solid #087f83;padding:18px;margin-top:20px;font-size:21px}.circlelab svg{width:100%;height:auto}.formularesult{padding:18px;background:white;border-radius:9px;margin-top:18px;border:1px solid #cbdced}.formularesult output{font-size:28px;font-weight:700;color:#092b58}#circleFeedback{font-size:19px}.heroart{display:block}
+@media(max-width:1200px){.languagevisual,.javajourney,.aiworkflow{grid-template-columns:1fr}.languagevisual figcaption{grid-column:1}.newvisual>svg{min-width:650px}.newvisual:has(>svg){overflow-x:auto}.ipo{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.heroart{padding:20px}.newvisual .vsub{font-size:21px}.symbols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){body{font-size:20px}header{height:auto;min-height:112px;flex-wrap:wrap;padding:10px 14px;gap:9px}.brand{width:100%}.brand img{width:165px;height:45px}.tools{width:100%;justify-content:space-between}.secondary{font-size:13px;padding:7px 9px}.progress{top:111px}aside{top:112px;height:calc(100vh - 112px)}html{scroll-padding-top:128px}.lesson{scroll-margin-top:128px;padding:25px 20px}main{padding:16px 12px}.lead{font-size:23px}h2,body.teach h2{font-size:36px}h3{font-size:25px}.instructor{font-size:23px}.bigidea{font-size:26px}pre{font-size:17px}.note,.source{font-size:17px}th,td{font-size:18px;padding:12px}.selectionlab,.circlelab{grid-template-columns:1fr}.selectionlab figcaption,.circlelab figcaption{grid-column:1}.three article{display:block}.three article pre{font-size:17px}.newvisual{padding:18px;margin:25px 0}.statementframe code{font-size:17px}.classframe,.methodframe{padding:15px}.heroart p{font-size:18px}.symbols{font-size:17px;grid-template-columns:repeat(2,1fr)}.button{font-size:18px}body.teach main{padding-bottom:100px}.bottomnav span{font-size:16px}}
+@media print{.newvisual{break-inside:avoid;padding:15px;margin:16px 0}.newvisual>svg{min-width:0;max-height:240px}.newvisual figcaption{font-size:11px}.languagevisual,.javajourney,.aiworkflow{grid-template-columns:repeat(3,1fr)}.languagevisual strong,.javajourney strong,.aiworkflow strong{font-size:16px}.newvisual p,.newvisual small{font-size:12px}.newvisual span,.languagevisual code,.javajourney code{font-size:10px}body{font-size:13px}h2,body.teach h2{font-size:27px}h3{font-size:18px}.lead{font-size:17px}table,th,td{font-size:12px}pre,.three article pre{font-size:11px}.note{font-size:11px}.circlelab{grid-template-columns:1fr 1fr}.formularesult output{font-size:18px}.ipo input,.circlelab input{font-size:18px;min-height:40px}#screenStatus{display:none}}
+.facultyname{font-size:25px;line-height:1.55;color:var(--navy);margin:0 0 25px}.facultyname strong{font-weight:700;display:inline-block;margin-top:8px}@media(max-width:760px){.facultyname{font-size:22px}}@media print{.facultyname{font-size:17px}}.coursehome{display:inline-block;color:#087f83;font-size:20px;font-weight:650;text-decoration:none;margin:0 0 22px;padding:8px 0}body.teach .coursehome{font-size:18px;margin-bottom:8px}@media print{.coursehome{display:none}}
+input[type=number],select{color:#092b58;background:#fff;border:2px solid #829fbc;border-radius:8px;font:700 25px/1.4 Arial;padding:12px;width:100%;max-width:340px;display:block;margin:12px 0}input[type=checkbox]{width:23px;height:23px;accent-color:#087f83;vertical-align:middle;margin-right:8px}label{font-size:22px;display:block}.controls{display:flex;flex-wrap:wrap;gap:25px}.trace{display:grid;gap:10px;margin:20px 0}.trace div{padding:12px 16px;border-left:4px solid #9fb3c9;background:#e9f0f7;font-size:21px}.trace div.taken{border-color:#087f83;background:#e2f4ee}.trace div.skipped{opacity:.65}.prompt{border:1px solid #cbdced;background:#f0f6fd;border-radius:12px;padding:25px}.download{margin-bottom:15px}pre{tab-size:4}.heroart .cards{font-size:20px}body.teach .lesson{height:auto} @media print{details{break-inside:auto}.download{display:none}.trace{display:block}}@media(max-width:760px){header{height:125px;display:grid;grid-template-columns:1fr;gap:4px;padding:8px 15px}.brand img{height:45px}.tools{display:flex;justify-content:flex-start;gap:5px}.tools .secondary{font-size:12px;padding:7px 8px}.progress{top:124px}aside{top:125px;height:calc(100vh - 125px)}.lesson{scroll-margin-top:140px}html{scroll-padding-top:140px}.controls{display:block}.controls label{margin:10px 0}.trace div{font-size:18px}label{font-size:20px}}
+@media print{body{font-size:13px}.lead{font-size:17px}h2,body.teach h2{font-size:27px}h3{font-size:18px}pre{font-size:11px}th,td{font-size:12px}.eyebrow,.note,.source{font-size:11px}.newvisual{padding:12px}.result{font-size:17px}.trace div{font-size:13px}.facultyname,.instructor{font-size:17px}input[type=number],select{font-size:15px}.cards{display:block}.cards article{margin-bottom:12px}}
+
+.countcells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:20px 0}.countcells span{display:block;text-align:center;padding:10px 0;border-radius:6px;font-weight:700;border:2px solid #b7cce0;background:#fff;color:#092b58}.countcells .added,.labelgrid .added{background:#e2f4ee;border-color:#087f83}.countcells .jump,.labelgrid .jump{background:#fff1d0;border-color:#bb870b}.countcells .skipped,.labelgrid .skipped{opacity:.45;background:#eef2f6}.labelgrid{display:grid;grid-template-columns:repeat(5,34px);grid-auto-rows:22px;gap:4px;margin:20px 0}.labelgrid span{border:2px solid #b7cce0;border-radius:4px;background:#fff}.newvisual>svg.compact{min-width:0;max-width:380px;margin:auto}#bugCode{min-height:150px}.controls input[type=number]{max-width:200px}.controls select{max-width:200px}#sentinelInput{color:#092b58;background:#fff;border:2px solid #829fbc;border-radius:8px;font:700 25px/1.4 Consolas,monospace;padding:12px;width:100%;margin:12px 0}@media(max-width:760px){.countcells{grid-template-columns:repeat(5,minmax(0,1fr))}#sentinelInput{font-size:19px}}@media print{.countcells span{padding:4px 0;font-size:12px}.labelgrid{grid-template-columns:repeat(5,20px);grid-auto-rows:12px}#sentinelInput{font-size:13px}}
+
+p code,li code,.callout code,.note code,td code{overflow-wrap:anywhere}.arr{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.arr span{min-width:62px;text-align:center;border:2px solid #b7cce0;border-radius:7px;background:#fff;padding:6px 6px 4px;font:700 22px/1.3 Consolas,"Courier New",monospace;color:#092b58}.arr span small{display:block;font:600 14px/1.3 "Segoe UI",Arial,sans-serif;color:#51657b}.arr span.hit{background:#e2f4ee;border-color:#087f83}.arr span.cmp{background:#fff1d0;border-color:#bb870b}.arr span.swap{background:#ffe3d6;border-color:#c0562a}.arr span.sorted{background:#e5eef9;border-color:#175db0}.arr span.final{color:#175db0;border-color:#175db0;background:#e5eef9}.arr span.out{opacity:.38}.arr span.bad{background:#fde6e1;border-color:#b5432a}.arr.small{gap:4px}.arr.small span{min-width:34px;font-size:16px;padding:3px 4px}.passes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.passes .arr{margin:6px 0;flex-wrap:nowrap}.passes .arr span{min-width:46px;font-size:19px}.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:17px;color:var(--muted);margin-top:10px}.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;border:2px solid;vertical-align:-2px;margin-right:6px}.grid2d{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:6px;max-width:640px;margin:15px 0}.grid2d .hdr{font-size:15px;color:#51657b;text-align:center;align-self:center;font-weight:600}.grid2d button{border:2px solid #b7cce0;border-radius:7px;background:#fff;padding:10px 4px;font:700 20px Consolas,monospace;color:#092b58}.grid2d button.rowsel{background:#eef5ff}.grid2d button.colsel{background:#f3f8ee}.grid2d button.hit{background:#e2f4ee;border-color:#087f83}.ragged>div{margin:4px 0;font-size:18px}.clock{display:grid;gap:10px}.clock div{font:19px/1.5 Consolas,monospace;background:#102943;color:#e4f2ff;padding:12px 16px;border-radius:8px;overflow-wrap:anywhere}.clock b{color:#efbd44;font:600 15px "Segoe UI",Arial,sans-serif;display:block}input[type=text]{color:#092b58;background:#fff;border:2px solid #829fbc;border-radius:8px;font:700 22px/1.4 Consolas,monospace;padding:12px;width:100%;display:block;margin:12px 0}textarea.inputbox{width:100%;min-height:130px;font:700 21px/1.5 Consolas,monospace;color:#092b58;border:2px solid #829fbc;border-radius:8px;padding:12px;background:#fff;margin:12px 0}.controls>div{min-width:0}select{max-width:100%!important}
+@media(max-width:760px){.arr span{min-width:44px;font-size:18px}.passes{grid-template-columns:1fr}.passes .arr span{min-width:38px;font-size:16px}.grid2d button{font-size:16px;padding:8px 2px}input[type=text],textarea.inputbox{font-size:18px}}
+@media print{.arr span{font-size:12px;min-width:28px;padding:2px}.arr span small{font-size:9px}.passes .arr span{font-size:12px;min-width:28px}.grid2d button{font-size:12px;padding:3px}.clock div{font-size:11px;background:#f0f4f9;color:#162c43}input[type=text],textarea.inputbox{font-size:13px;min-height:0}.legend{font-size:11px}}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.parts span{background:#fff;border:2px solid #b7cce0;border-radius:9px;padding:10px 12px;font-weight:600;color:#092b58;font-size:16px}.parts b{display:inline-block;width:26px;height:26px;border-radius:50%;background:#087f83;color:#fff;text-align:center;line-height:26px;margin-right:8px;font-size:14px}
+.memory{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}.memref{display:flex;gap:8px;align-items:center;font:700 20px Consolas,monospace;color:#092b58;padding-top:10px}.memrows>div{display:flex;gap:10px;align-items:center;margin:4px 0}.memrows>div>span{color:#51657b}.memrows .arr{margin:4px 0}.memory figcaption{flex-basis:100%}
+table.mini{font-size:15px}table.mini td,table.mini th{padding:8px 10px}
+.grid2d>span:not(.hdr){border:2px solid #b7cce0;border-radius:7px;background:#fff;padding:8px 4px;font:700 20px Consolas,monospace;color:#092b58;text-align:center}.grid2d>span small{display:block;font:600 13px "Segoe UI",Arial,sans-serif;color:#51657b}.grid2d>span.rowsel{background:#eef5ff}.grid2d>span.hit{background:#e2f4ee;border-color:#087f83}.grid2d.tot{grid-template-columns:auto repeat(3,minmax(0,1fr));max-width:560px}.grid2d.four{grid-template-columns:auto repeat(4,minmax(0,1fr));max-width:520px}.grid2d button.hdrbtn{font:600 14px "Segoe UI",Arial,sans-serif;padding:8px 6px;background:#edf3fa}.grid2d button.hdrbtn.on{background:#fff1d0;border-color:#bb870b}
+.passtable td{vertical-align:middle}.passtable .arr{margin:0}
+.bars{display:grid;gap:8px;margin-top:16px}.bars div{display:grid;grid-template-columns:minmax(120px,240px) 1fr auto;gap:10px;align-items:center;font-size:14px}.bars i{display:block;height:16px;background:#175db0;border-radius:4px}.bars b{font:600 14px Consolas,monospace}
+.rangebar{position:relative;height:22px;background:#e4ebf3;border-radius:11px;margin:18px 0 6px;overflow:hidden}.rangebar.slim{height:10px;margin:4px 0 12px}#gRange,#bvRange{position:absolute;top:0;bottom:0;background:#087f83;opacity:.75;transition:left .35s,width .35s}#gMark{position:absolute;top:-2px;bottom:-2px;width:4px;background:#bb870b}
+tr.hitrow td{background:#e2f4ee;font-weight:700}tr.cmprow td{background:#fff9e8}
+.stepgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}.stepgrid>div{min-width:0}
+pre.codelines{padding:14px 0;font-size:14px;line-height:1.55;white-space:pre}pre.codelines .line{display:block;padding:1px 16px;border-left:4px solid transparent}pre.codelines .line.now{background:#2d4a6b;border-left-color:#efbd44;color:#fff}
+.vars{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.vars span{background:#fff;border:1px solid #b7cce0;border-radius:7px;padding:5px 10px;font:700 17px Consolas,monospace;color:#092b58}.vars small{display:block;font:600 12px "Segoe UI",Arial,sans-serif;color:#51657b}
+.holdbox{display:inline-block;border:2px dashed #c0562a;border-radius:8px;padding:6px 12px;font:600 15px "Segoe UI",Arial,sans-serif;color:#8c431c;background:#fff}.holdbox span{font:700 20px Consolas,monospace;margin-left:6px}
+.say{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid #087f83;background:#e2f4ee;font-size:19px;line-height:1.5;color:#123}
+.ask{border:1px solid #eed58e;background:#fff9e8;border-radius:10px;padding:14px 18px;margin:14px 0}.ask>b{display:block;margin-bottom:10px;color:#5d4612}
+.qline{font-size:19px;font-weight:600;color:#092b58}.emptyrow{font-size:14px;color:#51657b;margin:4px 0}.result.bad{color:#8c431c}
+.arr.ptrs span small{white-space:nowrap}
+@media(max-width:900px){.stepgrid{grid-template-columns:1fr}}
+@media(max-width:760px){.parts{grid-template-columns:1fr}.grid2d>span:not(.hdr){font-size:16px;padding:6px 2px}.bars div{grid-template-columns:1fr;gap:4px}.say{font-size:16px}.vars span{font-size:15px}pre.codelines{font-size:12px}}
+@media print{.grid2d>span:not(.hdr){font-size:12px;padding:3px}.vars span{font-size:11px}.say{font-size:12px}pre.codelines{font-size:10px}.ask,.controls button{display:none}}
+/* Week 7 · methods visuals */
+.anat{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.anat button{font:700 22px/1.3 Consolas,"Courier New",monospace;border:2px solid #b7cce0;border-radius:8px;background:#fff;color:#092b58;padding:8px 12px}.anat button[aria-pressed=true]{background:#fff1d0;border-color:#bb870b}
+.frames{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}.frame{border:2px solid #b7cce0;border-radius:10px;background:#fff;padding:8px 12px}.frame>b{font:700 17px Consolas,monospace;color:#175db0}.frame.top{border-color:#087f83;box-shadow:0 0 0 3px #e2f4ee}.frame .vars{margin-top:6px}.vars span.chg{background:#e2f4ee;border-color:#087f83}.frame .fnote{display:block;font-size:14px;color:#51657b;margin-top:4px}
+.heap{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}.hobj{border:2px dashed #175db0;border-radius:10px;background:#fff;padding:8px 12px}.hobj>b{display:block;font:700 15px Consolas,monospace;color:#175db0}.hobj.gone{opacity:.45;border-color:#9fb3c9}.hobj .arr{margin:6px 0 0}.hobj .vars{margin-top:6px}.hobj .str{font:700 19px Consolas,monospace;color:#092b58;margin-top:4px;padding:2px 6px;border-radius:5px}.hobj .str.hit{background:#e2f4ee}
+pre.console{background:#102943;color:#e4f2ff;font:16px/1.6 Consolas,"Courier New",monospace;border-radius:8px;padding:10px 14px;min-height:46px;white-space:pre-wrap;margin:6px 0}
+.argmap{display:grid;gap:10px}.argmap code{font-size:21px;display:inline-block;padding:8px 12px;background:#fff;border:1px solid #cfdeee;overflow-wrap:anywhere}.argmap i{font-style:normal;padding:1px 5px;border-radius:5px}.argmap i.a1{background:#fff1d0;outline:2px solid #bb870b}.argmap i.a2{background:#e2f4ee;outline:2px solid #087f83}.argarrow{color:#51657b;font-weight:700;font-size:18px}
+.memline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}.cellbox,.objbox{display:inline-block;border:2px solid #175db0;border-radius:9px;background:#fff;padding:6px 14px;font:700 22px Consolas,monospace;color:#092b58;text-align:center}.cellbox small,.objbox small{display:block;font:600 14px "Segoe UI",Arial,sans-serif;color:#51657b}.objbox{border-style:dashed}.memline .arrow{font-size:28px;color:#087f83;font-weight:700}
+.chart{display:grid;gap:14px;justify-items:center}.chart .node{border:2px solid #175db0;border-radius:10px;background:#fff;padding:8px 14px;font:700 17px Consolas,monospace;color:#092b58;text-align:center}.chart .node small{display:block;font:500 14px "Segoe UI",Arial,sans-serif;color:#51657b}.chart .root{background:#092b58;color:#fff;border-color:#092b58}.chart .root small{color:#d6e4f3}.chart .kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;width:100%;border-top:3px solid #9fb3c9;padding-top:14px}.chart .leaf{margin-top:10px;border-style:dashed}
+.srline{font:600 17px Consolas,"Courier New",monospace;white-space:pre}.say.bad{border-left-color:#b5432a;background:#fde6e1}
+.callcheck .quizitem{padding:12px 0}.callcheck .quizitem pre{margin:6px 0 10px}.callcheck .answers{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.callcheck .answers{grid-template-columns:1fr}}
+@media(max-width:760px){.chart .kids{grid-template-columns:1fr}.chart .node{overflow-wrap:anywhere}.anat button{font-size:17px;padding:6px 9px}.argmap code{font-size:16px}.cellbox,.objbox{font-size:18px}.srline{font-size:13px}pre.console{font-size:14px}}
+@media print{.frame>b,.hobj>b{font-size:11px}.anat button{font-size:12px;padding:2px 5px}.argmap code,.cellbox,.objbox{font-size:12px}.chart .node{font-size:11px}.chart .node small{font-size:9px}pre.console{font-size:10px;background:#f0f4f9;color:#162c43}.srline{font-size:10px}.stepper .controls,.ask{display:none}}
+/* Week 9 · file input and output visuals */
+.filebox{font:600 19px/1.75 Consolas,"Courier New",monospace;background:#fff;border:2px solid #b7cce0;border-radius:10px;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere;color:#092b58;min-height:52px;margin:6px 0}.filebox .nl{color:#8aa0b5;font-weight:400}.filebox .done{color:#8aa0b5}.filebox .hit{background:#e2f4ee;box-shadow:0 0 0 2px #087f83;border-radius:3px}.filebox .cur{display:inline-block;width:3px;height:1.2em;margin:0 1px;background:#c0562a;vertical-align:-4px;border-radius:2px}.filebox.empty{color:#51657b;font-style:italic;font-weight:400}
+.filehead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font:700 15px "Segoe UI",Arial,sans-serif;color:#51657b;margin-top:12px}.filehead b{color:#087f83;letter-spacing:1.3px}
+.hex{display:flex;flex-wrap:wrap;gap:12px 8px;margin:12px 0}.hex .grp{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}.hex .grp code{font:700 18px Consolas,monospace;padding:6px 9px;border-radius:6px;background:#e5eef9;color:#092b58;border:2px solid #175db0;white-space:normal;overflow-wrap:anywhere}.hex .grp.hdr code{background:#eef2f6;border-color:#9fb3c9;color:#51657b}.hex .grp.blk code{background:#fff1d0;border-color:#bb870b}.hex .grp.v1 code{background:#e2f4ee;border-color:#087f83}.hex .grp.txt code{background:#fff;border-color:#9fb3c9}.hex .grp small{font:600 14px/1.35 "Segoe UI",Arial,sans-serif;color:#51657b;max-width:260px}.hex.tight .grp code{font-size:15px;padding:3px 6px}
+.sizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}.sizes>div{background:#fff;border:1px solid #cfdeee;border-radius:10px;padding:16px 18px;min-width:0}.sizes strong{display:block;font-size:24px;color:#092b58;margin-bottom:4px}
+.wrapfig{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:10px 0}.wrapbox{display:inline-block;border:3px solid #087f83;border-radius:12px;padding:10px 14px;background:#e2f4ee;font:700 19px Consolas,monospace;color:#092b58;text-align:center;overflow-wrap:anywhere}.wrapbox .inner{display:inline-block;border:3px dashed #175db0;border-radius:10px;padding:8px 12px;background:#fff;margin:6px 4px}.wrapbox small,.wrapbox .inner small{display:block;font:600 14px "Segoe UI",Arial,sans-serif;color:#51657b;margin-top:4px}
+.calllog{display:grid;gap:6px;margin:12px 0;font:17px/1.5 Consolas,"Courier New",monospace;max-height:360px;overflow:auto}.calllog div{background:#fff;border-left:4px solid #087f83;padding:6px 12px;overflow-wrap:anywhere}.calllog div.err{border-left-color:#b5432a;background:#fde6e1}.calllog div small{display:block;font:500 15px/1.4 "Segoe UI",Arial,sans-serif;color:#51657b}
+.callbtns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#scBtns button{font:700 17px Consolas,"Courier New",monospace}
+.flist{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:12px 0}.flist label{display:flex;gap:6px;align-items:center;font:600 18px Consolas,monospace;color:#092b58;background:#fff;border:1px solid #cfdeee;border-radius:8px;padding:8px 10px}
+.memrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch;margin:10px 0}.memrow>div{background:#fff;border:1px solid #cfdeee;border-radius:10px;padding:14px 16px;min-width:0}.memrow b{display:block;color:#092b58;font-size:20px}.memrow p{font-size:19px;margin:6px 0 0}.memrow .gone{opacity:.55;text-decoration:line-through}
+.rdrows{display:grid;gap:8px;margin:10px 0}.rdrows>div{display:grid;grid-template-columns:minmax(150px,1fr) minmax(170px,1fr) minmax(0,1.6fr);gap:10px;align-items:center;background:#fff;border:1px solid #cfdeee;border-radius:8px;padding:8px 12px}.rdrows select{margin:0;font-size:18px;padding:6px 8px}.rdrows code{overflow-wrap:anywhere}.rdrows code:empty{visibility:hidden}.rdrows .ok{color:#076d50;font-weight:700}.rdrows .bad{color:#8c431c;font-weight:700}
+.fi td:first-child{font-family:Consolas,monospace;font-weight:700;color:#092b58}
+@media(max-width:900px){.sizes,.memrow{grid-template-columns:1fr}.rdrows>div{grid-template-columns:1fr}}
+@media(max-width:760px){.filebox{font-size:16px}.hex .grp code{font-size:15px}.calllog{font-size:15px}#scBtns button{font-size:15px;padding:7px 9px}.wrapbox{font-size:15px}.flist label{font-size:16px}}
+@media print{.filebox{font-size:11px;padding:4px 8px}.hex .grp code{font-size:10px;padding:2px 4px}.hex .grp small{font-size:9px}.calllog{font-size:10px;max-height:none}.callbtns,.flist{display:none}.wrapbox{font-size:11px}.sizes strong,.memrow b{font-size:14px}.memrow p{font-size:11px}.rdrows>div{font-size:11px}}
+</style></head><body><header><div class="brand"><img src="https://portal.um.edu.my/frontpage-umportal/assets/images/img-logo-UM-new.webp" alt="Universiti Malaya logo"><small>WIX1002<br>Fundamentals of Programming</small></div><div class="tools"><button class="secondary" id="menuButton">Contents</button><button class="secondary" id="teachButton" aria-pressed="false">Teach mode</button><button class="secondary" id="fullscreenButton" aria-pressed="false">Fullscreen</button><button class="secondary" id="printButton">Print / PDF</button></div></header><div id="screenStatus" role="status" aria-live="polite"></div><div class="progress"></div><div class="layout"><aside><h3>Week 9 · File Input and Output</h3><nav><a href="#s1"><span>01</span>File Input and Output &amp; Vibe Coding</a><a href="#s2"><span>02</span>Learning outcomes and lesson route</a><a href="#s3"><span>03</span>Part A · Why files?</a><a href="#s4"><span>04</span>Text files and binary files</a><a href="#s5"><span>05</span>Streams: data flowing in and out</a><a href="#s6"><span>06</span>File exceptions: try and catch</a><a href="#s7"><span>07</span>Part B · Writing a text file</a><a href="#s8"><span>08</span>Paths and append mode</a><a href="#s9"><span>09</span>Exercise 1: save the exchange rates</a><a href="#s10"><span>10</span>Part C · Reading a text file with Scanner</a><a href="#s11"><span>11</span>Scanner methods and the cursor</a><a href="#s12"><span>12</span>Reading with BufferedReader</a><a href="#s13"><span>13</span>Scanner or BufferedReader?</a><a href="#s14"><span>14</span>Exercise 2: convert with the saved rates</a><a href="#s15"><span>15</span>Part D · The File class</a><a href="#s16"><span>16</span>Listing the files in a directory</a><a href="#s17"><span>17</span>Part E · Writing a binary file</a><a href="#s18"><span>18</span>Reading a binary file and EOFException</a><a href="#s19"><span>19</span>Exercise 3: random numbers in number.dat</a><a href="#s20"><span>20</span>Text or binary?</a><a href="#s21"><span>21</span>Common file I/O errors</a><a href="#s22"><span>22</span>JDK 27 note: try-with-resources and Files</a><a href="#s23"><span>23</span>Homework model: read a whole folder</a><a href="#s24"><span>24</span>Vibe coding: specify, then review file code</a><a href="#s25"><span>25</span>Self-check and exit ticket</a><a href="#s26"><span>26</span>Key takeaways, practice, and references</a></nav></aside><main><a class="coursehome" href="../">← All weekly lectures</a>
+
+<section id="s1" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 01</span></div><h2>File Input and Output &amp; Vibe Coding</h2><p class="lead">Week 9 · WIX1002 Fundamentals of Programming · JDK 27</p><div class="hero"><div><p class="facultyname">Faculty Of Computer Science and Information Technology<br><strong>Universiti Malaya</strong></p><p class="instructor">Ts. Dr. Mohamad Hazim Md Hanif</p><p>Year 1 · Semester 1 · Bachelor of Computer Science</p><p class="bigidea">Every program so far forgot everything the moment it ended. This week your programs save data to files and read it back later, as text that people can read or as compact binary.</p><a class="button" href="#s2">Start the lecture</a></div><div class="heroart"><div class="orbit dark">new PrintWriter(new FileOutputStream("data.txt"))</div><div class="linkline"></div><div class="parts"><span><b>A</b>Files, streams, exceptions</span><span><b>B</b>Writing text files</span><span><b>C</b>Reading text files</span><span><b>D</b>The File class and folders</span><span><b>E</b>Binary files</span></div><p>Write it once, close it, and the data is still there tomorrow.</p></div></div></section>
+
+<section id="s2" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 02</span></div><h2>Learning outcomes and lesson route</h2><p class="lead">Open it, use it, close it, and handle what can go wrong.</p><ol><li>Explain why programs use files, the difference between a text file and a binary file, and what an input stream and an output stream are.</li><li>Handle the checked exceptions of file operations with <code>try</code> and <code>catch</code>, in the correct order.</li><li>Write a text file with <code>PrintWriter</code> and <code>FileOutputStream</code> using <code>print</code>, <code>println</code> and <code>printf</code>; overwrite or append; and close the file.</li><li>Read a text file with <code>Scanner</code> and <code>FileInputStream</code> (<code>nextLine</code>, <code>next</code>, <code>nextInt</code>, <code>nextDouble</code>, <code>hasNextLine</code>) and with <code>BufferedReader</code> and <code>FileReader</code> (<code>readLine</code> and <code>null</code>).</li><li>Use the <code>File</code> class to check a file's properties, rename it, and list the files in a directory.</li><li>Write and read a binary file with <code>ObjectOutputStream</code> and <code>ObjectInputStream</code>, and detect its end with <code>EOFException</code>.</li><li>Choose between text and binary files, and review AI-generated file code with targeted tests.</li></ol><div class="callout">Route: Week 7 recap → <b>A</b> why files, text and binary, streams, <code>try</code>/<code>catch</code> → <b>B</b> writing text files, paths, append, exercise 1 → <b>C</b> reading text files with <code>Scanner</code> and <code>BufferedReader</code>, exercise 2 → <b>D</b> the <code>File</code> class and directories → <b>E</b> binary files, <code>EOFException</code>, exercise 3 → choosing a format, common errors, JDK 27 note, homework model → vibe coding review → self-check.</div><div class="activity"><b>Try it first · Week 7 recap</b><p>In Lab 6 the multiplication game kept the player's score in an <code>int</code> variable inside a method. What happens to that score when the program ends? Where could the program keep the best score so that tomorrow's run can show it?</p></div><details><summary>Reveal answer</summary><div><p>Local variables live in a method's frame on the call stack, in the computer's memory. When the program ends, all of that memory is released and the score is gone. To keep it, the program must <strong>write</strong> the score to a file on the disk before it ends, and the next run must <strong>read</strong> it back. That is this lecture.</p></div></details><p class="note">This week there is no tutorial or lab: those slots are the <strong>Viva 2 session</strong> on Java Methods. See the <a href="../../tutorials/week9/">Week 9 tutorial notice</a> and the <a href="../../labs/week9/">Week 9 lab notice</a>.</p></section>
+
+<section id="s3" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 03</span></div><h2>Part A · Why files?</h2><p class="lead">Files are used for permanent storage of large amounts of data.</p><div class="cards"><article><h3>Memory: fast, but temporary</h3><p>Variables, arrays and objects live in the computer's memory (RAM) only while the program runs. When <code>main</code> ends, every value is gone.</p></article><article><h3>Files: slower, but permanent</h3><p>A file lives on a storage device (disk, SSD, USB drive). It keeps its data after the program ends and after the computer restarts, and other programs can open it too.</p></article></div><figure class="newvisual"><span class="visualkicker">THE SAME PROGRAM, RUN ON TWO DAYS</span><div class="memrow"><div><b>Monday · run 1</b><p><code>int best = 7;</code> is in memory.</p><p>The program writes <code>7</code> to <code>best.txt</code> and ends.</p></div><div><b>Between the runs</b><p class="gone">memory: <code>best = 7</code></p><p><code>best.txt</code> on the disk still holds <code>7</code>.</p></div><div><b>Tuesday · run 2</b><p>The program opens <code>best.txt</code>, reads <code>7</code>, and shows “Best so far: 7”.</p></div></div><figcaption>Writing moves data from memory to a file (output). Reading moves data from a file into memory (input).</figcaption></figure><div class="tablewrap"><table><thead><tr><th>Files you already use</th><th>What is inside</th></tr></thead><tbody><tr><td><code>Hello.java</code></td><td>Text: Java source code you typed.</td></tr><tr><td><code>Hello.class</code></td><td>Binary: bytecode produced by <code>javac</code> for the JVM.</td></tr><tr><td><code>T-1002-06.pdf</code>, photos, music</td><td>Binary data that only the right program can show.</td></tr><tr><td><code>marks.csv</code></td><td>Text: rows of values separated by commas, which a spreadsheet can open.</td></tr></tbody></table></div></section>
+
+<section id="s4" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 04</span></div><h2>Text files and binary files</h2><p class="lead">Both store bytes. The difference is what the bytes mean.</p><div class="cards"><article><h3>Text file</h3><p>A file that contains a sequence of characters. It is sometimes called an ASCII file because the data is encoded as character codes (since JDK 18, Java writes text as UTF-8 by default, which matches ASCII for English letters, digits and symbols). Any text editor can open it.</p></article><article><h3>Binary file</h3><p>A file that stores data in binary format: the value's own bytes, in sequence. An <code>int</code> always takes 4 bytes and a <code>double</code> 8 bytes. It is compact and fast to read back, but a text editor shows nonsense.</p></article></div><div class="newvisual"><h3>Byte viewer: the same value, two ways</h3><div class="controls"><div><label for="tvType">Value type</label><select id="tvType"><option value="int">int</option><option value="double">double</option><option value="String">String</option></select></div><div><label for="tvVal">Value</label><input type="text" id="tvVal" value="2026" autocomplete="off" spellcheck="false"></div></div><div class="sizes"><div><span class="visualkicker">TEXT FILE · outputStream.println(value)</span><strong id="tvTextSize"></strong><div id="tvText" class="hex"></div></div><div><span class="visualkicker" id="tvBinTitle">BINARY FILE · writeInt(value)</span><strong id="tvBinSize"></strong><div id="tvBin" class="hex"></div></div></div><output id="tvSay" class="say" aria-live="polite"></output><p class="note">Bytes are shown in hexadecimal: two hex digits per byte, so <code>0A</code> is 10 (the line break) and <code>32</code> is 50 (the character '2'). On Windows, <code>println</code> ends a line with two bytes, <code>0D 0A</code>.</p></div></section>
+
+<section id="s5" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 05</span></div><h2>Streams: data flowing in and out</h2><p class="lead">A stream is a flow of data.</p><ul><li>If the data flows <strong>into</strong> the program, the stream is an <strong>input stream</strong>.</li><li>If the data flows <strong>out of</strong> the program, the stream is an <strong>output stream</strong>.</li><li>You have used streams since Week 1: <code>System.in</code> is an input stream from the keyboard and <code>System.out</code> is an output stream to the screen. This week the other end of the stream is a file.</li></ul><figure class="newvisual"><svg viewBox="0 0 1000 300" role="img" aria-labelledby="streamTitle streamDesc"><title id="streamTitle">Input and output streams</title><desc id="streamDesc">An input stream carries data from data.txt into the Java program. An output stream carries data from the program to out.txt. The keyboard and the screen are also streams.</desc><defs><marker id="sArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#087f83"/></marker></defs><rect x="20" y="70" width="190" height="110" rx="12" fill="#ffffff" stroke="#175db0" stroke-width="3"/><text x="115" y="120" text-anchor="middle" class="vtitle">data.txt</text><text x="115" y="152" text-anchor="middle" class="vsub">file on the disk</text><rect x="400" y="55" width="200" height="140" rx="14" fill="#092b58"/><text x="500" y="118" text-anchor="middle" class="vtitle" fill="#ffffff" style="fill:#fff">Java program</text><text x="500" y="152" text-anchor="middle" class="vsub" style="fill:#d6e4f3">variables in memory</text><rect x="790" y="70" width="190" height="110" rx="12" fill="#ffffff" stroke="#175db0" stroke-width="3"/><text x="885" y="120" text-anchor="middle" class="vtitle">out.txt</text><text x="885" y="152" text-anchor="middle" class="vsub">file on the disk</text><line x1="215" y1="125" x2="392" y2="125" stroke="#087f83" stroke-width="5" marker-end="url(#sArrow)"/><text x="303" y="105" text-anchor="middle" class="vsub">input stream</text><line x1="605" y1="125" x2="782" y2="125" stroke="#087f83" stroke-width="5" marker-end="url(#sArrow)"/><text x="693" y="105" text-anchor="middle" class="vsub">output stream</text><text x="303" y="230" text-anchor="middle" class="vsub">Scanner · BufferedReader</text><text x="303" y="260" text-anchor="middle" class="vsub">ObjectInputStream</text><text x="693" y="230" text-anchor="middle" class="vsub">PrintWriter</text><text x="693" y="260" text-anchor="middle" class="vsub">ObjectOutputStream</text><text x="500" y="250" text-anchor="middle" class="vsub">System.in → program → System.out</text></svg><figcaption>Reading uses an input stream from the file; writing uses an output stream to the file.</figcaption></figure><h3>One object inside another</h3><p>Each line of file code in this lecture wraps one stream object inside another. The inner object connects to the file and moves raw bytes; the outer object adds the convenient methods.</p><div class="wrapfig"><div class="wrapbox">new PrintWriter(<span class="inner">new FileOutputStream("data.txt")<small>opens the file, writes bytes</small></span>)<small>adds print, println, printf</small></div></div><div class="tablewrap"><table><thead><tr><th>Job</th><th>Outer object (methods you call)</th><th>Inner object (connects to the file)</th></tr></thead><tbody><tr><td>Write a text file</td><td><code>PrintWriter</code>: <code>print</code>, <code>println</code>, <code>printf</code></td><td><code>FileOutputStream</code></td></tr><tr><td>Read a text file</td><td><code>Scanner</code>: <code>nextLine</code>, <code>nextInt</code>, …</td><td><code>FileInputStream</code></td></tr><tr><td>Read a text file</td><td><code>BufferedReader</code>: <code>readLine</code>, <code>read</code></td><td><code>FileReader</code></td></tr><tr><td>Write a binary file</td><td><code>ObjectOutputStream</code>: <code>writeInt</code>, <code>writeDouble</code>, …</td><td><code>FileOutputStream</code></td></tr><tr><td>Read a binary file</td><td><code>ObjectInputStream</code>: <code>readInt</code>, <code>readDouble</code>, …</td><td><code>FileInputStream</code></td></tr></tbody></table></div><p class="note">All of these classes are in the <code>java.io</code> package, except <code>Scanner</code> (<code>java.util</code>). Each must be imported, for example <code>import java.io.PrintWriter;</code>.</p></section>
+
+<section id="s6" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 06</span></div><h2>File exceptions: try and catch</h2><p class="lead">A file can be missing, locked, or on a disk that fails. Java makes you plan for it.</p><p>Opening or reading a file depends on things outside your program. When an operation fails, Java <strong>throws an exception</strong>: an object that describes the problem. File exceptions are <strong>checked</strong>: <code>javac</code> refuses to compile code that could throw one unless the code handles it.</p><pre><code>PrintWriter outputStream = new PrintWriter(new FileOutputStream("data.txt"));</code></pre><pre class="console">TextFileWriter.java:5: error: unreported exception FileNotFoundException; must be caught or declared to be thrown</pre><div class="split"><div><h3>The try and catch pattern</h3><ul><li>Put the file statements in a <code>try</code> block.</li><li>If a statement throws an exception, the rest of the <code>try</code> block is skipped and Java jumps to the first <code>catch</code> block whose type matches.</li><li>After the <code>catch</code> block, the program continues normally. If nothing is thrown, every <code>catch</code> block is skipped.</li></ul></div><div><h3>The exception family</h3><div class="chart"><div class="node root">IOException<small>any input or output problem</small></div><div class="kids"><div class="node">FileNotFoundException<small>the file cannot be opened</small></div><div class="node">EOFException<small>a binary read went past the end</small></div></div></div></div></div><p><strong>Catch the more specific exception first.</strong> A <code>FileNotFoundException</code> is also an <code>IOException</code>, so a <code>catch (IOException e)</code> placed first would catch it, and <code>javac</code> rejects the later block: <code>exception FileNotFoundException has already been caught</code>.</p><div class="newvisual"><h3>Which lines run?</h3><div class="controls"><div><label for="tcCase">Situation</label><select id="tcCase"><option value="ok">data.txt exists</option><option value="missing">data.txt is missing</option><option value="fail">the USB drive is removed while reading</option></select></div></div><div class="stepgrid"><pre class="codelines" aria-label="try and catch with the lines that run highlighted"><code id="tcCode"></code></pre><div><span class="visualkicker">CONSOLE OUTPUT</span><pre class="console" id="tcOut"></pre></div></div><output id="tcSay" class="say" aria-live="polite"></output></div><p class="note">The alternative to catching is to declare the exception, for example <code>public static void main(String[] args) throws IOException</code>. The program then stops with an error message when the file is missing. WIX1002 programs catch file exceptions so that they can print a helpful message.</p></section>
+
+<section id="s7" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 07</span></div><h2>Part B · Writing a text file</h2><p class="lead">PrintWriter writes text; FileOutputStream connects it to the file.</p><ul><li>The <code>PrintWriter</code> class is used to write data to a text file:<br><code>PrintWriter streamObject = new PrintWriter(new FileOutputStream(fileName));</code></li><li>Close the file when you finish writing, with <code>streamObject.close()</code>.</li><li>The <code>PrintWriter</code>, <code>FileOutputStream</code> and <code>IOException</code> classes need to be loaded with <code>import</code> statements.</li><li>After the output stream is declared, <code>print</code>, <code>println</code> and <code>printf</code> write to the file exactly as they write to <code>System.out</code>.</li></ul><pre><code>import java.io.PrintWriter;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
+try {
+    PrintWriter outputStream = new PrintWriter(new FileOutputStream("data.txt"));
+    …
+    outputStream.close();
+} catch (IOException e) {
+    System.out.println("Problem with file output");
+}</code></pre><div class="newvisual"><h3>PrintWriter lab: overwrite, append, and close()</h3><p>Change the program, then run it several times and watch <code>out.txt</code>.</p><div class="controls"><label><input type="checkbox" id="pwAppend"> append mode: <code>new FileOutputStream("out.txt", true)</code></label><label><input type="checkbox" id="pwClose" checked> call <code>outputStream.close()</code> at the end</label></div><label for="pwLines">Lines to write with <code>println</code></label><textarea id="pwLines" class="inputbox" spellcheck="false">WIX1002 marks
+Aina 78</textarea><div class="callbtns"><button class="button" id="pwRun" type="button">Run the program</button><button class="secondary" id="pwDelete" type="button">Delete out.txt</button></div><div class="stepgrid"><pre class="codelines" aria-label="The program"><code id="pwCode"></code></pre><div><div class="filehead"><b>OUT.TXT ON THE DISK</b><span id="pwSize"></span></div><div id="pwFile" class="filebox" aria-live="polite"></div></div></div><output id="pwSay" class="say" aria-live="polite"></output></div><p><strong>Why <code>close()</code> matters.</strong> For speed, <code>PrintWriter</code> collects text in a memory buffer and writes it to the disk in large pieces. <code>close()</code> flushes whatever is left in the buffer and releases the file. Without it, a small file stays empty: the text is lost when the program ends.</p><details><summary>Full program: TextFileWriter.java</summary><div><pre><code>import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.PrintWriter;
+
+public class TextFileWriter {
+    public static void main(String[] args) {
+        try {
+            // Open (create or overwrite) data.txt in the program's working directory.
+            PrintWriter outputStream = new PrintWriter(new FileOutputStream("data.txt"));
+
+            // print, println and printf work exactly as they do with System.out.
+            outputStream.println("WIX1002 marks");
+            outputStream.print("Aina ");
+            outputStream.println(78);
+            outputStream.printf("%s %.1f%n", "Ben", 66.5);
+
+            outputStream.close();   // flushes the buffer to the disk and releases the file
+            System.out.println("data.txt written.");
+        } catch (IOException e) {
+            System.out.println("Problem with file output");
+        }
+    }
+}</code></pre><button class="secondary download" data-name="TextFileWriter.java">Download TextFileWriter.java</button><h3>Output, and the file it creates</h3><pre class="console">data.txt written.</pre><div class="filehead"><b>DATA.TXT · 31 BYTES</b><span>3 lines</span></div><pre class="console">WIX1002 marks
+Aina 78
+Ben 66.5</pre></div></details></section>
+
+<section id="s8" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 08</span></div><h2>Paths and append mode</h2><p class="lead">Where the file goes, and whether its old contents survive.</p><h3>File names and paths</h3><div class="tablewrap"><table><thead><tr><th>Name given to the stream</th><th>Where Java looks</th></tr></thead><tbody><tr><td><code>"data.txt"</code></td><td>A <strong>relative path</strong>: the program's working directory. In NetBeans that is the project folder (the folder that holds <code>src</code>), not the <code>src</code> folder. In a terminal it is the current folder.</td></tr><tr><td><code>"files/data.txt"</code></td><td>A relative path into a sub-folder. The folder must already exist; otherwise opening it throws <code>FileNotFoundException: files/data.txt (No such file or directory)</code>.</td></tr><tr><td><code>"d:/sample/data.txt"</code></td><td>An <strong>absolute path</strong> on Windows (drive D). Java accepts forward slashes on Windows too.</td></tr><tr><td><code>"/Users/aina/sample/data.txt"</code></td><td>An absolute path on macOS (Linux is similar).</td></tr><tr><td><code>"d:\\sample\\data.txt"</code></td><td>Backslashes also work on Windows, but each must be doubled inside a Java String: <code>\\</code>.</td></tr></tbody></table></div><pre><code>// write to a file in a specified directory
+PrintWriter outputStream = new PrintWriter(new FileOutputStream("d:/sample/data.txt"));</code></pre><h3>Overwrite or append</h3><div class="split"><div><pre><code>new FileOutputStream("log.txt")
+new FileOutputStream("log.txt", false)</code></pre><p><strong>Overwrite</strong> (the default). If the file exists, it is emptied the moment it is opened; the program then writes a fresh file.</p></div><div><pre><code>new FileOutputStream("log.txt", true)</code></pre><p><strong>Append</strong>. The existing contents are kept and everything written goes to the end of the file. If the file does not exist, it is created.</p></div></div><details><summary>Full program: AppendDemo.java</summary><div><pre><code>import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.PrintWriter;
+
+public class AppendDemo {
+    public static void main(String[] args) {
+        try {
+            // true = append: keep what is already in log.txt and write after it.
+            // Without true (or with false), every run would start log.txt again.
+            PrintWriter log = new PrintWriter(new FileOutputStream("log.txt", true));
+            log.println("Program run recorded");
+            log.close();
+            System.out.println("One line added to log.txt. Run the program again to add another.");
+        } catch (IOException e) {
+            System.out.println("Problem with file output");
+        }
+    }
+}</code></pre><button class="secondary download" data-name="AppendDemo.java">Download AppendDemo.java</button><h3>log.txt after three runs</h3><pre class="console">Program run recorded
+Program run recorded
+Program run recorded</pre><p>With <code>new FileOutputStream("log.txt")</code> instead, <code>log.txt</code> would hold one line however many times the program runs.</p></div></details></section>
+
+<section id="s9" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 09</span></div><h2>Exercise 1: save the exchange rates</h2><p class="lead">Write a program to store the exchange rates in a text file named currency.txt.</p><div class="split"><div><h3>currency.txt must contain</h3><pre class="console">USD 0.245
+EUR 0.205
+GBP 0.184
+AUD 0.332
+THB 7.41</pre><p>Each line holds a currency code and the value of RM 1 in that currency, separated by one space.</p></div><div><div class="activity"><b>Try it first</b><p>Store the codes in a <code>String[]</code> and the rates in a <code>double[]</code>. Which statement inside a <code>for</code> loop writes one line in this format? Which statement must come after the loop?</p></div><details><summary>Reveal answer</summary><div><p><code>outputStream.println(codes[i] + " " + rates[i]);</code> writes one line per currency. After the loop: <code>outputStream.close();</code>, or the file stays empty.</p></div></details></div></div><details><summary>Full program: CurrencyWriter.java</summary><div><pre><code>import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.PrintWriter;
+
+public class CurrencyWriter {
+    public static void main(String[] args) {
+        // 1 Malaysian ringgit (RM) in each currency
+        String[] codes = {"USD", "EUR", "GBP", "AUD", "THB"};
+        double[] rates = {0.245, 0.205, 0.184, 0.332, 7.41};
+
+        try {
+            PrintWriter outputStream = new PrintWriter(new FileOutputStream("currency.txt"));
+            for (int i = 0; i &lt; codes.length; i++) {
+                outputStream.println(codes[i] + " " + rates[i]);   // one rate per line
+            }
+            outputStream.close();
+            System.out.println("Saved " + codes.length + " exchange rates to currency.txt");
+        } catch (IOException e) {
+            System.out.println("Problem with file output");
+        }
+    }
+}</code></pre><button class="secondary download" data-name="CurrencyWriter.java">Download CurrencyWriter.java</button><h3>Output</h3><pre class="console">Saved 5 exchange rates to currency.txt</pre><p><code>currency.txt</code> is 49 bytes: 44 characters and 5 line breaks. Exercise 2 reads it back.</p></div></details><p class="note">Exchange rates are example values from the course slides, not current market rates.</p></section>
+
+<section id="s10" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 10</span></div><h2>Part C · Reading a text file with Scanner</h2><p class="lead">The same Scanner you use for the keyboard, pointed at a file.</p><ul><li>The <code>Scanner</code> class is used to read data from a text file:<br><code>Scanner streamObject = new Scanner(new FileInputStream(fileName));</code></li><li>If the file cannot be opened, <code>FileInputStream</code> throws <code>FileNotFoundException</code>, so the code goes in a <code>try</code> block.</li><li>Import <code>Scanner</code> (<code>java.util</code>), <code>FileInputStream</code> and <code>FileNotFoundException</code> (<code>java.io</code>), and close the file when you finish reading.</li><li>Read with the methods you know from the keyboard: <code>nextLine()</code>, <code>next()</code>, <code>nextInt()</code>, <code>nextDouble()</code>. <code>hasNextLine()</code> tells you whether another line is left, so it controls the loop that reads the whole file.</li></ul><pre><code>import java.util.Scanner;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+
+try {
+    Scanner inputStream = new Scanner(new FileInputStream("data.txt"));
+    while (inputStream.hasNextLine()) {
+        String line = inputStream.nextLine();
+        …
+    }
+    inputStream.close();
+} catch (FileNotFoundException e) {
+    System.out.println("File was not found");
+}</code></pre><div class="newvisual stepper"><h3>Step through ScannerReader: watch the cursor move through data.txt</h3><div class="controls"><button class="button" id="srNext" type="button">Next step</button><button class="secondary" id="srBack" type="button">Back</button><button class="secondary" id="srPlay" type="button" aria-pressed="false">Play</button><button class="secondary" id="srReset" type="button">Reset</button></div><label style="margin-top:12px"><input id="srPredict" type="checkbox">Predict mode: I type each result before it is shown</label><div id="srAsk" class="ask" hidden><b id="srQ"></b><div class="controls"><input id="srAns" type="text" autocomplete="off" aria-labelledby="srQ"><button class="button" id="srCheck" type="button">Check</button><button class="secondary" id="srShow" type="button">Show me</button></div><div id="srFeedback" class="feedback" aria-live="polite"></div></div><div class="stepgrid"><pre class="codelines" aria-label="ScannerReader program with the current line highlighted"><code id="srCode"></code></pre><div><span class="visualkicker">VARIABLES IN MAIN</span><div id="srStack" class="frames" aria-live="polite"></div><div class="filehead"><b>DATA.TXT · ▍ = SCANNER CURSOR</b><span>↵ = line break</span></div><div id="srFile" class="filebox"></div><span class="visualkicker" style="margin-top:14px">CONSOLE OUTPUT</span><pre class="console" id="srOut"></pre></div></div><output id="srSay" class="say" aria-live="polite"></output><p id="srCount" class="note"></p></div><details><summary>Full program: ScannerReader.java</summary><div><pre><code>import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
+public class ScannerReader {
+    public static void main(String[] args) {
+        try {
+            Scanner inputStream = new Scanner(new FileInputStream("data.txt"));
+            int lineNumber = 0;
+            while (inputStream.hasNextLine()) {        // is there another line to read?
+                String line = inputStream.nextLine();   // read it and move past it
+                lineNumber++;
+                System.out.println(lineNumber + ": " + line);
+            }
+            inputStream.close();
+            System.out.println(lineNumber + " lines read.");
+        } catch (FileNotFoundException e) {
+            System.out.println("File was not found");
+        }
+    }
+}</code></pre><button class="secondary download" data-name="ScannerReader.java">Download ScannerReader.java</button><h3>Output (with data.txt from TextFileWriter)</h3><pre class="console">1: WIX1002 marks
+2: Aina 78
+3: Ben 66.5
+3 lines read.</pre></div></details></section>
+
+<section id="s11" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 11</span></div><h2>Scanner methods and the cursor</h2><p class="lead">Every read starts where the last one stopped.</p><div class="tablewrap"><table><thead><tr><th>Method</th><th>Returns</th><th>Moves the cursor?</th></tr></thead><tbody><tr><td><code>nextLine()</code></td><td>The rest of the current line as a <code>String</code>, without the line break (it can be <code>""</code>).</td><td>Yes, past the line break.</td></tr><tr><td><code>next()</code></td><td>The next word (token): characters up to the next space, tab or line break.</td><td>Yes, skips spaces and line breaks first.</td></tr><tr><td><code>nextInt()</code>, <code>nextDouble()</code></td><td>The next token as an <code>int</code> or <code>double</code>. <code>InputMismatchException</code> if it is not one; the token stays unread.</td><td>Yes, skips spaces and line breaks first.</td></tr><tr><td><code>hasNextLine()</code></td><td><code>true</code> if any input (even an empty line) is left.</td><td>No: it only looks.</td></tr><tr><td><code>hasNext()</code>, <code>hasNextInt()</code>, <code>hasNextDouble()</code></td><td><code>true</code> if another token is left (of that type).</td><td>No: it only looks.</td></tr></tbody></table></div><p>At the end of the input, <code>next()</code>, <code>nextInt()</code> and <code>nextDouble()</code> throw <code>NoSuchElementException</code>, and <code>nextLine()</code> throws <code>NoSuchElementException: No line found</code>. That is why reading loops test with a <code>hasNext…</code> method first.</p><div class="newvisual"><h3>Scanner simulator: call the methods yourself</h3><div class="controls"><div><label for="scPreset">File contents</label><select id="scPreset"><option value="a">data.txt (TextFileWriter)</option><option value="b">a count, then names and marks</option><option value="c">numbers with an empty line</option><option value="d">currency.txt</option></select></div></div><label for="scText">Edit the file (each line ends with a line break)</label><textarea id="scText" class="inputbox" spellcheck="false" maxlength="600" style="min-height:110px"></textarea><div class="callbtns" id="scBtns"><button class="button" type="button" data-call="nextLine">nextLine()</button><button class="button" type="button" data-call="next">next()</button><button class="button" type="button" data-call="nextInt">nextInt()</button><button class="button" type="button" data-call="nextDouble">nextDouble()</button><button class="secondary" type="button" data-call="hasNextLine">hasNextLine()</button><button class="secondary" type="button" data-call="hasNext">hasNext()</button><button class="secondary" type="button" data-call="hasNextInt">hasNextInt()</button><button class="secondary" type="button" id="scReset">Start again</button></div><div class="split" style="margin:6px 0 0"><div><div class="filehead"><b>THE FILE · ▍ = CURSOR</b><span id="scPos"></span></div><div id="scFile" class="filebox" aria-live="polite"></div></div><div><span class="visualkicker" style="margin-top:12px">CALLS SO FAR</span><div id="scLog" class="calllog" aria-live="polite"></div></div></div><p class="note">The simulator follows the rules of <code>java.util.Scanner</code> in JDK 27 with its default delimiter (any run of spaces, tabs and line breaks). It is JavaScript, not Java.</p></div><h3>The nextInt then nextLine trap</h3><div class="split"><div><div class="filehead"><b>STUDENTS.TXT</b><span>3 lines</span></div><pre class="console">3
+Aina 78
+Ben 66.5</pre><pre><code>int count = inputStream.nextInt();
+String first = inputStream.nextLine();</code></pre></div><div><div class="activity"><b>Try it first</b><p>What does <code>first</code> hold? Choose “a count, then names and marks” in the simulator and check.</p></div><details><summary>Reveal answer</summary><div><p>The empty String <code>""</code>. <code>nextInt()</code> reads <code>3</code> and stops just before the line break. <code>nextLine()</code> returns the rest of that line, which is nothing, and moves past the line break. Call <code>inputStream.nextLine();</code> once after <code>nextInt()</code> to finish the line; the next <code>nextLine()</code> then returns <code>"Aina 78"</code>.</p></div></details></div></div></section>
+
+<section id="s12" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 12</span></div><h2>Reading with BufferedReader</h2><p class="lead">Line by line, with null at the end.</p><ul><li>The <code>BufferedReader</code> class is used to read data from a text file:<br><code>BufferedReader streamObject = new BufferedReader(new FileReader(fileName));</code></li><li><code>readLine()</code> returns the next line as a <code>String</code>, or <code>null</code> when the end of the file is reached. <code>read()</code> returns one character as an <code>int</code>, or <code>-1</code> at the end.</li><li><code>BufferedReader</code> reads only text: there is no <code>readInt</code>. Convert with <code>Integer.parseInt</code> or <code>Double.parseDouble</code>, splitting the line first if it holds several values.</li><li><code>FileReader</code> throws <code>FileNotFoundException</code> and <code>readLine</code> throws <code>IOException</code>, so catch both, the more specific one first.</li></ul><pre><code>import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+
+try {
+    BufferedReader inputStream = new BufferedReader(new FileReader("currency.txt"));
+    String input;
+    while ((input = inputStream.readLine()) != null) {
+        …
+    }
+    inputStream.close();
+} catch (FileNotFoundException e) {
+    System.out.println("File was not found");
+} catch (IOException e) {
+    System.out.println("Error reading from file");
+}</code></pre><div class="callout">Read the loop test from the inside out: <code>inputStream.readLine()</code> reads one line; <code>input = …</code> stores it; <code>(…) != null</code> compares the stored value with <code>null</code>. The parentheses are required, and the line is read exactly once per pass.</div><div class="newvisual"><h3>One readLine per pass, or two?</h3><div class="controls"><div><label for="rlCase">Loop version</label><select id="rlCase"><option value="good">read once, in the loop test</option><option value="twice">read in the test and again in the body</option></select></div></div><div class="stepgrid"><pre class="codelines" aria-label="The loop"><code id="rlCode"></code></pre><div><div class="filehead"><b>CURRENCY.TXT</b><span>5 lines</span></div><pre class="console">USD 0.245
+EUR 0.205
+GBP 0.184
+AUD 0.332
+THB 7.41</pre></div></div><div class="tablewrap"><table class="mini"><thead><tr><th>Pass</th><th>readLine() in the test</th><th>readLine() in the body</th><th>Printed</th></tr></thead><tbody id="rlRows"></tbody></table></div><output id="rlSay" class="say" aria-live="polite"></output></div><details><summary>Full program: BufferedReaderDemo.java</summary><div><pre><code>import java.io.BufferedReader;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
+
+public class BufferedReaderDemo {
+    public static void main(String[] args) {
+        try {
+            BufferedReader inputStream = new BufferedReader(new FileReader("currency.txt"));
+            String line;
+            int count = 0;
+            // readLine returns the next line, or null at the end of the file.
+            while ((line = inputStream.readLine()) != null) {
+                count++;
+                String[] parts = line.split(" ");            // "USD 0.245" -&gt; {"USD", "0.245"}
+                double rate = Double.parseDouble(parts[1]);  // readLine gives text only
+                System.out.printf("%d. RM 100 = %.2f %s%n", count, 100 * rate, parts[0]);
+            }
+            inputStream.close();
+            System.out.println(count + " lines read.");
+        } catch (FileNotFoundException e) {
+            System.out.println("File was not found");
+        } catch (IOException e) {
+            System.out.println("Error reading from file");
+        }
+    }
+}</code></pre><button class="secondary download" data-name="BufferedReaderDemo.java">Download BufferedReaderDemo.java</button><h3>Output (with currency.txt from Exercise 1)</h3><pre class="console">1. RM 100 = 24.50 USD
+2. RM 100 = 20.50 EUR
+3. RM 100 = 18.40 GBP
+4. RM 100 = 33.20 AUD
+5. RM 100 = 741.00 THB
+5 lines read.</pre></div></details></section>
+
+<section id="s13" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 13</span></div><h2>Scanner or BufferedReader?</h2><p class="lead">Both read text files. Choose by what you need from each line.</p><div class="tablewrap"><table><thead><tr><th></th><th>Scanner + FileInputStream</th><th>BufferedReader + FileReader</th></tr></thead><tbody><tr><td>Package</td><td><code>java.util.Scanner</code>, <code>java.io.FileInputStream</code></td><td><code>java.io.BufferedReader</code>, <code>java.io.FileReader</code></td></tr><tr><td>Reads</td><td>Lines, words, and numbers: <code>nextLine</code>, <code>next</code>, <code>nextInt</code>, <code>nextDouble</code></td><td>Lines and single characters: <code>readLine</code>, <code>read</code></td></tr><tr><td>Numbers</td><td>Converted for you by <code>nextInt</code>, <code>nextDouble</code></td><td>Text only: convert with <code>Integer.parseInt</code>, <code>Double.parseDouble</code></td></tr><tr><td>End of file</td><td><code>hasNextLine()</code> or <code>hasNext()</code> returns <code>false</code></td><td><code>readLine()</code> returns <code>null</code>; <code>read()</code> returns <code>-1</code></td></tr><tr><td>Exceptions to catch</td><td><code>FileNotFoundException</code></td><td><code>FileNotFoundException</code>, then <code>IOException</code></td></tr><tr><td>Good for</td><td>Files of words and numbers, small to medium files, code that looks like keyboard input</td><td>Large files read line by line, and whole lines that you split yourself</td></tr></tbody></table></div><div class="callout">Rule of thumb for WIX1002: if each line mixes words and numbers that you want as <code>int</code> or <code>double</code> values, use <code>Scanner</code>. If you want each whole line as a <code>String</code>, either works; <code>BufferedReader</code> is faster for very large files.</div></section>
+
+<section id="s14" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 14</span></div><h2>Exercise 2: convert with the saved rates</h2><p class="lead">Read currency.txt, then convert an amount in RM into every currency.</p><div class="split"><div><div class="activity"><b>Try it first</b><p>Write a program that reads the exchange rates in <code>currency.txt</code> into two arrays, asks the user for an amount in RM, and displays the amount in each currency to two decimal places. Which Scanner methods read <code>USD</code> and <code>0.245</code>? What should the loop test?</p></div><details><summary>Reveal answer</summary><div><p><code>next()</code> reads the code and <code>nextDouble()</code> the rate. Loop while <code>inputStream.hasNext()</code> is true and the arrays still have room. Use a second <code>Scanner</code> on <code>System.in</code> for the amount, and <code>printf("%.2f")</code> for the results.</p></div></details></div><div><h3>Live converter</h3><label for="cvFile">currency.txt</label><textarea id="cvFile" class="inputbox" spellcheck="false" maxlength="400" style="min-height:170px">USD 0.245
+EUR 0.205
+GBP 0.184
+AUD 0.332
+THB 7.41</textarea><label for="cvAmt">Amount in RM (keyboard input)</label><input type="text" id="cvAmt" value="100" autocomplete="off" spellcheck="false"><span class="visualkicker" style="margin-top:10px">CONSOLE OUTPUT</span><pre class="console" id="cvOut" aria-live="polite"></pre><output id="cvSay" class="say" aria-live="polite"></output></div></div><p class="note">Edit the file: add a currency, put two pairs on one line, or type a word where a rate should be. The output follows Java's <code>Scanner</code> and <code>%.2f</code> rules.</p><details><summary>Full program: CurrencyConverter.java</summary><div><pre><code>import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
+public class CurrencyConverter {
+    public static void main(String[] args) {
+        String[] codes = new String[20];
+        double[] rates = new double[20];
+        int count = 0;
+
+        // 1. Read every "CODE rate" pair from currency.txt into the two arrays.
+        try {
+            Scanner inputStream = new Scanner(new FileInputStream("currency.txt"));
+            while (inputStream.hasNext() &amp;&amp; count &lt; codes.length) {
+                codes[count] = inputStream.next();         // a word, such as USD
+                rates[count] = inputStream.nextDouble();   // a number, such as 0.245
+                count++;
+            }
+            inputStream.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("currency.txt was not found. Run CurrencyWriter first.");
+            return;
+        }
+
+        // 2. Ask for an amount and convert it with every rate that was read.
+        Scanner keyboard = new Scanner(System.in);
+        System.out.print("Amount in RM: ");
+        double amount = keyboard.nextDouble();
+        for (int i = 0; i &lt; count; i++) {
+            System.out.printf("RM %.2f = %s %.2f%n", amount, codes[i], amount * rates[i]);
+        }
+    }
+}</code></pre><button class="secondary download" data-name="CurrencyConverter.java">Download CurrencyConverter.java</button><h3>Sample run (input 250.5)</h3><pre class="console">Amount in RM: 250.5
+RM 250.50 = USD 61.37
+RM 250.50 = EUR 51.35
+RM 250.50 = GBP 46.09
+RM 250.50 = AUD 83.17
+RM 250.50 = THB 1856.21</pre></div></details></section>
+
+<section id="s15" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 15</span></div><h2>Part D · The File class</h2><p class="lead">Ask about a file before you open it.</p><p>A <code>File</code> object (in <code>java.io</code>) represents a file or folder <strong>name</strong>. Creating one does not open, create or check anything: <code>new File("data.txt")</code> works even if <code>data.txt</code> does not exist. Its methods then ask the operating system about that name.</p><div class="tablewrap"><table class="fi"><thead><tr><th>Method</th><th>Returns</th></tr></thead><tbody><tr><td>exists()</td><td><code>true</code> if a file or folder with this name exists</td></tr><tr><td>isFile(), isDirectory()</td><td>Whether it is an ordinary file, or a folder (directory)</td></tr><tr><td>getName()</td><td>The last part of the name, for example <code>data.txt</code></td></tr><tr><td>length()</td><td>The size in bytes (<code>0</code> if the file does not exist)</td></tr><tr><td>canRead(), canWrite()</td><td>Whether the program may read or change the file</td></tr><tr><td>renameTo(File newName)</td><td>Renames the file; returns <code>true</code> if it worked</td></tr><tr><td>delete()</td><td>Deletes the file (or an empty folder); returns <code>true</code> if it worked</td></tr><tr><td>mkdir()</td><td>Creates the folder; returns <code>true</code> if it worked</td></tr><tr><td>listFiles()</td><td>An array of <code>File</code> objects for everything in a folder</td></tr></tbody></table></div><div class="newvisual"><h3>File explorer: ask about a name</h3><p>The program's working directory holds the files below. Type a name, then rename it.</p><div id="fiList" class="flist" aria-live="polite"></div><div class="controls"><div style="flex:1 1 260px"><label for="fiName"><code>new File(…)</code></label><input type="text" id="fiName" value="data.txt" autocomplete="off" spellcheck="false"></div><div style="flex:1 1 260px"><label for="fiNew"><code>renameTo(new File(…))</code></label><input type="text" id="fiNew" value="data1.txt" autocomplete="off" spellcheck="false"></div></div><div class="callbtns"><button class="button" type="button" id="fiRename">Call renameTo</button><button class="secondary" type="button" id="fiReset">Restore the folder</button></div><div class="tablewrap"><table class="mini"><thead><tr><th>Call</th><th>Returns</th></tr></thead><tbody id="fiRows"></tbody></table></div><output id="fiSay" class="say" aria-live="polite"></output></div><div class="callout"><b>Correction to the slide.</b> The slide calls <code>fileObject.renameTo("data1.txt")</code>. That does not compile: <code>incompatible types: String cannot be converted to File</code>. <code>renameTo</code> takes a <code>File</code>: <code>fileObject.renameTo(new File("data1.txt"))</code>. It returns <code>false</code> instead of throwing an exception, so check its result.</div><details><summary>Full program: FileInfo.java</summary><div><pre><code>import java.io.File;
+
+public class FileInfo {
+    public static void main(String[] args) {
+        File fileObject = new File("data.txt");   // describes a path; it does not open the file
+
+        if (fileObject.exists()) {
+            System.out.println("The file already exists");
+            System.out.println("Name: " + fileObject.getName());
+            System.out.println("Size: " + fileObject.length() + " bytes");
+            if (fileObject.canRead())
+                System.out.println("The file is readable");
+            if (fileObject.canWrite())
+                System.out.println("The file is writable");
+
+            // renameTo takes a File object, not a String, and reports success.
+            File newName = new File("data1.txt");
+            if (fileObject.renameTo(newName))
+                System.out.println("Renamed to " + newName.getName());
+            else
+                System.out.println("The file could not be renamed");
+        } else {
+            System.out.println("data.txt does not exist. Run TextFileWriter first.");
+        }
+    }
+}</code></pre><button class="secondary download" data-name="FileInfo.java">Download FileInfo.java</button><h3>Output: first run, then second run</h3><pre class="console">The file already exists
+Name: data.txt
+Size: 31 bytes
+The file is readable
+The file is writable
+Renamed to data1.txt</pre><pre class="console">data.txt does not exist. Run TextFileWriter first.</pre></div></details></section>
+
+<section id="s16" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 16</span></div><h2>Listing the files in a directory</h2><p class="lead">listFiles() turns a folder into an array you can loop over.</p><pre><code>File folder = new File("FilesFolder");
+File[] listOfFiles = folder.listFiles();
+
+for (File file : listOfFiles) {
+    if (file.isFile()) {
+        System.out.println(file.getName());
+    }
+}</code></pre><ul><li><code>listFiles()</code> returns one <code>File</code> object per item in the folder: files and sub-folders. <code>isFile()</code> keeps only the files.</li><li>If the name is not a folder (missing, or an ordinary file), <code>listFiles()</code> returns <code>null</code>, and the loop would throw <code>NullPointerException</code>. Check for <code>null</code> first.</li><li>An empty folder gives an empty array (length 0), not <code>null</code>.</li><li>Java does not promise any order. Sort with <code>Arrays.sort(listOfFiles)</code> when the order matters.</li></ul><div class="newvisual"><h3>What does ReadFiles print?</h3><div class="controls"><div><label for="lfFolder">FilesFolder</label><select id="lfFolder"><option value="dir">is a folder</option><option value="none">does not exist</option><option value="file">is an ordinary file</option></select></div></div><p>Contents of FilesFolder (tick to include):</p><div id="lfItems" class="flist"></div><span class="visualkicker">CONSOLE OUTPUT</span><pre class="console" id="lfOut" aria-live="polite"></pre><output id="lfSay" class="say" aria-live="polite"></output><p class="note">The simulator lists names alphabetically, as <code>Arrays.sort</code> would. A real run may print them in another order: one run on macOS printed exampleCSV.csv, exampleText2.txt, exampleText1.txt, notes.dat.</p></div><details><summary>Full program: ReadFiles.java</summary><div><pre><code>import java.io.File;
+
+public class ReadFiles {
+    public static void main(String[] args) {
+        File folder = new File("FilesFolder");
+        File[] listOfFiles = folder.listFiles();   // null if FilesFolder is not a directory
+
+        if (listOfFiles != null) {
+            for (File file : listOfFiles) {
+                if (file.isFile()) {               // skip sub-folders
+                    System.out.println(file.getName());
+                }
+            }
+        } else {
+            System.out.println("FilesFolder is not a directory (or cannot be read).");
+        }
+    }
+}</code></pre><button class="secondary download" data-name="ReadFiles.java">Download ReadFiles.java</button><p>Adapted from the slide's example (from GeeksforGeeks) with the <code>null</code> check message made clearer. Create <code>FilesFolder</code> in the working directory first, or run the homework model in section 23, which creates it.</p></div></details></section>
+
+<section id="s17" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 17</span></div><h2>Part E · Writing a binary file</h2><p class="lead">Values go to the file as their own bytes, not as characters.</p><ul><li>The <code>ObjectOutputStream</code> class is used to write data to a binary file:<br><code>ObjectOutputStream streamObject = new ObjectOutputStream(new FileOutputStream(fileName));</code></li><li>Write with <code>writeInt</code>, <code>writeDouble</code>, <code>writeChar</code>, <code>writeBoolean</code> (and <code>writeLong</code>, <code>writeFloat</code>, …), and write a <code>String</code> with <code>writeUTF</code>.</li><li>Import <code>ObjectOutputStream</code>, <code>FileOutputStream</code> and <code>IOException</code>; catch <code>IOException</code>; close the file when you finish writing.</li><li>A binary file is normally named <code>….dat</code>. Do not open it in a text editor to check it: read it back with a program.</li></ul><pre><code>import java.io.ObjectOutputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
+try {
+    ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream("data.dat"));
+    outputStream.writeInt(2026);
+    …
+    outputStream.close();
+} catch (IOException e) {
+    System.out.println("Problem with file output.");
+}</code></pre><div class="newvisual"><h3>Binary file builder</h3><div class="controls"><div><label for="bbType">Method</label><select id="bbType"><option>writeInt</option><option>writeDouble</option><option>writeChar</option><option>writeBoolean</option><option>writeUTF</option></select></div><div style="flex:1 1 220px"><label for="bbVal">Argument</label><input type="text" id="bbVal" value="7" autocomplete="off" spellcheck="false"></div></div><div class="callbtns"><button class="button" type="button" id="bbAdd">Add the call</button><button class="secondary" type="button" id="bbUndo">Remove the last call</button><button class="secondary" type="button" id="bbReset">Back to BinaryDemo</button></div><div class="stepgrid"><pre class="codelines" aria-label="The write calls"><code id="bbCode"></code></pre><div><div class="filehead"><b>DATA.DAT IN HEXADECIMAL</b><span id="bbSize"></span></div><div id="bbHex" class="hex tight" aria-live="polite"></div></div></div><output id="bbSay" class="say" aria-live="polite"></output></div><div class="sizes"><div><strong>4 bytes · header</strong><p><code>AC ED 00 05</code>: every <code>ObjectOutputStream</code> file starts with this stream header.</p></div><div><strong>2 bytes · block marker</strong><p><code>77</code> and a length: primitive values are grouped in blocks of up to 1024 bytes (a block of 256 bytes or more uses a 5-byte marker, <code>7A</code> and a 4-byte length).</p></div></div><p><code>ObjectInputStream</code> checks and skips these bytes for you. That is why BinaryDemo's file is 30 bytes: 4 + 2 + 24 bytes of data.</p><details><summary>Full program: BinaryDemo.java</summary><div><pre><code>import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+
+public class BinaryDemo {
+    public static void main(String[] args) {
+        // 1. Write one value of each type to a binary file.
+        try {
+            ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream("data.dat"));
+            outputStream.writeInt(2026);        // 4 bytes
+            outputStream.writeDouble(3.75);     // 8 bytes
+            outputStream.writeChar('A');        // 2 bytes
+            outputStream.writeBoolean(true);    // 1 byte
+            outputStream.writeUTF("WIX1002");   // 2-byte length + 7 bytes
+            outputStream.close();
+        } catch (IOException e) {
+            System.out.println("Problem with file output.");
+            return;
+        }
+        System.out.println("data.dat size: " + new File("data.dat").length() + " bytes");
+
+        // 2. Read the values back in the same order and with the same types.
+        try {
+            ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream("data.dat"));
+            int year = inputStream.readInt();
+            double gpa = inputStream.readDouble();
+            char grade = inputStream.readChar();
+            boolean passed = inputStream.readBoolean();
+            String course = inputStream.readUTF();
+            inputStream.close();
+            System.out.println(year + " " + gpa + " " + grade + " " + passed + " " + course);
+        } catch (FileNotFoundException e) {
+            System.out.println("File was not found");
+        } catch (IOException e) {
+            System.out.println("Problem with file input.");
+        }
+    }
+}</code></pre><button class="secondary download" data-name="BinaryDemo.java">Download BinaryDemo.java</button><h3>Output</h3><pre class="console">data.dat size: 30 bytes
+2026 3.75 A true WIX1002</pre></div></details></section>
+
+<section id="s18" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 18</span></div><h2>Reading a binary file and EOFException</h2><p class="lead">Read the same types, in the same order, until the end.</p><ul><li>The <code>ObjectInputStream</code> class is used to read data from a binary file:<br><code>ObjectInputStream streamObject = new ObjectInputStream(new FileInputStream(fileName));</code></li><li>Read with <code>readInt</code>, <code>readDouble</code>, <code>readChar</code>, <code>readBoolean</code>, <code>readUTF</code>, … Each method takes the next bytes and builds a value of its type. The file does not record the types, so the reads must match the writes.</li><li>Import <code>ObjectInputStream</code>, <code>FileInputStream</code> (not <code>FileOutputStream</code>, as one slide lists), <code>FileNotFoundException</code> and <code>IOException</code>.</li><li>When a read goes past the end of a <strong>binary</strong> file, it throws <code>EOFException</code> (a kind of <code>IOException</code>). A loop can read until that happens.</li></ul><pre><code>try {
+    while (true) {
+        int number = inputStream.readInt();
+        …
+    }
+} catch (EOFException e) {
+    // the end of the file: stop reading
+}</code></pre><p>Text readers signal the end with a value (<code>null</code> or <code>false</code>). <code>readInt</code> cannot: every <code>int</code>, even <code>-1</code> or <code>0</code>, could be real data. So the end of a binary file is signalled by an exception.</p><div class="newvisual"><h3>Binary reader: match the reads to the writes</h3><div class="controls"><div><label for="rdFile">The file was written with</label><select id="rdFile"><option value="bd">BinaryDemo: writeInt(2026), writeDouble(3.75), writeChar('A'), writeBoolean(true), writeUTF("WIX1002")</option><option value="ints">writeInt(5); writeInt(7);</option><option value="dbl">writeDouble(3.75);</option><option value="utf">writeUTF("Hi");</option></select></div></div><div class="filehead"><b>DATA BYTES (AFTER THE HEADER AND BLOCK MARKER)</b><span id="rdSize"></span></div><div id="rdHex" class="hex tight"></div><div id="rdRows" class="rdrows" aria-live="polite"></div><div class="callbtns"><button class="secondary" type="button" id="rdMatch">Match the writes</button></div><output id="rdSay" class="say" aria-live="polite"></output></div><p class="note">Results follow Java's <code>ObjectInputStream</code>: for example, <code>readDouble()</code> on the bytes of <code>writeInt(5); writeInt(7);</code> returns <code>1.06099789583E-313</code>, and a <code>readInt()</code> after that throws <code>EOFException</code>.</p></section>
+
+<section id="s19" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 19</span></div><h2>Exercise 3: random numbers in number.dat</h2><p class="lead">Generate N random numbers (N from 20 to 30) from 10 to 100 and store them in a binary file named number.dat. Read the data back and display all the numbers, N, the maximum and the minimum.</p><div class="split"><div><div class="activity"><b>Try it first</b><p>The reading part must not be told N. How can it know how many numbers to read? Which statement gives a random int from 10 to 100?</p></div><details><summary>Reveal answer</summary><div><p>Read with <code>readInt()</code> in a <code>while (true)</code> loop and count; the <code>EOFException</code> at the end stops the loop, so N is the count. <code>generator.nextInt(91) + 10</code> gives 10 to 100 (91 possible values), and <code>generator.nextInt(11) + 20</code> gives N from 20 to 30.</p></div></details></div><div><h3>Run the model</h3><div class="callbtns"><button class="button" type="button" id="rnRun">Run RandomNumbersBinary</button></div><span class="visualkicker">CONSOLE OUTPUT</span><pre class="console" id="rnOut" aria-live="polite"></pre><output id="rnSay" class="say" aria-live="polite"></output></div></div><div class="filehead"><b>NUMBER.DAT IN HEXADECIMAL</b><span id="rnSize"></span></div><div id="rnHex" class="hex tight"></div><details><summary>Full program: RandomNumbersBinary.java</summary><div><pre><code>import java.io.EOFException;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.util.Random;
+
+public class RandomNumbersBinary {
+    public static void main(String[] args) {
+        Random generator = new Random();
+        int n = generator.nextInt(11) + 20;   // N from 20 to 30
+
+        // 1. Write N random numbers from 10 to 100 to number.dat.
+        try {
+            ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream("number.dat"));
+            for (int i = 0; i &lt; n; i++) {
+                outputStream.writeInt(generator.nextInt(91) + 10);
+            }
+            outputStream.close();
+        } catch (IOException e) {
+            System.out.println("Problem with file output.");
+            return;
+        }
+
+        // 2. Read the numbers back until the end of the file. N is not stored:
+        //    the reader counts the numbers as it goes.
+        int count = 0;
+        int max = Integer.MIN_VALUE;
+        int min = Integer.MAX_VALUE;
+        try {
+            ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream("number.dat"));
+            try {
+                while (true) {
+                    int number = inputStream.readInt();   // throws EOFException at the end
+                    count++;
+                    System.out.printf("%4d", number);
+                    if (count % 10 == 0)
+                        System.out.println();
+                    if (number &gt; max)
+                        max = number;
+                    if (number &lt; min)
+                        min = number;
+                }
+            } catch (EOFException e) {
+                // The end of the file: every number has been read.
+            }
+            inputStream.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("File was not found");
+            return;
+        } catch (IOException e) {
+            System.out.println("Problem with file input.");
+            return;
+        }
+        if (count % 10 != 0)
+            System.out.println();
+        System.out.println("N = " + count);
+        System.out.println("Maximum = " + max);
+        System.out.println("Minimum = " + min);
+    }
+}</code></pre><button class="secondary download" data-name="RandomNumbersBinary.java">Download RandomNumbersBinary.java</button><h3>Sample output (your numbers will differ)</h3><pre class="console">  48  59  60  46  56  98  90  12  97  25
+  13  98  76  46  34  55  86  48  23  59
+  95  80  78
+N = 23
+Maximum = 98
+Minimum = 12</pre><p>This run's <code>number.dat</code> is 98 bytes: 4 (header) + 2 (block marker) + 23 × 4.</p></div></details></section>
+
+<section id="s20" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 20</span></div><h2>Text or binary?</h2><p class="lead">People read text files; programs read binary files.</p><div class="tablewrap"><table><thead><tr><th></th><th>Text file</th><th>Binary file</th></tr></thead><tbody><tr><td>Write with</td><td><code>PrintWriter</code> + <code>FileOutputStream</code></td><td><code>ObjectOutputStream</code> + <code>FileOutputStream</code></td></tr><tr><td>Read with</td><td><code>Scanner</code> + <code>FileInputStream</code>, or <code>BufferedReader</code> + <code>FileReader</code></td><td><code>ObjectInputStream</code> + <code>FileInputStream</code></td></tr><tr><td>Open in a text editor?</td><td>Yes: readable and editable by people</td><td>No: shows unreadable symbols</td></tr><tr><td>Size of a number</td><td>One byte per digit, plus separators: 2000000000 takes 10 bytes</td><td>Fixed: every <code>int</code> 4 bytes, every <code>double</code> 8 bytes</td></tr><tr><td>Reading numbers back</td><td>Text must be converted (parsed) to numbers</td><td>The bytes are the value: no conversion</td></tr><tr><td>End of file</td><td><code>hasNextLine()</code> is <code>false</code>, or <code>readLine()</code> returns <code>null</code></td><td><code>EOFException</code></td></tr></tbody></table></div><div id="fmtQuiz"></div><output id="fmtScore" class="result" aria-live="polite"></output></section>
+
+<section id="s21" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 21</span></div><h2>Common file I/O errors</h2><p class="lead">Read the message, then find the rule.</p><div id="errQuiz"></div><output id="errScore" class="result" aria-live="polite"></output><p class="note">Messages are from javac and the java launcher in JDK 27 on macOS. On Windows the run-time message for a missing file ends with “(The system cannot find the file specified)” or “(The system cannot find the path specified)”.</p></section>
+
+<section id="s22" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 22</span></div><h2>JDK 27 note: try-with-resources and Files</h2><p class="lead">Optional: shorter, safer file code you will meet later.</p><div class="split"><div><h3>try-with-resources</h3><p>A stream declared in parentheses after <code>try</code> is closed automatically when the block ends, even when an exception is thrown. You cannot forget <code>close()</code>.</p><pre><code>try (BufferedReader inputStream =
+         new BufferedReader(new FileReader("hello.txt"))) {
+    …
+} catch (IOException e) {
+    …
+}</code></pre></div><div><h3>java.nio.file.Files</h3><p>For small files, one call reads or writes the whole file:</p><pre><code>Path path = Path.of("hello.txt");
+Files.writeString(path, "Hello, file!\n");
+String text = Files.readString(path);
+List&lt;String&gt; lines = Files.readAllLines(path);</code></pre><p>Since JDK 18 (JEP 400), the classes in this lecture use <strong>UTF-8</strong> by default on every operating system, so a text file written on Windows reads back the same on macOS.</p></div></div><details><summary>Full program: TryWithResources.java</summary><div><pre><code>import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class TryWithResources {
+    public static void main(String[] args) {
+        // java.nio.file.Files: write and read a whole small text file in one call each.
+        Path path = Path.of("hello.txt");
+        try {
+            Files.writeString(path, "Hello, file!\nSecond line\n");
+            String text = Files.readString(path);
+            System.out.print(text);
+        } catch (IOException e) {
+            System.out.println("Problem with hello.txt");
+        }
+
+        // try-with-resources: the reader declared in ( ) is closed automatically,
+        // even when an exception is thrown inside the block.
+        try (BufferedReader inputStream = new BufferedReader(new FileReader("hello.txt"))) {
+            String line;
+            int count = 0;
+            while ((line = inputStream.readLine()) != null)
+                count++;
+            System.out.println(count + " lines");
+        } catch (IOException e) {
+            System.out.println("Error reading from file");
+        }
+    }
+}</code></pre><button class="secondary download" data-name="TryWithResources.java">Download TryWithResources.java</button><h3>Output</h3><pre class="console">Hello, file!
+Second line
+2 lines</pre></div></details><p class="note">WIX1002 continues to use the classes from the course slides (<code>PrintWriter</code>, <code>Scanner</code>, <code>BufferedReader</code>, <code>ObjectOutputStream</code>, <code>ObjectInputStream</code>) with an explicit <code>close()</code>. Both forms are standard Java with no preview features.</p></section>
+
+<section id="s23" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 23</span></div><h2>Homework model: read a whole folder</h2><p class="lead">Read the txt and csv files in a directory, using listFiles() and BufferedReader together.</p><div class="activity"><b>Homework from the slides</b><p>Write a program to read the txt and csv files in a directory. Create the files exampleText1.txt, exampleText2.txt and exampleCSV.csv in that directory first.</p></div><div class="newvisual"><h3>What does ReadFolderFiles print?</h3><p>Contents of FilesFolder (tick to include):</p><div id="hwItems" class="flist"></div><div class="stepgrid"><div><span class="visualkicker">THE FILES</span><div id="hwFiles"></div></div><div><span class="visualkicker">CONSOLE OUTPUT</span><pre class="console" id="hwOut" aria-live="polite"></pre></div></div></div><details><summary>Full program: ReadFolderFiles.java</summary><div><pre><code>import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.Arrays;
+
+public class ReadFolderFiles {
+    public static void main(String[] args) {
+        File folder = new File("FilesFolder");
+        if (!folder.exists())
+            createSampleFiles(folder);
+
+        File[] listOfFiles = folder.listFiles();
+        if (listOfFiles == null) {
+            System.out.println("FilesFolder is not a directory.");
+            return;
+        }
+        Arrays.sort(listOfFiles);   // listFiles() has no fixed order; sort by name
+
+        int read = 0;
+        for (File file : listOfFiles) {
+            String name = file.getName().toLowerCase();
+            if (file.isFile() &amp;&amp; (name.endsWith(".txt") || name.endsWith(".csv"))) {
+                System.out.println("=== " + file.getName() + " (" + file.length() + " bytes) ===");
+                printContents(file, name.endsWith(".csv"));
+                read++;
+            } else {
+                System.out.println("(skipped " + file.getName() + ")");
+            }
+        }
+        System.out.println(read + " files read.");
+    }
+
+    // Prints every line of a text file. A CSV line is split at the commas.
+    static void printContents(File file, boolean csv) {
+        try {
+            BufferedReader inputStream = new BufferedReader(new FileReader(file));
+            String line;
+            while ((line = inputStream.readLine()) != null) {
+                if (csv)
+                    System.out.println(String.join(" | ", line.split(",")));
+                else
+                    System.out.println(line);
+            }
+            inputStream.close();
+        } catch (IOException e) {
+            System.out.println("Error reading " + file.getName());
+        }
+    }
+
+    // Creates FilesFolder with sample contents, as the homework suggests.
+    static void createSampleFiles(File folder) {
+        folder.mkdir();
+        writeFile(new File(folder, "exampleText1.txt"), "Files keep data after a program ends.\nThis is exampleText1.");
+        writeFile(new File(folder, "exampleText2.txt"), "A stream is a flow of data.");
+        writeFile(new File(folder, "exampleCSV.csv"), "code,rate\nUSD,0.245\nEUR,0.205");
+        writeFile(new File(folder, "notes.dat"), "not a text or CSV file");
+        new File(folder, "archive").mkdir();
+    }
+
+    static void writeFile(File file, String text) {
+        try {
+            PrintWriter outputStream = new PrintWriter(new FileOutputStream(file));
+            outputStream.println(text);
+            outputStream.close();
+        } catch (IOException e) {
+            System.out.println("Could not create " + file.getName());
+        }
+    }
+}</code></pre><button class="secondary download" data-name="ReadFolderFiles.java">Download ReadFolderFiles.java</button><h3>Output (first run: the program creates FilesFolder)</h3><pre class="console">(skipped archive)
+=== exampleCSV.csv (30 bytes) ===
+code | rate
+USD | 0.245
+EUR | 0.205
+=== exampleText1.txt (60 bytes) ===
+Files keep data after a program ends.
+This is exampleText1.
+=== exampleText2.txt (28 bytes) ===
+A stream is a flow of data.
+(skipped notes.dat)
+3 files read.</pre><p>Try it yourself first: the model is one of several good solutions. Extend it to print the number of lines in each file, or the total of a numeric CSV column.</p></div></details></section>
+
+<section id="s24" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 24</span></div><h2>Vibe coding: specify, then review file code</h2><p class="lead">Ask for the file behaviour you want, then test what happens on the disk.</p><div class="prompt"><span class="visualkicker">A PROMPT WITH EXPLICIT CONSTRAINTS</span><p>Write a Java 27 console program in a class named <code>MarksFile</code> using only <code>PrintWriter</code>, <code>FileOutputStream</code>, <code>Scanner</code>, <code>FileInputStream</code>, arrays and loops (no <code>java.nio</code>, no collections). It asks for five names and marks, writes them to <code>marks.txt</code> in the working directory as one “name,mark” line each, and closes the file. It then reads <code>marks.txt</code> back with <code>hasNextLine()</code> and <code>nextLine()</code>, splits each line at the comma, prints each name and mark, and prints the average to two decimal places. Catch <code>FileNotFoundException</code> and print a clear message. Use a relative path, and explain in comments what happens if the program runs twice.</p></div><h3>Review: three bugs an AI assistant might produce</h3><div class="cards three"><article><h3>1 · No close()</h3><pre><code>PrintWriter out = new PrintWriter(
+    new FileOutputStream("marks.txt"));
+for (int i = 0; i &lt; 5; i++)
+    out.println(names[i] + "," + marks[i]);
+// reading starts here</code></pre><p>marks.txt is 0 bytes, so the reader finds no lines.</p></article><article><h3>2 · Two reads per pass</h3><pre><code>BufferedReader in = new BufferedReader(
+    new FileReader("marks.txt"));
+while (in.readLine() != null) {
+    String line = in.readLine();
+    System.out.println(line);
+}</code></pre><p>Prints lines 2 and 4, then <code>null</code>.</p></article><article><h3>3 · Silent catch</h3><pre><code>try {
+    Scanner in = new Scanner(
+        new FileInputStream("marks.txt"));
+    …
+} catch (FileNotFoundException e) {
+}</code></pre><p>A missing file prints nothing at all.</p></article></div><details><summary>Reveal the corrections</summary><div><pre><code>// 1: close the writer before reading the file
+out.close();
+
+// 2: read once per pass, in the loop test
+String line;
+while ((line = in.readLine()) != null)
+    System.out.println(line);
+
+// 3: tell the user what went wrong
+} catch (FileNotFoundException e) {
+    System.out.println("marks.txt was not found: " + e.getMessage());
+}</code></pre></div></details><h3>Test table for file programs</h3><div class="tablewrap"><table><thead><tr><th>Test</th><th>Input idea</th><th>What it reveals</th></tr></thead><tbody><tr><td>Open the file after the run</td><td>Open marks.txt in a text editor</td><td>A missing <code>close()</code>, the wrong folder, or the wrong format</td></tr><tr><td>Run it twice</td><td>Compare the file after run 1 and run 2</td><td>Overwrite or append, as intended?</td></tr><tr><td>Missing file</td><td>Rename marks.txt, then run the reading part</td><td>Silent catch blocks and crashes</td></tr><tr><td>Count the lines</td><td>5 names in, 5 lines printed</td><td>Extra <code>readLine()</code> or <code>nextLine()</code> calls</td></tr><tr><td>A name with a space</td><td>“Nur Aina,78”</td><td>Code that reads words with <code>next()</code> instead of whole lines</td></tr><tr><td>A different computer</td><td>Run it from another folder or laptop</td><td>Absolute paths such as <code>C:/Users/…/marks.txt</code></td></tr></tbody></table></div><p class="note">Follow-up prompt: “For each file operation, list the exception it can throw and what the program prints in that case. Show what marks.txt contains after one run and after two runs.”</p></section>
+
+<section id="s25" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 25</span></div><h2>Self-check and exit ticket</h2><p class="lead">Predict first, then reveal.</p><div class="activity"><b>Try it first</b><p>1. This program runs twice. What does <code>hi.txt</code> contain afterwards? What if <code>true</code> is removed?</p><pre><code>PrintWriter out = new PrintWriter(new FileOutputStream("hi.txt", true));
+out.println("Hi");
+out.close();</code></pre></div><details><summary>Reveal answer</summary><div><p>Two lines, <code>Hi</code> and <code>Hi</code>: append mode keeps the first run's line. Without <code>true</code>, the file is emptied each time it is opened, so it holds one line.</p></div></details><div class="activity"><b>Try it first</b><p>2. A file contains the two lines <code>10 20</code> and <code>30</code>. A Scanner calls <code>nextInt()</code>, <code>nextLine()</code>, <code>nextLine()</code>. What does each call return?</p></div><details><summary>Reveal answer</summary><div><p><code>10</code>, then <code>" 20"</code> (the rest of line 1, with its leading space), then <code>"30"</code>.</p></div></details><div class="activity"><b>Try it first</b><p>3. A program calls <code>writeInt(1)</code> and <code>writeDouble(2.5)</code> on an <code>ObjectOutputStream</code>, then closes it. How many bytes of data are written, and how large is the file?</p></div><details><summary>Reveal answer</summary><div><p>12 bytes of data (4 + 8). The file is 18 bytes: the 4-byte header and a 2-byte block marker come first. As text, <code>println(1)</code> and <code>println(2.5)</code> would make a 6-byte file.</p></div></details><div class="activity"><b>Try it first</b><p>4. Why does a binary reading loop end with <code>EOFException</code>, while a <code>BufferedReader</code> loop ends when <code>readLine()</code> returns <code>null</code>?</p></div><details><summary>Reveal answer</summary><div><p><code>readLine()</code> returns a <code>String</code>, and <code>null</code> is never a real line, so it can mean “no more lines”. <code>readInt()</code> returns an <code>int</code>, and every <code>int</code> value could be real data, so the end must be signalled another way: an exception.</p></div></details><div class="activity"><b>Try it first</b><p>5. Which exceptions must this code catch, and in which order?</p><pre><code>BufferedReader in = new BufferedReader(new FileReader("a.txt"));
+String line = in.readLine();</code></pre></div><details><summary>Reveal answer</summary><div><p><code>FileNotFoundException</code> (from <code>FileReader</code>) first, then <code>IOException</code> (from <code>readLine</code>). A single <code>catch (IOException e)</code> would also compile, because it catches both.</p></div></details><div class="activity"><b>Exit ticket · 3 minutes</b><ol><li>Name the two objects needed to write a text file, and say what each one does.</li><li>Explain why a program that never calls <code>close()</code> can leave an empty file.</li><li>Give one reason to choose a binary file and one reason to choose a text file.</li></ol></div></section>
+
+<section id="s26" class="lesson"><div class="eyebrow">WEEK 09 <span>/ 26</span></div><h2>Key takeaways, practice, and references</h2><p class="lead">Open, use, close, and handle the exceptions.</p><div class="cards"><article><h3>Text files</h3><p>Write with <code>new PrintWriter(new FileOutputStream(name))</code> and <code>print</code>/<code>println</code>/<code>printf</code>; add <code>true</code> to append. Read with <code>Scanner</code> + <code>FileInputStream</code> or <code>BufferedReader</code> + <code>FileReader</code>.</p></article><article><h3>Binary files</h3><p>Write with <code>ObjectOutputStream</code> (<code>writeInt</code>, <code>writeDouble</code>, <code>writeUTF</code>, …); read with <code>ObjectInputStream</code> using the same types in the same order; the end of the file is an <code>EOFException</code>.</p></article><article><h3>Exceptions and close()</h3><p>File operations throw checked exceptions: catch <code>FileNotFoundException</code> before <code>IOException</code>. Always close a stream; a <code>PrintWriter</code> that is not closed may leave an empty file.</p></article><article><h3>The File class</h3><p>A <code>File</code> object is a name. <code>exists</code>, <code>length</code>, <code>canRead</code>, <code>canWrite</code>, <code>renameTo(File)</code>, and <code>listFiles</code> (which returns <code>null</code> if the name is not a folder) ask about it.</p></article></div><h3>Practice</h3><ol><li>Write the Lab 6 multiplication game's best score to <code>best.txt</code> when the game ends, and read and show it when the game starts. Handle the first run, when the file does not exist.</li><li>Read a text file and print the number of lines, words and characters it contains.</li><li>Write a program that copies <code>data.txt</code> to <code>copy.txt</code> line by line, then use <code>File.length()</code> to check that both are the same size.</li><li>Store the marks of 10 students in a binary file with <code>writeUTF</code> and <code>writeInt</code>, then read them back and print the highest mark and its student.</li><li>Extend the homework model to print the sum of the rate column in every CSV file of the folder.</li></ol><h3>Sources and further reading</h3><ul><li>Course material: L-1002-07.ppt, Chapter 7: File Input and Output. All supplied topics are covered; examples are adapted and extended with interactive models, a byte viewer, a Scanner simulator, error activities and an AI review. Corrections to the slides: <code>renameTo</code> takes a <code>File</code>, not a <code>String</code>; the binary reading imports need <code>FileInputStream</code>; <code>EOFException</code> marks the end of a binary file; a reading program closes the file after it finishes reading; the class is <code>BufferedReader</code>; and code must use straight quotes (<code>"</code>), not curly ones.</li><li><a href="../week7/">Week 7 lecture: Java Methods &amp; Vibe Coding</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/io/PrintWriter.html">Java SE 27 API: PrintWriter</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/Scanner.html">Java SE 27 API: Scanner</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/io/BufferedReader.html">Java SE 27 API: BufferedReader</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/io/File.html">Java SE 27 API: File</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/io/ObjectOutputStream.html">Java SE 27 API: ObjectOutputStream</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/io/ObjectInputStream.html">Java SE 27 API: ObjectInputStream</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/nio/file/Files.html">Java SE 27 API: Files</a></li><li><a href="https://docs.oracle.com/javase/tutorial/essential/io/">The Java Tutorials: Basic I/O</a></li><li><a href="https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html">The Java Tutorials: the try-with-resources statement</a></li><li><a href="https://openjdk.org/jeps/400">JEP 400: UTF-8 by Default</a></li><li><a href="https://www.geeksforgeeks.org/how-to-list-all-files-in-a-directory-in-java/">GeeksforGeeks: how to list all files in a directory in Java</a> (the source of the slide's directory example)</li></ul><p class="note">Prepared December 2026 for JDK 27. Examples use established language features with no preview flags and keep the conventional class/main structure; try-with-resources and <code>java.nio.file.Files</code> are an optional note. Browser models use JavaScript; run downloaded Java programs with the course JDK. There is no tutorial or lab this week: those slots are the Viva 2 session on Java Methods.</p></section></main></div><div class="bottomnav"><button class="secondary" id="prev">← Previous</button><span id="pageCount"></span><button class="button" id="next">Next →</button></div><footer>Universiti Malaya · Ts. Dr. Mohamad Hazim Md Hanif · WIX1002 · Week 9 · JDK 27</footer><script>
+const lessons=[...document.querySelectorAll('.lesson')];let current=0,teach=false;
+const links=[...document.querySelectorAll('nav a')];
+function go(n){current=Math.max(0,Math.min(lessons.length-1,n));lessons.forEach((s,i)=>s.classList.toggle('current',i===current));links.forEach((a,i)=>a.classList.toggle('active',i===current));document.querySelector('#pageCount').textContent=`${current+1} / ${lessons.length}`;document.querySelector('#prev').disabled=current===0;document.querySelector('#next').disabled=current===lessons.length-1;if(teach){history.replaceState(null,'',`#s${current+1}`);window.scrollTo({top:0,behavior:'instant'});}document.querySelector('.progress').style.width=`${(current+1)/lessons.length*100}%`;}
+links.forEach((a,i)=>a.addEventListener('click',e=>{document.body.classList.remove('menu-open');if(teach){e.preventDefault();go(i)}}));
+document.querySelector('#teachButton').onclick=()=>{teach=!teach;document.body.classList.toggle('teach',teach);document.querySelector('#teachButton').textContent=teach?'Reading mode':'Teach mode';document.querySelector('#teachButton').setAttribute('aria-pressed',String(teach));go(current);if(!teach)lessons[current].scrollIntoView();};
+document.querySelector('#menuButton').onclick=()=>document.body.classList.toggle('menu-open');
+document.querySelector('#printButton').onclick=()=>{const ds=[...document.querySelectorAll('details')];const states=ds.map(d=>d.open);ds.forEach(d=>d.open=true);window.print();ds.forEach((d,i)=>d.open=states[i]);};
+document.querySelector('#prev').onclick=()=>go(current-1);document.querySelector('#next').onclick=()=>go(current+1);
+document.addEventListener('keydown',e=>{if(!teach||/INPUT|TEXTAREA|SELECT|SUMMARY/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(current+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(current-1)}if(e.key==='Escape'&&!document.fullscreenElement)document.querySelector('#teachButton').click();});
+const observer=new IntersectionObserver(entries=>{if(teach)return;const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);if(visible.length)go(lessons.indexOf(visible[0].target));},{rootMargin:'-85px 0px -40% 0px',threshold:[0,.1,.3]});lessons.forEach(s=>observer.observe(s));
+const initial=Number(location.hash.replace('#s',''))-1;go(Number.isFinite(initial)&&initial>=0?initial:0);
+const fullscreenButton=document.querySelector('#fullscreenButton');
+fullscreenButton.addEventListener('click',async()=>{try{document.querySelector('#screenStatus').textContent='';if(document.fullscreenElement){await document.exitFullscreen();}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();}else{throw new Error('unsupported');}}catch(error){document.querySelector('#screenStatus').textContent='Fullscreen is unavailable in this viewer. Open the HTML file in a browser tab, then try again.';}});
+document.addEventListener('fullscreenchange',()=>{const active=!!document.fullscreenElement;fullscreenButton.textContent=active?'Exit fullscreen':'Fullscreen';fullscreenButton.setAttribute('aria-pressed',String(active));});
+document.querySelectorAll('.download').forEach(b=>b.addEventListener('click',()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([b.previousElementSibling.textContent+'\n'],{type:'text/plain'}));a.href=u;a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}));
+document.querySelector('a.button[href="#s2"]').addEventListener('click',e=>{if(teach){e.preventDefault();go(1);}});
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function readInt(e){if(e.value.trim()==='')return null;const n=Number(e.value);return Number.isInteger(n)&&n>=-2147483648&&n<=2147483647?n:null;}
+function trace(target,rows){document.querySelector(target).replaceChildren(...rows.map(([text,state])=>{const d=el('div',text);if(state)d.className=state;return d;}));}
+function codeLines(target,lines,now){document.querySelector(target).replaceChildren(...lines.map((t,k)=>el('span',t===''?' ':t,'line'+(now.includes(k)?' now':''))));}
+function rowsOf(target,rows){document.querySelector(target).replaceChildren(...rows.map(r=>{const tr=document.createElement('tr');r.forEach(c=>{const td=document.createElement('td');if(c instanceof Node)td.appendChild(c);else td.textContent=c;tr.appendChild(td);});return tr;}));}
+const norm=s=>s.replace(/\r\n/g,'\n').trim().replace(/[ \t]+/g,' ').replace(/^"(.*)"$/s,'$1');
+function mcq(target,scoreTarget,items){const box=document.querySelector(target),right=new Set();function score(){document.querySelector(scoreTarget).textContent=`${right.size} / ${items.length} correct`;}items.forEach((it,k)=>{const d=el('div',undefined,'quizitem');if(it.q)d.appendChild(el('h3',`${k+1}. ${it.q}`));if(it.code){const pre=el('pre');pre.appendChild(el('code',it.code));if(!it.q)pre.setAttribute('aria-label',`Item ${k+1}`);d.appendChild(pre);}const ans=el('div',undefined,'answers'),fb=el('p','','feedback');fb.setAttribute('aria-live','polite');it.options.forEach((o,j)=>{const b=el('button',o);b.type='button';b.addEventListener('click',()=>{ans.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');const ok=j===it.answer;fb.className='feedback '+(ok?'correct':'incorrect');fb.textContent=ok?'Correct. '+it.why:'Not quite. '+it.hint;if(ok)right.add(k);else right.delete(k);score();});ans.appendChild(b);});d.append(ans,fb);box.appendChild(d);});score();}
+const q=s=>document.querySelector(s);
+
+// ---- number formatting that follows Java
+function javaDouble(x){if(Number.isNaN(x))return 'NaN';if(!Number.isFinite(x))return x>0?'Infinity':'-Infinity';if(Object.is(x,-0))return '-0.0';if(Math.abs(x)===Number.MIN_VALUE)return (x<0?'-':'')+'4.9E-324';const a=Math.abs(x);if(a!==0&&(a>=1e7||a<1e-3)){let [m,e]=x.toExponential().split('e');if(!m.includes('.'))m+='.0';return `${m}E${Number(e)}`;}return Number.isInteger(x)?x.toFixed(1):String(x);}
+// String.format("%.<d>f", x): Java rounds the shortest decimal form of the double HALF_UP.
+function javaFixed(x,d){if(Number.isNaN(x))return 'NaN';if(!Number.isFinite(x))return x>0?'Infinity':'-Infinity';const neg=x<0||Object.is(x,-0);let [m,e]=Math.abs(x).toExponential().split('e');let digits=m.replace('.',''),point=Number(e)+1;if(point<=0){digits='0'.repeat(1-point)+digits;point=1;}const need=point+d;digits=digits.padEnd(need+1,'0');const arr=digits.slice(0,need).split('').map(Number);if(digits[need]>='5'){let i=arr.length-1;while(i>=0&&arr[i]===9){arr[i]=0;i--;}if(i<0){arr.unshift(1);point++;}else arr[i]++;}const s=arr.join(''),ip=s.slice(0,point).replace(/^0+(?=\d)/,''),fp=s.slice(point);return (neg?'-':'')+ip+(d>0?'.'+fp:'');}
+
+// ---- bytes
+const hex2=b=>b.toString(16).toUpperCase().padStart(2,'0');
+const hexStr=a=>a.map(hex2).join(' ');
+const enc=new TextEncoder();
+function intBytes(n){const v=new DataView(new ArrayBuffer(4));v.setInt32(0,n);return [...new Uint8Array(v.buffer)];}
+function doubleBytes(x){const v=new DataView(new ArrayBuffer(8));v.setFloat64(0,x);return [...new Uint8Array(v.buffer)];}
+function charBytes(c){const u=c.charCodeAt(0);return [u>>8,u&255];}
+// DataOutput.writeUTF uses "modified UTF-8": char 0 takes 2 bytes, and each UTF-16 unit is encoded on its own.
+function utfBytes(s){const out=[];for(const ch of s.split('')){const u=ch.charCodeAt(0);if(u>=1&&u<=0x7f)out.push(u);else if(u<=0x7ff)out.push(0xc0|u>>6,0x80|u&63);else out.push(0xe0|u>>12,0x80|(u>>6)&63,0x80|u&63);}return out;}
+function writeUTFBytes(s){const b=utfBytes(s);return [b.length>>8,b.length&255,...b];}
+function charShow(u){return u>=0x20&&u<0x7f?`'${String.fromCharCode(u)}'`:`'\\u${u.toString(16).toUpperCase().padStart(4,'0')}'`;}
+function hexGroups(target,groups){q(target).replaceChildren(...groups.map(g=>{const d=el('div',undefined,'grp'+(g.cls?' '+g.cls:''));d.append(el('code',g.bytes.length?hexStr(g.bytes):'(none)'),el('small',g.label));return d;}));}
+// ObjectOutputStream header, then one block-data marker for up to 1024 data bytes.
+function oosGroups(n){const g=[{bytes:[0xAC,0xED,0x00,0x05],label:'stream header',cls:'hdr'}];if(n>0)g.push({bytes:n<=255?[0x77,n]:[0x7A,0,0,n>>8,n&255],label:`block marker: ${n} bytes of data follow`,cls:'blk'});return g;}
+const oosSize=n=>4+(n===0?0:n<=255?2:5)+n;
+
+// ---- Scanner rules (default delimiter: whitespace; en-US number format)
+const GROUPED='[1-9]\\d?\\d?(,\\d\\d\\d)+',NUMERAL=`(\\d+|${GROUPED})`;
+const INT_RE=new RegExp(`^[+-]?${NUMERAL}$`),DBL_RE=new RegExp(`^[+-]?(${NUMERAL}|${NUMERAL}\\.\\d*|\\.\\d+)([eE][+-]?\\d+)?$`);
+function parseJavaInt(t){if(!INT_RE.test(t))return null;const n=Number(t.replace(/,/g,''));return n>=-2147483648&&n<=2147483647?n:null;}
+function parseJavaDouble(t){if(!DBL_RE.test(t))return null;const n=Number(t.replace(/,/g,''));return Number.isFinite(n)?n:null;}
+function scanner(text){let pos=0;const ws=c=>/[\s\u0085]/.test(c)&&c!==' ';
+function tokenAt(p){while(p<text.length&&ws(text[p]))p++;let e=p;while(e<text.length&&!ws(text[e]))e++;return {start:p,end:e,tok:text.slice(p,e)};}
+function lineEnd(p){const re=/\r\n|[\n\r\u2028\u2029\u0085]/g;re.lastIndex=p;const r=re.exec(text);return r?{end:r.index,next:r.index+r[0].length}:{end:text.length,next:text.length};}
+function call(name){const before=pos;
+if(name==='hasNextLine')return {ret:String(pos<text.length),before};
+if(name.startsWith('hasNext')){const t=tokenAt(pos);let ok=t.tok!=='';if(ok&&name==='hasNextInt')ok=parseJavaInt(t.tok)!==null;if(ok&&name==='hasNextDouble')ok=parseJavaDouble(t.tok)!==null;return {ret:String(ok),before,tok:t.tok,hit:t.tok?[t.start,t.end]:null};}
+if(name==='nextLine'){if(pos>=text.length)return {err:'NoSuchElementException: No line found',before};const l=lineEnd(pos),s=text.slice(pos,l.end);pos=l.next;return {ret:`"${s}"`,val:s,before,hit:[before,l.end]};}
+const t=tokenAt(pos);pos=t.start;
+if(t.tok==='')return {err:'NoSuchElementException',before};
+if(name==='nextInt'||name==='nextDouble'){const v=name==='nextInt'?parseJavaInt(t.tok):parseJavaDouble(t.tok);if(v===null)return {err:'InputMismatchException',before,tok:t.tok,hit:[t.start,t.end]};pos=t.end;return {ret:name==='nextInt'?String(v):javaDouble(v),val:v,before,tok:t.tok,hit:[t.start,t.end]};}
+pos=t.end;return {ret:`"${t.tok}"`,val:t.tok,before,tok:t.tok,hit:[t.start,t.end]};}
+return {call,get pos(){return pos;},text};}
+
+// ---- file view: done text, the part just read, a cursor, and visible line breaks
+function renderFile(box,text,pos,hit,emptyMsg){box.replaceChildren();box.classList.toggle('empty',text==='');if(text===''){box.append(el('span',emptyMsg||'(empty file: 0 bytes)'));return;}const cls=i=>hit&&i>=hit[0]&&i<hit[1]?'hit':(pos!=null&&i<pos?'done':'');let buf='',bc='';const flush=()=>{if(buf){box.append(bc?el('span',buf,bc):document.createTextNode(buf));buf='';}};const cursor=()=>{const c=el('span','','cur');c.setAttribute('aria-label','cursor');box.append(c);};for(let i=0;i<text.length;i++){if(i===pos){flush();cursor();}const c=text[i],k=cls(i);if(c==='\n'){flush();box.append(el('span','↵','nl'+(k?' '+k:'')),document.createTextNode('\n'));bc='';continue;}if(k!==bc){flush();bc=k;}buf+=c;}flush();if(pos===text.length)cursor();}
+
+// ---- s4 byte viewer
+q('#tvVal').maxLength=40;
+const TV_DEFAULT={int:'2026',double:'3.75',String:'WIX1002'};
+function tv(){const t=q('#tvType').value,raw=q('#tvVal').value;let txt=null,bin=null,label='',err='';
+if(t==='int'){const v=/^[+-]?\d+$/.test(raw.trim())?parseJavaInt(raw.trim()):null;if(v===null)err='Enter a whole number from -2147483648 to 2147483647.';else{txt=String(v);bin=[{bytes:intBytes(v),label:`${v} as an int`,cls:'v1'}];label='writeInt(value)';}}
+else if(t==='double'){const v=/,/.test(raw)?null:parseJavaDouble(raw.trim());if(v===null)err='Enter a number such as 3.75 or -0.5.';else{txt=javaDouble(v);bin=[{bytes:doubleBytes(v),label:`${txt} as a double`,cls:'v1'}];label='writeDouble(value)';}}
+else{txt=raw;const u=utfBytes(raw);bin=[{bytes:[u.length>>8,u.length&255],label:`length: ${u.length} bytes`,cls:'blk'},{bytes:u,label:'the characters',cls:'v1'}];label='writeUTF(value)';}
+q('#tvBinTitle').textContent=`BINARY FILE · ${label||'write…(value)'}`;
+if(err){q('#tvText').replaceChildren();q('#tvBin').replaceChildren();q('#tvTextSize').textContent='';q('#tvBinSize').textContent='';q('#tvSay').textContent=err;return;}
+const groups=[...txt].map(ch=>({bytes:[...enc.encode(ch)],label:ch===' '?"' ' space":`'${ch}'`,cls:'txt'}));groups.push({bytes:[10],label:'↵ line break',cls:'txt'});
+const tn=groups.reduce((a,g)=>a+g.bytes.length,0),bn=bin.reduce((a,g)=>a+g.bytes.length,0);
+hexGroups('#tvText',groups);hexGroups('#tvBin',bin);q('#tvTextSize').textContent=`${tn} byte${tn===1?'':'s'}`;q('#tvBinSize').textContent=`${bn} byte${bn===1?'':'s'}`;
+q('#tvSay').textContent=t==='String'?`As text: ${tn} bytes. As binary: ${bn} bytes. For a String, both store character codes; writeUTF adds a 2-byte length so that readUTF knows where the String ends.`:`As text, “${txt}” takes one byte per character plus the line break: ${tn} bytes. As binary, every ${t} takes exactly ${bn} bytes, whatever its value. (The binary file also starts with a 6-byte header and marker: see section 17.)`;}
+q('#tvType').addEventListener('change',()=>{q('#tvVal').value=TV_DEFAULT[q('#tvType').value];tv();});q('#tvVal').addEventListener('input',tv);tv();
+
+// ---- s6 try and catch
+const TC_LINES=['try {','    BufferedReader inputStream = new BufferedReader(new FileReader("data.txt"));','    String first = inputStream.readLine();','    System.out.println("First line: " + first);','    inputStream.close();','} catch (FileNotFoundException e) {','    System.out.println("data.txt was not found");','} catch (IOException e) {','    System.out.println("Error reading from file");','}','System.out.println("Program continues");'];
+const TC={ok:{run:[0,1,2,3,4,10],out:'First line: WIX1002 marks\nProgram continues',say:'No exception: every statement in the try block runs, both catch blocks are skipped, and the program continues after them.'},missing:{run:[0,1,5,6,10],out:'data.txt was not found\nProgram continues',say:'new FileReader("data.txt") throws FileNotFoundException. The rest of the try block is skipped, the first catch block matches and runs, and the program continues.'},fail:{run:[0,1,2,7,8,10],out:'Error reading from file\nProgram continues',say:'The file opens, but readLine() throws an IOException that is not a FileNotFoundException. The first catch block does not match, so Java tries the next one, which does.'}};
+function tc(){const c=TC[q('#tcCase').value];codeLines('#tcCode',TC_LINES,c.run);q('#tcOut').textContent=c.out;q('#tcSay').textContent=c.say+' Highlighted lines run.';}
+q('#tcCase').addEventListener('change',tc);tc();
+
+// ---- s7 PrintWriter lab
+const pw={exists:false,text:''};
+function pwLines(){let ls=q('#pwLines').value.split('\n');if(ls.length>1&&ls[ls.length-1]==='')ls.pop();return ls.slice(0,8);}
+function pwShow(){const ap=q('#pwAppend').checked,cl=q('#pwClose').checked;codeLines('#pwCode',['PrintWriter outputStream = new PrintWriter(',`        new FileOutputStream("out.txt"${ap?', true':''}));`,...pwLines().map(l=>`outputStream.println(${JSON.stringify(l)});`),cl?'outputStream.close();':'// no close(): the program just ends'],[]);
+if(!pw.exists){renderFile(q('#pwFile'),'',null,null,'(out.txt does not exist)');q('#pwSize').textContent='does not exist';return;}const n=enc.encode(pw.text).length,l=pw.text===''?0:pw.text.split('\n').length-1;renderFile(q('#pwFile'),pw.text,null,null,'(empty file: 0 bytes)');q('#pwSize').textContent=`${n} byte${n===1?'':'s'} · ${l} line${l===1?'':'s'}`;}
+q('#pwRun').addEventListener('click',()=>{const ap=q('#pwAppend').checked,cl=q('#pwClose').checked,ls=pwLines(),had=pw.exists,before=pw.text===''?0:pw.text.split('\n').length-1;let say;pw.exists=true;if(!ap)pw.text='';if(cl)pw.text+=ls.map(l=>l+'\n').join('');const k=`${ls.length} line${ls.length===1?'':'s'}`;
+if(!cl)say=`The program ended without close(). The ${k} stayed in PrintWriter's memory buffer and never reached the disk. `+(ap?(had?'Append mode left the old contents as they were.':'Append mode created out.txt, but nothing was written to it.'):'Opening in overwrite mode had already emptied out.txt, so the file is now 0 bytes.');
+else if(ap)say=had?`Append mode kept the ${before} earlier line${before===1?'':'s'} and added ${k} at the end. close() flushed them to the disk.`:`out.txt did not exist, so append mode created it. close() flushed ${k} to the disk.`;
+else say=had?`Overwrite mode emptied out.txt the moment it was opened. println then wrote ${k}, and close() flushed them to the disk.`:`out.txt did not exist, so it was created. close() flushed ${k} to the disk.`;
+q('#pwSay').textContent=say;pwShow();});
+q('#pwDelete').addEventListener('click',()=>{pw.exists=false;pw.text='';q('#pwSay').textContent='out.txt deleted. The next run creates it again.';pwShow();});
+['#pwAppend','#pwClose'].forEach(s=>q(s).addEventListener('change',pwShow));q('#pwLines').addEventListener('input',pwShow);q('#pwLines').maxLength=400;pwShow();q('#pwSay').textContent='Run the program, then run it again with append mode on, and once with close() unticked.';
+
+// ---- trace player with a file view (s10)
+function makePlayer(p,getLines,build){let steps=[],k=0,timer=null,pending=-1,answered=new Set(),lines=[];const $=s=>document.getElementById(p+s);const predictOn=()=>$('Predict')&&$('Predict').checked;
+function render(){const st=steps[k];codeLines('#'+p+'Code',lines,[].concat(st.line));const fr=st.frames.slice().reverse();$('Stack').replaceChildren(...(fr.length?fr.map((f,i)=>{const d=el('div',undefined,'frame'+(i===0?' top':''));d.appendChild(el('b',f.name));if(f.vars&&f.vars.length){const v=el('div',undefined,'vars');f.vars.forEach(([n,val,c])=>{const s=el('span',undefined,c||'');s.appendChild(el('small',n));s.append(String(val));v.appendChild(s);});d.appendChild(v);}if(f.note)d.appendChild(el('small',f.note,'fnote'));return d;}):[el('p','(empty: the program has ended)','emptyrow')]));if($('File')&&st.file)renderFile($('File'),st.file.text,st.file.pos,st.file.hit);$('Out').textContent=st.out||'';$('Say').textContent=st.say;$('Count').textContent=`Step ${k+1} of ${steps.length}`;$('Back').disabled=k===0;$('Next').disabled=k>=steps.length-1||pending>=0;}
+function stop(){if(timer){clearInterval(timer);timer=null;}$('Play').textContent='Play';$('Play').setAttribute('aria-pressed','false');}
+function hideAsk(){pending=-1;if($('Ask'))$('Ask').hidden=true;}
+function next(){if(pending>=0||k>=steps.length-1){stop();return;}const nx=steps[k+1];if(nx.ask&&predictOn()&&!answered.has(k+1)){stop();pending=k+1;$('Q').textContent=nx.ask.q;$('Ans').value='';$('Feedback').textContent='';$('Feedback').className='feedback';$('Ask').hidden=false;$('Next').disabled=true;$('Ans').focus();return;}if($('Ask'))$('Ask').hidden=true;k++;render();if(k>=steps.length-1)stop();}
+function advanceAfterAsk(msg,ok){const f=$('Feedback');f.className='feedback '+(ok?'correct':'incorrect');f.textContent=msg;answered.add(pending);const target=pending;pending=-1;k=target;render();$('Ask').hidden=false;}
+function reset(){stop();hideAsk();answered=new Set();lines=getLines();steps=build();k=0;render();}
+$('Next').addEventListener('click',next);$('Back').addEventListener('click',()=>{stop();hideAsk();if(k>0){k--;render();}});$('Reset').addEventListener('click',reset);
+$('Play').addEventListener('click',()=>{if(timer){stop();return;}if(k>=steps.length-1)reset();$('Play').textContent='Pause';$('Play').setAttribute('aria-pressed','true');next();timer=setInterval(next,1300);});
+if($('Check')){const check=()=>{if(pending<0)return;const a=steps[pending].ask,raw=$('Ans').value;if(raw.trim()===''){$('Feedback').className='feedback incorrect';$('Feedback').textContent='Type your prediction first.';return;}if(norm(raw)===norm(a.a))advanceAfterAsk(`Correct: ${a.a}. ${a.why||''}`,true);else{$('Feedback').className='feedback incorrect';$('Feedback').textContent=`Not ${raw.trim()}. ${a.hint||'Look at where the cursor is, then try again or choose Show me.'}`;}};$('Check').addEventListener('click',check);$('Ans').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check();}});$('Show').addEventListener('click',()=>{if(pending<0)return;const a=steps[pending].ask;advanceAfterAsk(`The answer is ${a.a}. ${a.why||''}`,false);});$('Predict').addEventListener('change',()=>{if(!predictOn()){hideAsk();render();}});}
+return {reset};}
+
+const SR_LINES=["import java.io.FileInputStream;", "import java.io.FileNotFoundException;", "import java.util.Scanner;", "", "public class ScannerReader {", "    public static void main(String[] args) {", "        try {", "            Scanner inputStream = new Scanner(new FileInputStream(\"data.txt\"));", "            int lineNumber = 0;", "            while (inputStream.hasNextLine()) {        // is there another line to read?", "                String line = inputStream.nextLine();   // read it and move past it", "                lineNumber++;", "                System.out.println(lineNumber + \": \" + line);", "            }", "            inputStream.close();", "            System.out.println(lineNumber + \" lines read.\");", "        } catch (FileNotFoundException e) {", "            System.out.println(\"File was not found\");", "        }", "    }", "}"];
+const SR_TEXT='WIX1002 marks\nAina 78\nBen 66.5\n';
+makePlayer('sr',()=>SR_LINES,()=>{const s=[],F=(pos,hit)=>({text:SR_TEXT,pos,hit}),M=v=>[{name:'main',vars:v}],IS=['inputStream','Scanner on data.txt'];let out='',ln=0,pos=0;
+s.push({line:5,frames:M([]),file:F(null),say:'main starts. data.txt, written by TextFileWriter, holds three lines; ↵ marks each line break.'});
+s.push({line:7,frames:M([[...IS,'chg']]),file:F(0),say:'FileInputStream opens data.txt for reading and Scanner wraps it. The cursor starts before the first character. If data.txt were missing, FileNotFoundException would jump to the catch block.'});
+s.push({line:8,frames:M([IS,['lineNumber',0,'chg']]),file:F(0),say:'lineNumber counts the lines read so far.'});
+SR_TEXT.split('\n').slice(0,-1).forEach((L,i)=>{
+s.push({line:9,frames:M([IS,['lineNumber',ln]]),file:F(pos),out,say:'hasNextLine() looks ahead: there are characters after the cursor, so it returns true. Looking does not move the cursor.',ask:i===0?{q:'What does hasNextLine() return?',a:'true',why:'There are characters after the cursor.'}:undefined});
+const start=pos;pos+=L.length+1;
+s.push({line:10,frames:M([IS,['lineNumber',ln],['line',`"${L}"`,'chg']]),file:F(pos,[start,start+L.length]),out,say:`nextLine() returns "${L}": the rest of the line, without the line break. The cursor moves past the ↵ to the start of the next line.`,ask:{q:'Which String does nextLine() return?',a:L,why:'nextLine returns the rest of the current line, without the line break.'}});
+ln++;s.push({line:11,frames:M([IS,['lineNumber',ln,'chg'],['line',`"${L}"`]]),file:F(pos),out,say:`lineNumber becomes ${ln}.`});
+out+=`${ln}: ${L}\n`;s.push({line:12,frames:M([IS,['lineNumber',ln],['line',`"${L}"`]]),file:F(pos),out,say:'println shows the line number and the line. The loop goes back to its test; line goes out of scope.'});});
+s.push({line:9,frames:M([IS,['lineNumber',ln]]),file:F(pos),out,say:'The cursor is at the end of the file, so hasNextLine() returns false and the loop ends.',ask:{q:'What does hasNextLine() return now?',a:'false',why:'Nothing is left after the cursor.'}});
+s.push({line:14,frames:M([['inputStream','closed','chg'],['lineNumber',ln]]),file:F(pos),out,say:'close() releases data.txt.'});
+out+=`${ln} lines read.\n`;s.push({line:15,frames:M([['inputStream','closed'],['lineNumber',ln]]),file:F(pos),out,say:'The total is printed.'});
+s.push({line:19,frames:[],file:F(pos),out,say:'main ends. The file is unchanged: reading never alters it.'});return s;}).reset();
+
+// ---- s11 Scanner simulator
+const SC_PRESETS={a:'WIX1002 marks\nAina 78\nBen 66.5\n',b:'3\nAina 78\nBen 66.5\n',c:'78\n\n66\n',d:'USD 0.245\nEUR 0.205\nGBP 0.184\nAUD 0.332\nTHB 7.41\n'};
+let sc,scLog=[];
+function scShow(hit){renderFile(q('#scFile'),sc.text,sc.pos,hit);q('#scPos').textContent=`cursor at ${sc.pos} of ${sc.text.length} characters`;q('#scLog').replaceChildren(...(scLog.length?scLog.map(([t,why,bad])=>{const d=el('div',t,bad?'err':'');d.appendChild(el('small',why));return d;}):[el('p','Choose a method above.','emptyrow')]));q('#scLog').scrollTop=q('#scLog').scrollHeight;}
+function scStart(){sc=scanner(q('#scText').value);scLog=[];scShow(null);}
+function scWhy(name,r){if(r.err){if(r.err.startsWith('InputMismatch'))return `"${r.tok}" is not ${name==='nextInt'?'an int':'a double'}. The spaces before it were skipped, but the token stays unread: call next() or nextLine() to move past it.`;if(name==='nextLine')return 'The cursor is at the end of the file: there is no line left.';return 'No token is left before the end of the file. The spaces and line breaks were skipped.';}
+if(name==='hasNextLine')return r.ret==='true'?'Input is left after the cursor (even an empty line counts). The cursor does not move.':'Nothing is left after the cursor.';
+if(name.startsWith('hasNext'))return r.tok?`Looks at the next token, "${r.tok}", without reading it. The cursor does not move.`:'No token is left. The cursor does not move.';
+if(name==='nextLine')return r.val===''?'The cursor was just before a line break, so the rest of the line is empty. The cursor moves past the line break.':'The rest of the current line, without the line break. The cursor moves past the line break.';
+if(name==='next')return 'One word. Spaces and line breaks before it are skipped; the cursor stops right after the word.';
+return `The token "${r.tok}" converted to ${name==='nextInt'?'an int':'a double'}. The cursor stops right after it, before any line break.`;}
+q('#scBtns').addEventListener('click',e=>{const b=e.target.closest('button[data-call]');if(!b)return;const name=b.dataset.call,r=sc.call(name);scLog.push([r.err?`${name}() throws ${r.err}`:`${name}() returns ${r.ret}`,scWhy(name,r),!!r.err]);if(scLog.length>40)scLog.shift();scShow(r.hit||null);});
+q('#scReset').addEventListener('click',scStart);
+q('#scPreset').addEventListener('change',()=>{q('#scText').value=SC_PRESETS[q('#scPreset').value];scStart();});
+q('#scText').addEventListener('input',scStart);q('#scText').value=SC_PRESETS.a;scStart();
+
+// ---- s12 one readLine or two
+const RL_LINES=['USD 0.245','EUR 0.205','GBP 0.184','AUD 0.332','THB 7.41'];
+const RL_CODE={good:['String line;','while ((line = inputStream.readLine()) != null) {','    System.out.println(line);','}'],twice:['while (inputStream.readLine() != null) {','    String line = inputStream.readLine();','    System.out.println(line);','}']};
+function rl(){const v=q('#rlCase').value;codeLines('#rlCode',RL_CODE[v],[]);let k=0,pass=0;const rows=[],rd=()=>k<RL_LINES.length?RL_LINES[k++]:null,show=x=>x===null?'null':`"${x}"`;
+for(;;){const t=rd();pass++;if(t===null){rows.push([String(pass),'null: the loop ends','—','—']);break;}if(v==='good')rows.push([String(pass),show(t),'(none)',t]);else{const b=rd();rows.push([String(pass),show(t)+' (not used)',show(b),b===null?'null':b]);}}
+rowsOf('#rlRows',rows);q('#rlSay').textContent=v==='good'?'Five passes print five lines. The sixth readLine() returns null and ends the loop.':'Each pass reads two lines but prints only the second: USD, GBP and THB are lost, and the last pass prints null because the body read past the end of the file.';}
+q('#rlCase').addEventListener('change',rl);rl();
+
+// ---- s14 live converter
+function cv(){const s=scanner(q('#cvFile').value),codes=[],rates=[];let out='',err=null;
+while(s.call('hasNext').ret==='true'&&codes.length<20){const c=s.call('next'),r=s.call('nextDouble');if(r.err){err={e:r.err,tok:r.tok};break;}codes.push(c.val);rates.push(r.val);}
+if(err){q('#cvOut').textContent=`Exception in thread "main" java.util.${err.e}\n\t…\n\tat CurrencyConverter.main(CurrencyConverter.java:16)`;q('#cvSay').textContent=err.e.startsWith('InputMismatch')?`nextDouble() found "${err.tok}", which is not a number. The program catches only FileNotFoundException, so it stops with this error before it asks for the amount.`:'The file ends after a currency code, so nextDouble() finds no rate. The program stops with this error before it asks for the amount.';return;}
+const raw=q('#cvAmt').value,k=scanner(raw+'\n'),a=k.call('nextDouble');out='Amount in RM: '+raw+'\n';
+if(a.err){if(a.err.startsWith('NoSuch')){q('#cvOut').textContent='Amount in RM: ';q('#cvSay').textContent='The program waits for the user to type an amount.';return;}q('#cvOut').textContent=out+`Exception in thread "main" java.util.InputMismatchException\n\t…\n\tat CurrencyConverter.main(CurrencyConverter.java:28)`;q('#cvSay').textContent=`"${a.tok}" is not a number, so keyboard.nextDouble() throws InputMismatchException.`;return;}
+for(let i=0;i<codes.length;i++)out+=`RM ${javaFixed(a.val,2)} = ${codes[i]} ${javaFixed(a.val*rates[i],2)}\n`;q('#cvOut').textContent=out.trimEnd();
+q('#cvSay').textContent=codes.length===0?'currency.txt holds no code and rate pairs, so nothing is converted.':`The loop read ${codes.length} code and rate pair${codes.length===1?'':'s'} with next() and nextDouble(). Line breaks do not matter to next() and nextDouble(): only the order of the tokens does.`+(codes.length===20&&s.call('hasNext').ret==='true'?' The arrays are full at 20 pairs, so the rest of the file is not read.':'');}
+['#cvFile','#cvAmt'].forEach(s=>q(s).addEventListener('input',cv));cv();
+
+// ---- s15 File explorer
+const FI_START=()=>({'data.txt':{size:31},'currency.txt':{size:49},'number.dat':{size:98},'readonly.txt':{size:12,ro:true},'FilesFolder':{dir:true}});
+let fi=FI_START();
+function fiShow(){q('#fiList').replaceChildren(...Object.keys(fi).sort().map(n=>{const f=fi[n],d=el('label',n);d.appendChild(el('small',f.dir?' (folder)':` · ${f.size} B${f.ro?' · read-only':''}`));return d;}));
+const name=q('#fiName').value,f=Object.hasOwn(fi,name)?fi[name]:null,ex=!!f,base=name.slice(name.lastIndexOf('/')+1);
+rowsOf('#fiRows',[[`new File("${name}")`,'a File object for this name (nothing is opened or created)'],['exists()',String(ex)],['isFile()',String(ex&&!f.dir)],['isDirectory()',String(ex&&!!f.dir)],['getName()',`"${base}"`],['length()',ex?(f.dir?'(a system-dependent value for a folder)':String(f.size)):'0'],['canRead()',String(ex)],['canWrite()',String(ex&&!f.ro)]]);}
+q('#fiName').addEventListener('input',()=>{fiShow();q('#fiSay').textContent='';});
+q('#fiRename').addEventListener('click',()=>{const a=q('#fiName').value,b=q('#fiNew').value;let say;
+if(!Object.hasOwn(fi,a))say=`renameTo returned false: ${a===''?'the name is empty':`"${a}" does not exist`}, so there is nothing to rename.`;
+else if(b===''||b.includes('/'))say='renameTo returned false: give a simple new name in the same folder.';
+else if(Object.hasOwn(fi,b))say=`renameTo returned false: "${b}" already exists. That is what happens on Windows; on macOS and Linux the existing file may be replaced instead. Check with exists() before renaming.`;
+else{fi[b]=fi[a];delete fi[a];say=`renameTo returned true. "${a}" is now "${b}". The File object still holds the old name, so its exists() now returns false.`;}
+q('#fiSay').textContent=say;fiShow();});
+q('#fiReset').addEventListener('click',()=>{fi=FI_START();q('#fiName').value='data.txt';q('#fiNew').value='data1.txt';q('#fiSay').textContent='The folder is back to its starting files.';fiShow();});
+fiShow();
+
+// ---- s16 and s23 folder models
+const FOLDER=[{n:'exampleText1.txt',text:'Files keep data after a program ends.\nThis is exampleText1.'},{n:'exampleText2.txt',text:'A stream is a flow of data.'},{n:'exampleCSV.csv',text:'code,rate\nUSD,0.245\nEUR,0.205'},{n:'notes.dat',text:'not a text or CSV file'},{n:'archive',dir:true}];
+function folderBoxes(target,onChange){const box=q(target);FOLDER.forEach((f,i)=>{const l=el('label'),c=document.createElement('input');c.type='checkbox';c.checked=true;c.dataset.i=i;c.addEventListener('change',onChange);l.append(c,f.dir?`${f.n}/ (folder)`:f.n);box.appendChild(l);});}
+const chosen=target=>[...q(target).querySelectorAll('input')].filter(c=>c.checked).map(c=>FOLDER[c.dataset.i]).sort((a,b)=>a.n<b.n?-1:a.n>b.n?1:0);
+function lf(){const mode=q('#lfFolder').value;q('#lfItems').querySelectorAll('input').forEach(c=>c.disabled=mode!=='dir');
+if(mode!=='dir'){q('#lfOut').textContent='FilesFolder is not a directory (or cannot be read).';q('#lfSay').textContent=`listFiles() returned null because FilesFolder ${mode==='none'?'does not exist':'is an ordinary file, not a folder'}. Without the null check, the for loop would throw NullPointerException.`;return;}
+const items=chosen('#lfItems'),files=items.filter(f=>!f.dir);q('#lfOut').textContent=files.map(f=>f.n).join('\n');
+q('#lfSay').textContent=items.length===0?'listFiles() returned an empty array (length 0), not null. The loop body never runs, so nothing is printed.':`listFiles() returned an array of ${items.length} File object${items.length===1?'':'s'}.`+(items.length>files.length?' isFile() is false for the folder archive, so it is not printed.':'');}
+folderBoxes('#lfItems',lf);q('#lfFolder').addEventListener('change',lf);lf();
+function hw(){const items=chosen('#hwItems');let out='',read=0;const boxes=[];
+items.forEach(f=>{const name=f.n.toLowerCase();if(!f.dir&&(name.endsWith('.txt')||name.endsWith('.csv'))){const csv=name.endsWith('.csv');out+=`=== ${f.n} (${enc.encode(f.text+'\n').length} bytes) ===\n`;f.text.split('\n').forEach(l=>{out+=(csv?l.split(',').join(' | '):l)+'\n';});read++;}else out+=`(skipped ${f.n})\n`;
+if(!f.dir){const h=el('div',undefined,'filehead');h.append(el('b',f.n.toUpperCase()),el('span',`${enc.encode(f.text+'\n').length} bytes`));const b=el('div',undefined,'filebox');renderFile(b,f.text+'\n',null,null);boxes.push(h,b);}});
+out+=`${read} files read.`;q('#hwOut').textContent=out;q('#hwFiles').replaceChildren(...(boxes.length?boxes:[el('p','(no files)','emptyrow')]));}
+folderBoxes('#hwItems',hw);hw();
+
+// ---- s17 binary file builder
+const BB_START=()=>[['writeInt','2026'],['writeDouble','3.75'],['writeChar','A'],['writeBoolean','true'],['writeUTF','WIX1002']].map(([t,v])=>bbValue(t,v));
+const BB_DEFAULT={writeInt:'7',writeDouble:'2.5',writeChar:'B',writeBoolean:'false',writeUTF:'Hello'};
+const BB_NOTE={writeInt:'An int always takes 4 bytes, the most significant byte first. A negative int is stored in two’s complement: -1 is FF FF FF FF.',writeDouble:'A double always takes 8 bytes in IEEE 754 format: 1 sign bit, 11 exponent bits and 52 fraction bits.',writeChar:'A char takes 2 bytes: its UTF-16 code. \'A\' is 00 41.',writeBoolean:'A boolean takes 1 byte: 01 for true, 00 for false.',writeUTF:'writeUTF writes a 2-byte length, then the characters in modified UTF-8: 1 byte for each English letter, digit or symbol, 2 or 3 bytes for other characters.'};
+function bbValue(type,raw){
+if(type==='writeInt'){const t=raw.trim();if(!/^-?(0|[1-9]\d*)$/.test(t))return {err:'writeInt needs a whole number such as 7 or -1 (no leading zeros).'};const n=Number(t);if(n<-2147483648||n>2147483647)return {err:'That is outside the int range, -2147483648 to 2147483647.'};return {type,arg:t,bytes:intBytes(n)};}
+if(type==='writeDouble'){const t=raw.trim();if(!/^-?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(t)||!Number.isFinite(Number(t)))return {err:'writeDouble needs a number such as 2.5 or -0.75.'};return {type,arg:t,bytes:doubleBytes(Number(t))};}
+if(type==='writeChar'){if(raw.length!==1)return {err:'writeChar needs exactly one character.'};return {type,arg:`'${raw==='\''?'\\\'':raw==='\\'?'\\\\':raw}'`,bytes:charBytes(raw)};}
+if(type==='writeBoolean'){const t=raw.trim();if(t!=='true'&&t!=='false')return {err:'writeBoolean needs true or false.'};return {type,arg:t,bytes:[t==='true'?1:0]};}
+if(raw.length>120)return {err:'Keep the String to 120 characters or fewer.'};return {type,arg:JSON.stringify(raw),bytes:writeUTFBytes(raw)};}
+let bb=BB_START();
+function bbShow(msg,last){const n=bb.reduce((a,c)=>a+c.bytes.length,0),total=oosSize(n);codeLines('#bbCode',['ObjectOutputStream outputStream =','        new ObjectOutputStream(new FileOutputStream("data.dat"));',...bb.map(c=>`outputStream.${c.type}(${c.arg});`),'outputStream.close();'],last?[bb.length+1]:[]);
+hexGroups('#bbHex',[...oosGroups(n),...bb.map((c,i)=>({bytes:c.bytes,label:`${c.type}(${c.arg}) · ${c.bytes.length} byte${c.bytes.length===1?'':'s'}`,cls:i%2?'':'v1'}))]);
+q('#bbSize').textContent=`${total} bytes`;const mk=n===0?0:n<=255?2:5;q('#bbSay').textContent=(msg?msg+' ':'')+(n===0?'No values: the file holds only the 4-byte header.':`${bb.length} call${bb.length===1?'':'s'} wrote ${n} bytes of data. With the 4-byte header and the ${mk}-byte block marker, data.dat is ${total} bytes.`);}
+q('#bbType').addEventListener('change',()=>{q('#bbVal').value=BB_DEFAULT[q('#bbType').value];});
+q('#bbAdd').addEventListener('click',()=>{const v=bbValue(q('#bbType').value,q('#bbVal').value);if(v.err){q('#bbSay').textContent=v.err;return;}const n=bb.reduce((a,c)=>a+c.bytes.length,0);if(n+v.bytes.length>1024){q('#bbSay').textContent='This model keeps the data in one block of at most 1024 bytes. Remove a call first.';return;}if(bb.length>=14){q('#bbSay').textContent='This model shows up to 14 calls. Remove a call first.';return;}bb.push(v);bbShow(BB_NOTE[v.type],true);});
+q('#bbVal').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();q('#bbAdd').click();}});
+q('#bbUndo').addEventListener('click',()=>{bb.pop();bbShow('',false);});
+q('#bbReset').addEventListener('click',()=>{bb=BB_START();bbShow('These are the five calls in BinaryDemo.',false);});
+bbShow('',false);
+
+// ---- s18 binary reader
+const RD={bd:{groups:[['writeInt(2026)',intBytes(2026)],['writeDouble(3.75)',doubleBytes(3.75)],["writeChar('A')",charBytes('A')],['writeBoolean(true)',[1]],['writeUTF("WIX1002")',writeUTFBytes('WIX1002')]],match:['readInt','readDouble','readChar','readBoolean','readUTF']},ints:{groups:[['writeInt(5)',intBytes(5)],['writeInt(7)',intBytes(7)]],match:['readInt','readInt','stop','stop','stop']},dbl:{groups:[['writeDouble(3.75)',doubleBytes(3.75)]],match:['readDouble','stop','stop','stop','stop']},utf:{groups:[['writeUTF("Hi")',writeUTFBytes('Hi')]],match:['readUTF','stop','stop','stop','stop']}};
+const RD_OPTS=[['readInt','readInt()'],['readDouble','readDouble()'],['readChar','readChar()'],['readBoolean','readBoolean()'],['readUTF','readUTF()'],['stop','(no more reads)']];
+const rdRows=[];
+for(let i=0;i<5;i++){const row=el('div'),sel=document.createElement('select');sel.setAttribute('aria-label',`Read ${i+1}`);RD_OPTS.forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o);});sel.value=RD.bd.match[i];const bytes=el('code'),res=el('span');row.append(sel,bytes,res);q('#rdRows').appendChild(row);rdRows.push({sel,bytes,res});sel.addEventListener('change',rd);}
+function decodeModUTF(b){let s='';for(let i=0;i<b.length;){const c=b[i];if(c<0x80){s+=String.fromCharCode(c);i++;}else if((c>>5)===6){if(i+1>=b.length||(b[i+1]&0xc0)!==0x80)return null;s+=String.fromCharCode((c&31)<<6|b[i+1]&63);i+=2;}else if((c>>4)===14){if(i+2>=b.length||(b[i+1]&0xc0)!==0x80||(b[i+2]&0xc0)!==0x80)return null;s+=String.fromCharCode((c&15)<<12|(b[i+1]&63)<<6|b[i+2]&63);i+=3;}else return null;}return s;}
+function rd(){const f=RD[q('#rdFile').value],b=f.groups.flatMap(g=>g[1]);hexGroups('#rdHex',f.groups.map(([l,x],i)=>({bytes:x,label:l,cls:i%2?'':'v1'})));q('#rdSize').textContent=`${b.length} bytes`;
+let p=0,stopped=null,matched=true;
+rdRows.forEach((r,i)=>{const m=r.sel.value;r.res.className='';if(stopped){r.bytes.textContent='';r.res.textContent=m==='stop'?'':'not reached';return;}if(m!==f.match[i])matched=false;if(m==='stop'){r.bytes.textContent='';r.res.textContent='';stopped='stop';return;}
+const need={readInt:4,readDouble:8,readChar:2,readBoolean:1}[m];let take=0,val=null,err=null;
+if(m==='readUTF'){if(p+2>b.length)err='EOFException';else{const L=b[p]<<8|b[p+1];if(p+2+L>b.length)err='EOFException';else{const s=decodeModUTF(b.slice(p+2,p+2+L));if(s===null)err='UTFDataFormatException';else{val=`"${s}"`;take=2+L;}}}}
+else if(p+need>b.length)err='EOFException';
+else{const dv=new DataView(new Uint8Array(b.slice(p,p+need)).buffer);val=m==='readInt'?String(dv.getInt32(0)):m==='readDouble'?javaDouble(dv.getFloat64(0)):m==='readChar'?charShow(dv.getUint16(0)):String(b[p]!==0);take=need;}
+if(err){r.bytes.textContent=p<b.length?hexStr(b.slice(p))+' …':'(no bytes left)';r.res.textContent=`throws ${err}`;r.res.className='bad';stopped=err;return;}
+r.bytes.textContent=hexStr(b.slice(p,p+take));r.res.textContent=`returns ${val}`;r.res.className=m===f.match[i]?'ok':'bad';p+=take;});
+const left=b.length-p;let say;
+if(matched&&left===0)say='Every read matches a write, in the same order and with the same type, so every value comes back exactly as it was written.';
+else say='The reads do not match the writes. ObjectInputStream does not know what was written: each method simply turns the next bytes into its own type.'+(stopped&&stopped!=='stop'?(stopped==='EOFException'?' A read asked for more bytes than the file has left, so it threw EOFException; in a reading loop, this is how the end of the file is detected.':' The bytes are not valid modified UTF-8, so readUTF threw UTFDataFormatException.'):'')+(left>0&&!(stopped&&stopped!=='stop')?` ${left} byte${left===1?' was':'s were'} never read.`:'');
+q('#rdSay').textContent=say;}
+q('#rdFile').addEventListener('change',rd);q('#rdMatch').addEventListener('click',()=>{const f=RD[q('#rdFile').value];rdRows.forEach((r,i)=>r.sel.value=f.match[i]);rd();});rd();
+
+// ---- s19 random numbers in number.dat
+function rn(){const n=Math.floor(Math.random()*11)+20,nums=Array.from({length:n},()=>Math.floor(Math.random()*91)+10);let out='';nums.forEach((v,i)=>{out+=String(v).padStart(4);if((i+1)%10===0)out+='\n';});if(n%10!==0)out+='\n';out+=`N = ${n}\nMaximum = ${Math.max(...nums)}\nMinimum = ${Math.min(...nums)}`;q('#rnOut').textContent=out;
+hexGroups('#rnHex',[...oosGroups(4*n),...nums.map((v,i)=>({bytes:intBytes(v),label:String(v),cls:i%2?'':'v1'}))]);q('#rnSize').textContent=`${oosSize(4*n)} bytes`;
+q('#rnSay').textContent=`N was not written to the file: the reading loop counted ${n} readInt() calls before EOFException. number.dat is ${oosSize(4*n)} bytes: 4 + 2 + ${n} × 4.`;}
+q('#rnRun').addEventListener('click',rn);rn();
+
+// ---- s20 and s21 quizzes
+mcq('#fmtQuiz','#fmtScore',[
+{q:'A lecturer wants to open the class marks in Notepad and in Excel. Which kind of file?',options:['A binary file written with writeInt','A text (CSV) file written with PrintWriter'],answer:1,why:'People and spreadsheets read text. A CSV file is text with commas between the values.',hint:'Who has to read the file?'},
+{q:'A game saves 50,000 positions as doubles and must load them quickly. Nobody reads the file. Which kind of file?',options:['A binary file written with writeDouble','A text file written with println'],answer:0,why:'Each double is 8 bytes and comes back with readDouble, with no conversion. As text, each value needs many characters and must be parsed back into a number.',hint:'Think about size and about converting text back to numbers.'},
+{q:'writeInt(65) writes the bytes 00 00 00 41. What does a text editor show for those four bytes?',options:['65','Three invisible characters, then the letter A','1000001, which is 65 in binary'],answer:1,why:'A text editor treats every byte as a character code. 00 is an invisible control character and 41 (65 in decimal) is the code for A. The editor cannot know that the bytes were an int.',hint:'A text editor turns each byte into a character.'},
+{q:'An administrator must be able to read the program’s log of logins at any time. Which kind of file?',options:['A binary file','A text file, opened in append mode'],answer:1,why:'A text log opens in any editor, and append mode adds each new login to the end.',hint:'Who reads the log, and should old entries be kept?'}]);
+mcq('#errQuiz','#errScore',[
+{q:'javac: unreported exception FileNotFoundException; must be caught or declared to be thrown. What is missing?',code:'PrintWriter out = new PrintWriter(new FileOutputStream("data.txt"));\nout.println("Hi");\nout.close();',options:['A call to out.flush()','A try block with a catch block for FileNotFoundException (or IOException)','An import for java.util.Scanner'],answer:1,why:'Opening a file can fail, and FileNotFoundException is a checked exception, so javac requires the code to handle it.',hint:'Which statement can fail at run time, and what does Java make you do about it?'},
+{q:'javac: exception FileNotFoundException has already been caught. Why?',code:'try {\n    …\n} catch (IOException e) {\n    …\n} catch (FileNotFoundException e) {\n    …\n}',options:['IOException is caught first, and it already includes FileNotFoundException','A try statement can have only one catch block','FileNotFoundException must be imported from java.util'],answer:0,why:'FileNotFoundException is a kind of IOException. Put the more specific catch block first.',hint:'Look at the exception family in section 6.'},
+{q:'javac: incompatible types: String cannot be converted to File. What is the fix?',code:'File f = new File("data.txt");\nf.renameTo("data1.txt");',options:['Write the new name without .txt','Call renameTo in a loop until it works','f.renameTo(new File("data1.txt"))'],answer:2,why:'renameTo takes a File object, not a String.',hint:'What type is the parameter of renameTo?'},
+{q:'javac: unreported exception IOException; must be caught or declared to be thrown. Why?',code:'try {\n    BufferedReader in = new BufferedReader(new FileReader("a.txt"));\n    String line = in.readLine();\n} catch (FileNotFoundException e) {\n    System.out.println("File was not found");\n}',options:['FileReader needs a second argument','readLine() can throw an IOException that this catch block does not cover','readLine() must be called in a loop'],answer:1,why:'FileNotFoundException covers only the failure to open the file. Add catch (IOException e) after it.',hint:'Which call is not covered by catch (FileNotFoundException e)?'},
+{q:'It compiles and runs without an error message, but out.txt is 0 bytes. Why?',code:'PrintWriter out = new PrintWriter(new FileOutputStream("out.txt"));\nfor (int i = 1; i <= 3; i++)\n    out.println(i);\n// the program ends here',options:['close() is never called, so the buffered text never reaches the disk','println cannot write numbers to a file','The loop runs zero times'],answer:0,why:'PrintWriter keeps text in a buffer; close() flushes it to the file.',hint:'What does close() do besides releasing the file?'},
+{q:'At run time the catch block prints e.getMessage(): nofolder/out.txt (No such file or directory). Why?',code:'new PrintWriter(new FileOutputStream("nofolder/out.txt"))',options:['out.txt is a reserved file name','PrintWriter cannot create .txt files','FileOutputStream can create a file, but not a missing folder'],answer:2,why:'Create the folder first (for example with new File("nofolder").mkdir()) or write to a folder that exists.',hint:'Which part of the path does not exist yet?'},
+{q:'javac: cannot find symbol … symbol: class FileInputStream. What is the fix?',code:'import java.util.Scanner;\nimport java.io.FileNotFoundException;\n…\nScanner in = new Scanner(new FileInputStream("data.txt"));',options:['import java.io.FileInputStream;','Write fileinputstream in lowercase','Use FileOutputStream instead'],answer:0,why:'Every java.io class you use must be imported (or written with its full name, java.io.FileInputStream).',hint:'Compare the imports with the classes the code uses.'}]);
+</script></body></html>

@@ -12,7 +12,7 @@ Interactive course materials for **WIX1002 Fundamentals of Programming** at the 
 
 ## Available materials
 
-The website currently contains materials for **Weeks 1–8** in all three sections, with two exceptions that have notice pages: Week 6 has no tutorial or lab because it is the **release of the Viva 1 questions**, and Week 8 has no lecture because it is the **online mid-semester test**. Weeks 9–14 have availability pages and are marked **Coming soon**. The homepage's **NEW** banners currently highlight **Week 8**: the **Online Mid-Semester Test** notice (in place of a lecture), **Tutorial 6**, and **Lab 6**.
+The website currently contains materials for **Weeks 1–9** in all three sections, with notice pages for the weeks that have no tutorial, lab or lecture: Week 6 has no tutorial or lab because it is the **release of the Viva 1 questions**, Week 8 has no lecture because it is the **online mid-semester test**, and Week 9 has no tutorial or lab because it is the **Viva 2 session**. Weeks 10–14 have availability pages and are marked **Coming soon**. The homepage's **NEW** banners currently highlight **Week 9**: the **File Input and Output** lecture and the **Viva 2 Session** notices (in place of a tutorial and a lab).
 
 | Teaching week | Lecture | Tutorial | Lab |
 | --- | --- | --- | --- |
@@ -24,8 +24,9 @@ The website currently contains materials for **Weeks 1–8** in all three sectio
 | 6 | [Arrays in Depth & Vibe Coding](https://fsktmcoders.github.io/wix1002/lectures/week6/) | Viva 1 questions released (no tutorial) | Viva 1 questions released (no lab) |
 | 7 | [Java Methods & Vibe Coding](https://fsktmcoders.github.io/wix1002/lectures/week7/) | [Tutorial 5 · Arrays](https://fsktmcoders.github.io/wix1002/tutorials/week7/) | [Lab 5 · Arrays](https://fsktmcoders.github.io/wix1002/labs/week7/) |
 | 8 | Online mid-semester test (no lecture) | [Tutorial 6 · Java Methods](https://fsktmcoders.github.io/wix1002/tutorials/week8/) | [Lab 6 · Java Methods](https://fsktmcoders.github.io/wix1002/labs/week8/) |
+| 9 | [File Input and Output & Vibe Coding](https://fsktmcoders.github.io/wix1002/lectures/week9/) | Viva 2 session (no tutorial) | Viva 2 session (no lab) |
 
-**Numbering:** tutorials and labs practise the previous week's lecture. Teaching Week 1 starts with Tutorial 0 and Lab 0; Week 2 contains Tutorial 1 and Lab 1; Week 3 contains Tutorial 2 and Lab 2; Week 4 contains Tutorial 3 and Lab 3; Week 5 contains Tutorial 4 and Lab 4. Week 6 is the Viva 1 week with no tutorial or lab, so from Week 7 the worksheet number is the teaching week minus 2: Week 7 contains Tutorial 5 and Lab 5, and Week 8 contains Tutorial 6 and Lab 6. Website folders always follow the **teaching week**, so Tutorial 2 is at `tutorials/week3/`, and Lab 2 is at `labs/week3/`.
+**Numbering:** tutorials and labs practise the previous week's lecture. Teaching Week 1 starts with Tutorial 0 and Lab 0; Week 2 contains Tutorial 1 and Lab 1; Week 3 contains Tutorial 2 and Lab 2; Week 4 contains Tutorial 3 and Lab 3; Week 5 contains Tutorial 4 and Lab 4. Week 6 is the Viva 1 week with no tutorial or lab, so from Week 7 the worksheet number is the teaching week minus 2: Week 7 contains Tutorial 5 and Lab 5, and Week 8 contains Tutorial 6 and Lab 6. Week 9 is the Viva 2 week, also with no tutorial or lab, so from Week 10 the worksheet number is the teaching week minus 3 (the Week 10 placeholders are Tutorial 7 and Lab 7). Website folders always follow the **teaching week**, so Tutorial 2 is at `tutorials/week3/`, and Lab 2 is at `labs/week3/`.
 
 ## Learning features
 

@@ -6,7 +6,7 @@
 
 The site is static HTML, CSS, and JavaScript served directly by GitHub Pages. There is no application backend, Java execution service, package manifest, site generator, or build step. Browser interactions use JavaScript; Java source is teaching content or a downloadable model to run separately with a JDK.
 
-Each section has an index page and 14 teaching-week directories, each containing `index.html`. Weeks 1–8 contain released materials in every section, except two notice pages: the Week 6 tutorial and lab pages are Viva 1 Questions Released notices (there is no tutorial or lab that week), and the Week 8 lecture page is an Online Mid-Semester Test notice (there is no lecture that week). Weeks 9–14 currently contain availability placeholders. Most released weekly pages keep their styles and scripts inline. Tutorial 0 uses separate shared files.
+Each section has an index page and 14 teaching-week directories, each containing `index.html`. Weeks 1–9 contain released materials in every section, except notice pages: the Week 6 tutorial and lab pages are Viva 1 Questions Released notices and the Week 9 tutorial and lab pages are Viva 2 Session notices (there is no tutorial or lab in those weeks), and the Week 8 lecture page is an Online Mid-Semester Test notice (there is no lecture that week). Weeks 10–14 currently contain availability placeholders. Most released weekly pages keep their styles and scripts inline. Tutorial 0 uses separate shared files.
 
 ## Preview locally
 
