@@ -1,1 +1,626 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="WIX1002 Week 11 labs materials."><title>Week 11 Labs · WIX1002</title><link rel="stylesheet" href="../../assets/course.css"></head><body><header><div class="topbar"><a href="../../" aria-label="WIX1002 course home"><img class="logo" src="https://portal.um.edu.my/frontpage-umportal/assets/images/img-logo-UM-new.webp" alt="Universiti Malaya"></a><span class="courselabel">WIX1002 · LABS</span><nav class="topnav" aria-label="Course navigation"><a href="../../lectures/">Lectures</a><a href="../../labs/" aria-current="page">Labs</a><a href="../../tutorials/">Tutorials</a></nav></div></header><main><div class="placeholder"><div class="eyebrow">WIX1002 · LABS · WEEK 11</div><h1>Lab materials<br><span>coming soon</span></h1><p>Week 11 labs materials have not been released yet.</p><div class="actions"><a class="open" href="../">All weekly labs</a><a class="secondary" href="../../">Course home</a></div></div></main><footer><span>Faculty Of Computer Science and Information Technology<br>Universiti Malaya</span><span>WIX1002 · Fundamentals of Programming</span></footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 11 · Lab 8 · Class · WIX1002</title><meta name="description" content="WIX1002 Week 11 Lab 8 for JDK 27: seven classes with tester programs: a Number class for random integer arrays, a BankAccount, a WeightCalculator, a Fraction in lowest terms, a two-player dice Game to 100, BurgerStall objects with a static total, and a Money class that rounds to 5 sen and counts notes and coins, with interactives and Java models."><style>
+:root{--ink:#18304b;--navy:#092b58;--blue:#175db0;--teal:#087f83;--gold:#efbd44;--paper:#f5f8fc;--line:#d7e3ee;--muted:#51657b}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;font:18px/1.65 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}a{color:var(--blue)}button,input{font:inherit}button,a.button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ecad27;outline-offset:4px}header{height:82px;background:white;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 30px;border-bottom:1px solid var(--line);gap:20px}.brand{display:flex;align-items:center;gap:20px}.brand img{width:188px;height:55px;object-fit:contain}.brand small{font-size:13px;line-height:1.45;color:var(--muted);border-left:1px solid var(--line);padding-left:20px}.tools{display:flex;gap:8px;align-items:center}.secondary{background:white;border:1px solid #b7cce0;color:var(--navy);border-radius:8px;padding:8px 15px;font-size:14px}.button{background:var(--navy);color:white;border:0;border-radius:8px;padding:11px 20px;display:inline-block;text-decoration:none;font-size:16px}.progress{height:3px;background:var(--gold);position:fixed;top:81px;left:0;z-index:30;width:0}.layout{display:grid;grid-template-columns:275px minmax(0,1fr);max-width:1600px;margin:auto}aside{position:sticky;top:85px;height:calc(100vh - 85px);overflow:auto;padding:26px 20px 40px;border-right:1px solid var(--line)}aside h3{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin:0 12px 16px}nav a{display:flex;gap:12px;padding:10px 12px;font-size:13px;line-height:1.4;color:var(--muted);text-decoration:none;border-radius:7px}nav a span{font-weight:700;color:#899aaf}nav a:hover,nav a.active{background:#e5eef9;color:var(--navy)}main{min-width:0;padding:34px 45px 80px}.lesson{background:white;border:1px solid var(--line);border-radius:16px;padding:44px;margin-bottom:32px;box-shadow:0 4px 14px #15375504;scroll-margin-top:100px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:3px;color:var(--teal)}.eyebrow span{color:#8b9eb3}h2{font-size:clamp(30px,3vw,46px);line-height:1.2;letter-spacing:-1.2px;color:var(--navy);margin:14px 0 18px}h3{font-size:21px;line-height:1.35;color:var(--navy);margin:16px 0 10px}p{margin:12px 0}.lead{font-size:21px;line-height:1.55;color:var(--muted);margin-bottom:28px}.accent{color:var(--teal)}.instructor{font-size:22px;font-weight:650}.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}.bigidea{font-size:26px;line-height:1.4;margin:28px 0}.heroart{padding:35px;background:#edf5fb;border-radius:20px;text-align:center}.orbit{border:1px solid #b8cce0;border-radius:10px;background:white;padding:14px;font-size:18px;font-weight:600}.orbit.dark{color:white;background:var(--navy);border:0}.linkline{width:2px;height:25px;background:var(--teal);margin:auto}.heroart p{font-size:14px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}.cards article{border-top:3px solid var(--teal);padding:8px 19px 18px;background:#f4f8fc;border-radius:0 0 9px 9px}.cards p{margin-bottom:0}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin:22px 0}.split>div{min-width:0}.callout{border-left:4px solid var(--teal);background:#eaf7f5;border-radius:0 8px 8px 0;padding:18px 22px;margin:24px 0}.activity{border:1px solid #eed58e;background:#fff9e8;padding:20px 24px;border-radius:10px;margin:24px 0}.activity>b{color:#80601a}.note,.source{font-size:14px;color:var(--muted);margin:20px 0}.note{padding-top:15px;border-top:1px solid var(--line)}pre{background:#102943;color:#e4f2ff;border-radius:10px;padding:22px;overflow:auto;font:15px/1.8 Consolas,"Courier New",monospace;tab-size:4;margin:15px 0}code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:#eaf0f7;padding:2px 5px;border-radius:4px;color:#164880}pre code{background:none;padding:0;color:inherit;font-size:inherit}.tablewrap{overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:16px;text-align:left}th{background:#edf3fa;color:var(--navy);font-size:13px;letter-spacing:.3px}th,td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600}details{border:1px solid var(--line);border-radius:8px;margin:15px 0;background:#fbfdff}summary{cursor:pointer;font-weight:600;padding:15px 19px;color:var(--navy)}details>div,details>p,details>pre{margin:0;padding:0 20px 20px}details>pre{margin:10px 20px 20px;padding:16px}ul,ol{padding-left:24px}li{padding-left:5px;margin:8px 0}.steps{list-style:none;counter-reset:step;padding:0}.steps li{counter-increment:step;position:relative;border-bottom:1px solid var(--line);padding:16px 0 16px 58px;margin:0}.steps li::before{content:counter(step);position:absolute;left:0;top:18px;width:34px;height:34px;border-radius:50%;background:#e7f1fb;color:var(--blue);font-weight:700;text-align:center;line-height:34px}.steps p{margin:5px 0}.ipo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.ipo article{background:#edf4fb;padding:22px;border-radius:12px}.ipo article:nth-child(2){background:#e9f7f4}.ipo article:nth-child(3){background:#fff6da}.ipo span{font-size:12px;letter-spacing:2px;font-weight:700}.ipo label{display:block;font-size:14px}.ipo input{width:100%;border:1px solid #b9cddd;border-radius:6px;padding:10px;background:white}.result{font-size:23px;font-weight:700;color:var(--navy);display:block;margin-top:20px;overflow-wrap:anywhere}.symbols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;text-align:center;font-size:14px}.symbols svg{width:100%;height:90px;fill:#edf4fb;stroke:#175db0;stroke-width:2}.symbols p{margin:5px 0}.flowchart{width:100%;max-height:650px;background:#f7faff;border-radius:12px;padding:10px}.flowchart rect,.flowchart g path{fill:#e4f1fa;stroke:#244f80;stroke-width:2}.flowchart g:has(path) path{fill:#edf8f1}.flowchart text{font:17px "Segoe UI",sans-serif;fill:#18304b}.flowchart .arrow{fill:none;stroke:#244f80;stroke-width:2}.tint{background:#eef4fa;padding:20px;border-radius:10px}.quizitem{padding:24px 0;border-bottom:1px solid var(--line)}.quizitem h3{font-size:19px}.answers{display:grid;gap:8px}.answers button{text-align:left;background:white;border:1px solid #bfd2e4;border-radius:7px;padding:12px 16px;color:var(--ink);font-size:16px}.answers button.selected{border:2px solid var(--blue);background:#eef5ff}.feedback{font-size:16px;padding:12px 0}.correct{color:#076d50}.incorrect{color:#8c431c}.bottomnav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);padding:10px 30px;display:none;align-items:center;justify-content:center;gap:22px;z-index:30}.bottomnav span{font-size:14px;color:var(--muted)}body.teach .layout{display:block;max-width:1250px}body.teach aside{display:none}body.teach main{padding:26px 35px 95px}body.teach .lesson{display:none;margin:0;min-height:calc(100vh - 215px)}body.teach .lesson.current{display:block}body.teach .bottomnav{display:flex}body.teach h2{font-size:42px}footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 50px}#menuButton{display:none}
+@media(max-width:1100px){.layout{grid-template-columns:230px minmax(0,1fr)}main{padding:25px}.lesson{padding:30px}.three,.ipo{grid-template-columns:1fr}.three pre{font-size:14px}.hero{grid-template-columns:1fr}.heroart{display:none}.symbols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){body{font-size:17px}header{padding:10px 15px;height:76px}.brand img{width:145px;height:48px}.brand small{display:none}.tools{gap:5px}.secondary{padding:7px 9px;font-size:12px}.progress{top:75px}#menuButton{display:block}.layout{display:block}aside{display:none;position:fixed;top:76px;left:0;background:white;z-index:19;width:min(340px,90vw);height:calc(100vh - 76px)}body.menu-open aside{display:block}main{padding:18px 12px 50px}.lesson{padding:24px 19px;border-radius:10px}.cards,.split{grid-template-columns:1fr;gap:16px}h2,body.teach h2{font-size:31px}.lead{font-size:19px}.symbols{grid-template-columns:repeat(2,1fr)}body.teach main{padding:18px 12px 90px}.bottomnav{padding:10px}pre{font-size:13px;padding:16px}th,td{padding:12px;font-size:14px}.instructor{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,aside,.tools,.progress,.bottomnav,footer,.button,.secondary{display:none!important}.layout{display:block}main{padding:0}.lesson,body.teach .lesson{display:block!important;min-height:0;border:0;box-shadow:none;padding:16px 0;margin:0 0 30px;break-inside:auto}h2{font-size:27px}.lead{font-size:17px}body{background:white;font-size:13px}pre{white-space:pre-wrap;background:#f0f4f9;color:#162c43;font-size:11px}h2,h3,summary{break-after:avoid}tr,pre,.cards article,.activity{break-inside:avoid}.flowchart{max-height:430px}details>div,details>p{display:block}.heroart{display:none}table{font-size:12px}.quizitem{break-inside:avoid}}
+
+/* Larger lecture typography and explicit form contrast. */
+:root{color-scheme:light}body{font-size:22px;line-height:1.65}.layout{max-width:1800px;grid-template-columns:270px minmax(0,1fr)}main{padding:32px}.lesson{padding:40px}h2,body.teach h2{font-size:clamp(38px,3.5vw,54px)}h3{font-size:26px}.lead{font-size:26px}.instructor{font-size:27px}.bigidea{font-size:31px}.eyebrow{font-size:15px}nav a{font-size:16px}nav a span{font-size:14px}.note,.source{font-size:18px}.brand small{font-size:15px}.secondary{font-size:16px}.button{font-size:20px}.bottomnav span{font-size:18px}pre{font-size:19px;line-height:1.8}table{font-size:20px}th{font-size:17px}.symbols{font-size:19px}.symbols svg{height:110px}.result{font-size:30px}.ipo label{font-size:19px}.ipo span{font-size:16px}.quizitem h3{font-size:24px}.answers button,.feedback{font-size:21px}.orbit{font-size:23px}.heroart p{font-size:18px}.flowchart text{font-size:20px}body.teach .layout{max-width:1600px}.three{grid-template-columns:1fr}.three article{display:grid;grid-template-columns:1fr 1.5fr;column-gap:25px}.three article h3{grid-column:1;grid-row:1}.three article p{grid-column:1;grid-row:2}.three article pre{grid-column:2;grid-row:1 / span 3;font-size:19px;white-space:pre-wrap}.ipo input,.circlelab input{color:#092b58!important;-webkit-text-fill-color:#092b58!important;caret-color:#092b58;opacity:1;color-scheme:light;background:#fff!important;border:2px solid #829fbc;border-radius:8px;font:700 27px/1.4 "Segoe UI",Arial,sans-serif;width:100%;min-height:64px;padding:12px 16px}.ipo input::selection,.circlelab input::selection{background:#cfe5ff;color:#092b58}input:focus-visible{outline:3px solid #e4af29;outline-offset:3px}#screenStatus:not(:empty){position:fixed;top:90px;right:25px;max-width:420px;background:#fff7df;border:1px solid #e3c471;padding:15px;z-index:100;font-size:18px;border-radius:8px}.newvisual{background:#f3f8fe;border:1px solid #cbdced;border-radius:15px;padding:26px;margin:28px 0 34px}.newvisual>svg{display:block;width:100%;height:auto}.newvisual figcaption{font-size:18px;color:#4d647c;margin-top:20px;line-height:1.6}.vtitle{font:700 23px "Segoe UI",Arial,sans-serif;fill:#092b58}.vsub{font:20px "Segoe UI",Arial,sans-serif;fill:#3d5872}.visualkicker,.languagevisual span,.javajourney span,.aiworkflow span,.formularesult span{font-size:15px;color:#087f83;letter-spacing:1.3px;font-weight:700;display:block;margin-bottom:10px}.languagevisual,.javajourney,.aiworkflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.languagevisual>div,.javajourney>div,.aiworkflow>div{padding:20px;background:#fff;border:1px solid #cfdeee;border-radius:10px;min-width:0}.languagevisual strong,.javajourney strong,.aiworkflow strong{display:block;font-size:25px;color:#092b58;margin-bottom:15px}.languagevisual code,.javajourney code{display:block;overflow-wrap:anywhere;font-size:18px;margin-bottom:15px}.languagevisual p,.aiworkflow p{font-size:20px}.languagevisual figcaption{grid-column:1 / -1}.binary{font:23px Consolas,monospace;letter-spacing:2px;color:#175db0;padding:8px;background:#eef5fd}.javajourney small{font-size:19px;display:block;color:#4d647c}.javajourney small code{display:inline;font-size:inherit}.platforms{margin:20px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px;font-size:20px}.platforms span{padding:8px 20px;border:1px solid #aac6e1;border-radius:6px;background:#fff}.selectionlab,.circlelab{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.selectionlab figcaption,.circlelab figcaption{grid-column:1 / -1}.selectionlab label,.circlelab label{font-size:22px;font-weight:600;display:block}.selectionlab input{width:100%;margin:22px 0 4px;accent-color:#175db0;min-height:25px}.rangelabels{display:flex;justify-content:space-between;font-size:18px}.decisionoutput{border-left:4px solid #087f83;padding:20px;background:#e2f5ee;border-radius:0 12px 12px 0}.decisionoutput strong{display:block;font-size:27px;margin:15px 0}.decisionoutput p{font-size:20px}.classframe{padding:22px;border:3px solid #175db0;border-radius:12px;color:#175db0}.methodframe{padding:20px;border:3px solid #087f83;border-radius:10px;margin-top:18px;color:#087f83}.statementframe{padding:18px;border-left:5px solid #bb870b;background:#fff6d9;color:#18304b;margin-top:18px}.statementframe code{font-size:22px;overflow-wrap:anywhere}.statementframe p{font-size:20px}.feedbackstrip{background:#e1f2ed;border-left:5px solid #087f83;padding:18px;margin-top:20px;font-size:21px}.circlelab svg{width:100%;height:auto}.formularesult{padding:18px;background:white;border-radius:9px;margin-top:18px;border:1px solid #cbdced}.formularesult output{font-size:28px;font-weight:700;color:#092b58}#circleFeedback{font-size:19px}.heroart{display:block}
+@media(max-width:1200px){.languagevisual,.javajourney,.aiworkflow{grid-template-columns:1fr}.languagevisual figcaption{grid-column:1}.newvisual>svg{min-width:650px}.newvisual:has(>svg){overflow-x:auto}.ipo{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.heroart{padding:20px}.newvisual .vsub{font-size:21px}.symbols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){body{font-size:20px}header{height:auto;min-height:112px;flex-wrap:wrap;padding:10px 14px;gap:9px}.brand{width:100%}.brand img{width:165px;height:45px}.tools{width:100%;justify-content:space-between}.secondary{font-size:13px;padding:7px 9px}.progress{top:111px}aside{top:112px;height:calc(100vh - 112px)}html{scroll-padding-top:128px}.lesson{scroll-margin-top:128px;padding:25px 20px}main{padding:16px 12px}.lead{font-size:23px}h2,body.teach h2{font-size:36px}h3{font-size:25px}.instructor{font-size:23px}.bigidea{font-size:26px}pre{font-size:17px}.note,.source{font-size:17px}th,td{font-size:18px;padding:12px}.selectionlab,.circlelab{grid-template-columns:1fr}.selectionlab figcaption,.circlelab figcaption{grid-column:1}.three article{display:block}.three article pre{font-size:17px}.newvisual{padding:18px;margin:25px 0}.statementframe code{font-size:17px}.classframe,.methodframe{padding:15px}.heroart p{font-size:18px}.symbols{font-size:17px;grid-template-columns:repeat(2,1fr)}.button{font-size:18px}body.teach main{padding-bottom:100px}.bottomnav span{font-size:16px}}
+@media print{.newvisual{break-inside:avoid;padding:15px;margin:16px 0}.newvisual>svg{min-width:0;max-height:240px}.newvisual figcaption{font-size:11px}.languagevisual,.javajourney,.aiworkflow{grid-template-columns:repeat(3,1fr)}.languagevisual strong,.javajourney strong,.aiworkflow strong{font-size:16px}.newvisual p,.newvisual small{font-size:12px}.newvisual span,.languagevisual code,.javajourney code{font-size:10px}body{font-size:13px}h2,body.teach h2{font-size:27px}h3{font-size:18px}.lead{font-size:17px}table,th,td{font-size:12px}pre,.three article pre{font-size:11px}.note{font-size:11px}.circlelab{grid-template-columns:1fr 1fr}.formularesult output{font-size:18px}.ipo input,.circlelab input{font-size:18px;min-height:40px}#screenStatus{display:none}}
+.facultyname{font-size:25px;line-height:1.55;color:var(--navy);margin:0 0 25px}.facultyname strong{font-weight:700;display:inline-block;margin-top:8px}@media(max-width:760px){.facultyname{font-size:22px}}@media print{.facultyname{font-size:17px}}.coursehome{display:inline-block;color:#087f83;font-size:20px;font-weight:650;text-decoration:none;margin:0 0 22px;padding:8px 0}body.teach .coursehome{font-size:18px;margin-bottom:8px}@media print{.coursehome{display:none}}
+input[type=number],select{color:#092b58;background:#fff;border:2px solid #829fbc;border-radius:8px;font:700 25px/1.4 Arial;padding:12px;width:100%;max-width:340px;display:block;margin:12px 0}input[type=checkbox]{width:23px;height:23px;accent-color:#087f83;vertical-align:middle;margin-right:8px}label{font-size:22px;display:block}.controls{display:flex;flex-wrap:wrap;gap:25px}.trace{display:grid;gap:10px;margin:20px 0}.trace div{padding:12px 16px;border-left:4px solid #9fb3c9;background:#e9f0f7;font-size:21px}.trace div.taken{border-color:#087f83;background:#e2f4ee}.trace div.skipped{opacity:.65}.prompt{border:1px solid #cbdced;background:#f0f6fd;border-radius:12px;padding:25px}.download{margin-bottom:15px}pre{tab-size:4}.heroart .cards{font-size:20px}body.teach .lesson{height:auto} @media print{details{break-inside:auto}.download{display:none}.trace{display:block}}@media(max-width:760px){header{height:125px;display:grid;grid-template-columns:1fr;gap:4px;padding:8px 15px}.brand img{height:45px}.tools{display:flex;justify-content:flex-start;gap:5px}.tools .secondary{font-size:12px;padding:7px 8px}.progress{top:124px}aside{top:125px;height:calc(100vh - 125px)}.lesson{scroll-margin-top:140px}html{scroll-padding-top:140px}.controls{display:block}.controls label{margin:10px 0}.trace div{font-size:18px}label{font-size:20px}}
+@media print{body{font-size:13px}.lead{font-size:17px}h2,body.teach h2{font-size:27px}h3{font-size:18px}pre{font-size:11px}th,td{font-size:12px}.eyebrow,.note,.source{font-size:11px}.newvisual{padding:12px}.result{font-size:17px}.trace div{font-size:13px}.facultyname,.instructor{font-size:17px}input[type=number],select{font-size:15px}.cards{display:block}.cards article{margin-bottom:12px}}
+
+textarea{display:block;width:100%;border:2px solid #829fbc;border-radius:8px;background:#fff;color:#092b58;font:19px/1.6 Consolas,monospace;padding:15px;resize:vertical;margin:12px 0}input[type=number]{color:#092b58;background:white}.complete{padding:15px;background:#eaf7f5;border-radius:8px;margin-top:25px;font-size:19px}.feedback{min-height:40px}.typefeedback{font-size:17px;display:block;margin-top:10px}.flow svg{display:block;max-width:650px;margin:auto}.lesson>label{margin-top:25px}.tools a{color:#092b58;text-decoration:none}.resourcebar{display:flex;gap:12px;flex-wrap:wrap}.resourcebar .secondary{display:inline-block;text-decoration:none}.storage-note{font-size:17px;color:#51657b}#saveStatus:not(:empty){padding:12px;color:#8c431c}.counter{font-size:25px;font-weight:700}.note-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.note-grid{grid-template-columns:1fr}.tools a{font-size:12px}.tools{flex-wrap:wrap}header{height:140px}aside{top:140px;height:calc(100vh - 140px)}.progress{top:139px}.lesson{scroll-margin-top:150px}th,td{font-size:16px}select{font-size:17px;max-width:200px}}@media print{textarea,.complete,.storage-note,.resourcebar,button{display:none}.flow{break-inside:avoid}header{display:none!important}}
+input[type=text]{color:#092b58;background:#fff;border:2px solid #829fbc;border-radius:8px;font:700 25px/1.4 Arial;padding:12px;width:100%;max-width:340px;display:block;margin:12px 0}.controls input[type=number]{max-width:200px}.controls select{max-width:200px}#q3Explorer pre{min-height:60px}#q3Explorer h3{margin-top:0}.numbertiles div.picked{background:#e2f4ee;border-color:#087f83}.dice div{font-size:44px;line-height:1.1;text-align:center}.dice div:last-child{font-size:30px}#commissionRows tr.band td{background:#e2f4ee}#circlePlot{max-width:420px;margin:auto}.split .newvisual>svg{min-width:0}@media(max-width:760px){input[type=text]{font-size:19px}.dice div{font-size:34px}}@media print{input[type=text]{font-size:15px}}
+
+.trace div{overflow-wrap:anywhere}.source-note{font-size:18px;color:#51657b}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0}.tiles span{min-width:52px;text-align:center;border:2px solid #b7cce0;border-radius:7px;background:#fff;padding:5px 5px 3px;font:700 20px/1.3 Consolas,"Courier New",monospace;color:#092b58}.tiles span small{display:block;font:600 13px/1.3 "Segoe UI",Arial,sans-serif;color:#51657b;white-space:nowrap}.tiles span.hit{background:#e2f4ee;border-color:#087f83}.tiles span.min,.tiles span.cmp{background:#fff1d0;border-color:#bb870b}.tiles span.rej{background:#fde6e1;border-color:#b5432a;text-decoration:line-through}.tiles span.miss{opacity:.45}.tiles span.out{opacity:.38}table.numeric td{text-align:right;font-family:Consolas,monospace}table.numeric td:first-child{text-align:left}table.numeric td.total{font-weight:700;color:#092b58}p code,li code,td code,.callout code{overflow-wrap:anywhere}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:17px;color:var(--muted);margin-top:10px}.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;border:2px solid;vertical-align:-2px;margin-right:6px}.say{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid #087f83;background:#e2f4ee;font-size:19px;line-height:1.5;color:#123}.say:empty{display:none}
+/* Week 8 · Lab 6 methods visuals */
+.dots{margin:14px 0 6px;color:#087f83;font:18px/1.15 Consolas,"Courier New",monospace;letter-spacing:3px}.emptyrow{font-size:16px;color:#51657b}
+.tiles span.over{background:#fde6e1;border-color:#b5432a}
+pre.console{background:#102943;color:#e4f2ff;font:18px/1.5 Consolas,"Courier New",monospace;border-radius:8px;padding:12px 16px;min-height:48px;white-space:pre;overflow:auto;margin:14px 0}
+table.mini{font-size:17px}table.mini th,table.mini td{padding:8px 12px}table.mini td{font-family:Consolas,"Courier New",monospace}tr.hitrow td{background:#e2f4ee}
+.newvisual .controls{margin:10px 0;align-items:flex-end}.newvisual h3{margin-top:22px}
+@media(max-width:760px){.dots{font-size:14px;letter-spacing:2px}pre.console{font-size:15px}table.mini{font-size:14px}table.mini th,table.mini td{padding:6px 8px}}
+@media print{pre.console{font-size:11px;background:#f0f4f9;color:#162c43;white-space:pre-wrap}.dots{font-size:10px}table.mini{font-size:11px}.tiles span.over{background:#fde6e1}}
+/* Week 11 · object views */
+.stepgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}.stepgrid>div{min-width:0}
+pre.codelines{padding:14px 0;font-size:14px;line-height:1.55;white-space:pre}pre.codelines .line{display:block;padding:1px 16px;border-left:4px solid transparent}pre.codelines .line.now{background:#2d4a6b;border-left-color:#efbd44;color:#fff}
+.vars{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.vars span{background:#fff;border:1px solid #b7cce0;border-radius:7px;padding:5px 10px;font:700 17px Consolas,monospace;color:#092b58}.vars small{display:block;font:600 12px "Segoe UI",Arial,sans-serif;color:#51657b}.vars span.chg{background:#e2f4ee;border-color:#087f83}
+.frames{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}.frame{border:2px solid #b7cce0;border-radius:10px;background:#fff;padding:8px 12px}.frame>b{font:700 17px Consolas,monospace;color:#175db0}.frame.top{border-color:#087f83;box-shadow:0 0 0 3px #e2f4ee}.frame .vars{margin-top:6px}.frame .fnote{display:block;font-size:14px;color:#51657b;margin-top:4px}
+.heap{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}.hobj{border:2px dashed #175db0;border-radius:10px;background:#fff;padding:8px 12px}.hobj>b{display:block;font:700 15px Consolas,monospace;color:#175db0}.hobj.gone{opacity:.5;border-color:#9fb3c9}.hobj.shared{border-style:solid;border-color:#087f83;background:#e2f4ee}.hobj .vars{margin-top:6px}.hobj button{margin-top:8px;font:700 14px Consolas,monospace}.emptyrow{font-size:16px;color:#51657b}
+.tiles span.sq{background:#e5eef9;border-color:#175db0}.choicebar button{text-align:left}.trace div{overflow-wrap:anywhere}#q3Plot{max-width:360px;display:block;margin:auto;background:#fff;border:1px solid #cfdeee;border-radius:10px}
+@media(max-width:900px){.stepgrid{grid-template-columns:1fr}}@media(max-width:760px){pre.codelines{font-size:12px}.vars span{font-size:15px}}@media print{pre.codelines{font-size:10px}.vars span{font-size:11px}.hobj button{display:none}}
+</style></head><body><header><div class="brand"><a href="../../" aria-label="Course home"><img src="https://portal.um.edu.my/frontpage-umportal/assets/images/img-logo-UM-new.webp" alt="Universiti Malaya"></a><small>WIX1002 · WEEK 11<br>Lab 08 · JDK 27</small></div><div class="tools"><button class="secondary" id="menuButton">Contents</button><button class="secondary" id="teachButton" aria-pressed="false">Teach mode</button><button class="secondary" id="fullscreenButton">Fullscreen</button><button class="secondary" id="printButton">Print / PDF</button></div></header><div id="screenStatus" role="status"></div><div class="progress"></div><div class="layout"><aside><h3>Week 11 · Lab 8</h3><nav><a href="#s1"><span>00</span>Overview and downloads</a><a href="#q1"><span>01</span>Number: facts about an array</a><a href="#q2"><span>02</span>BankAccount</a><a href="#q3"><span>03</span>WeightCalculator</a><a href="#q4"><span>04</span>Fraction in lowest terms</a><a href="#q5"><span>05</span>Game: a dice race to 100</a><a href="#q6"><span>06</span>Burger stalls and a static total</a><a href="#q7"><span>07</span>Money: notes, coins and rounding</a><a href="#finish"><span>08</span>Run, test, and explain</a></nav></aside><main><section class="lesson" id="s1"><div class="eyebrow">WEEK 11 · LAB 08</div><h2>Class</h2><p class="lead">Seven classes, each with a tester program: overloaded constructors, an array inside an object, input and output methods, accessors and mutators, objects that play against each other, a static total, and methods that combine two objects.</p><p class="facultyname">Faculty Of Computer Science and Information Technology<br><strong>Universiti Malaya</strong></p><p class="instructor">Ts. Dr. Mohamad Hazim Md Hanif</p><div class="resourcebar"><a class="button" href="#q1">Start Question 1</a><a class="secondary" download="L-1002-08.pdf" href="L-1002-08.pdf">Download original Lab 8 PDF</a><a class="secondary" href="../../lectures/week10/">Review Week 10 lecture</a><a class="secondary" href="../../tutorials/week11/">Tutorial 8</a></div><div class="callout">Week 11 uses Lab 8. Lab 8 practises the Week 10 lecture, Classes and Objects. For each question, write the class in its own file (for example <code>BankAccount.java</code>) and the tester in another (<code>BankAccountTester.java</code>), in the same folder.</div><p class="counter" id="completionCount" aria-live="polite">0 / 7 tasks completed</p><p class="storage-note">Notes and completion ticks are saved in this browser when storage is available. They are not submitted or graded. Export your notes before changing devices.</p><div class="resourcebar"><button class="secondary" id="exportNotes">Export my lab notes</button><button class="secondary" id="resetProgress">Clear my notes and progress</button><a class="secondary" id="downloadAll" download="Lab8-JDK27-Models.zip" href="Lab8-JDK27-Models.zip">Download all Java models (ZIP)</a></div><p id="saveStatus" role="status"></p></section>
+
+<section class="lesson" id="q1"><div class="eyebrow">LAB 08 · QUESTION 01</div><h2>Number: facts about an array</h2><p class="lead">Define a class named Number that handles an integer array. The class displays all the items of the array, the even numbers, the prime numbers, the maximum, the minimum, the average and the square numbers. Create a Tester class to test the program.</p><pre><code>Number a = new Number();       // 10 random integers within 0 to 100
+Number b = new Number(5);      // 5 random integers within 0 to 100
+Number c = new Number(4, 50);  // 4 random integers within 0 to 50</code></pre><div class="newvisual"><div class="controls"><div><label for="q1Ctor">Constructor</label><select id="q1Ctor"><option value="0">new Number()</option><option value="1">new Number(5)</option><option value="2">new Number(4, 50)</option></select></div></div><div class="resourcebar"><button class="button" type="button" id="q1Run">Create the object and call display()</button></div><div id="q1Tiles" class="tiles" aria-hidden="true"></div><p class="legend"><span><i style="border-color:#087f83;background:#e2f4ee"></i>even</span><span><i style="border-color:#bb870b;background:#fff1d0"></i>prime</span><span><i style="border-color:#175db0;background:#e5eef9"></i>square</span></p><pre class="console" id="q1Out"></pre></div><details><summary>Model design</summary><div><p>One private <code>int[]</code> holds the numbers. Three overloaded constructors fill it with <code>count</code> random integers from 0 to <code>max</code> through one private helper, <code>fill(count, max)</code>. Static helpers <code>isPrime</code> and <code>isSquare</code> test one number; <code>getMax</code>, <code>getMin</code> and <code>getAverage</code> return values; <code>display</code> prints everything. “Square number” is read as a perfect square (0, 1, 4, 9, 16, …), like the even and prime numbers it is listed with. “Within 0 to 100” includes both ends.</p></div></details><details><summary>Reveal complete JDK 27 classes</summary><div><pre><code>import java.util.Random;
+
+// 1. Handles an array of random integers and displays facts about them.
+// (Inside this folder, Number means this class, not java.lang.Number.)
+public class Number {
+    private static final Random GENERATOR = new Random();
+    private int[] items;
+
+    // 10 random integers from 0 to 100
+    public Number() {
+        fill(10, 100);
+    }
+
+    // count random integers from 0 to 100
+    public Number(int count) {
+        fill(count, 100);
+    }
+
+    // count random integers from 0 to max
+    public Number(int count, int max) {
+        fill(count, max);
+    }
+
+    private void fill(int count, int max) {
+        items = new int[count];
+        for (int i = 0; i &lt; count; i++) {
+            items[i] = GENERATOR.nextInt(max + 1);
+        }
+    }
+
+    public static boolean isPrime(int n) {
+        if (n &lt; 2) {
+            return false;
+        }
+        for (int d = 2; d * d &lt;= n; d++) {
+            if (n % d == 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // A square number is an integer times itself: 0, 1, 4, 9, 16, ...
+    public static boolean isSquare(int n) {
+        int root = (int) Math.round(Math.sqrt(n));
+        return root * root == n;
+    }
+
+    public int getMax() {
+        int max = items[0];
+        for (int value : items) {
+            if (value &gt; max) {
+                max = value;
+            }
+        }
+        return max;
+    }
+
+    public int getMin() {
+        int min = items[0];
+        for (int value : items) {
+            if (value &lt; min) {
+                min = value;
+            }
+        }
+        return min;
+    }
+
+    public double getAverage() {
+        int sum = 0;
+        for (int value : items) {
+            sum += value;
+        }
+        return (double) sum / items.length;
+    }
+
+    // kind: "all", "even", "prime" or "square"
+    private void displayList(String label, String kind) {
+        System.out.print(label);
+        int shown = 0;
+        for (int value : items) {
+            boolean show = kind.equals("all")
+                    || (kind.equals("even") &amp;&amp; value % 2 == 0)
+                    || (kind.equals("prime") &amp;&amp; isPrime(value))
+                    || (kind.equals("square") &amp;&amp; isSquare(value));
+            if (show) {
+                System.out.print(" " + value);
+                shown++;
+            }
+        }
+        System.out.println(shown == 0 ? " (none)" : "");
+    }
+
+    public void display() {
+        displayList("Numbers:", "all");
+        displayList("Even:   ", "even");
+        displayList("Prime:  ", "prime");
+        displayList("Square: ", "square");
+        System.out.println("Maximum: " + getMax());
+        System.out.println("Minimum: " + getMin());
+        System.out.printf("Average: %.2f%n", getAverage());
+    }
+}</code></pre><button class="secondary downloadJava" data-program="Number.java">Download Number.java</button><pre><code>public class NumberTester {
+    public static void main(String[] args) {
+        Number a = new Number();          // 10 random integers from 0 to 100
+        Number b = new Number(5);         // 5 random integers from 0 to 100
+        Number c = new Number(4, 50);     // 4 random integers from 0 to 50
+        System.out.println("--- a ---");
+        a.display();
+        System.out.println("--- b ---");
+        b.display();
+        System.out.println("--- c ---");
+        c.display();
+    }
+}</code></pre><button class="secondary downloadJava" data-program="NumberTester.java">Download NumberTester.java</button><p class="note">Inside its own folder, the class <code>Number</code> hides <code>java.lang.Number</code>. That is legal; in larger programs, choose a name that does not clash with a Java class.</p></div></details><label for="notes1">Your code, predicted results, and test notes</label><textarea id="notes1" data-save="notes1" rows="5" placeholder="Write your plan, code attempt, or evidence from running the Java program."></textarea><label class="complete"><input type="checkbox" class="done" data-save="done1"> I ran my program, checked its result, and can explain it</label></section>
+
+<section class="lesson" id="q2"><div class="eyebrow">LAB 08 · QUESTION 02</div><h2>BankAccount</h2><p class="lead">Define a class named BankAccount. The class allows the customer to open a savings account with their name, IC or passport number and a deposit amount. The class has deposit and withdraw methods, and can display the current balance. Create a Tester class to test the program.</p><div class="newvisual"><div class="controls"><div style="flex:1 1 200px"><label for="q2Name">name</label><input type="text" id="q2Name" value="Nur Aina" maxlength="24" autocomplete="off"></div><div style="flex:1 1 200px"><label for="q2Id">IC or passport number</label><input type="text" id="q2Id" value="040506-14-1234" maxlength="20" autocomplete="off"></div><div><label for="q2Open">first deposit</label><input type="number" id="q2Open" value="500" step="0.01"></div></div><div class="resourcebar"><button class="button" type="button" id="q2New">Open the account</button></div><div class="controls"><div><label for="q2Amt">amount</label><input type="number" id="q2Amt" value="250.50" step="0.01"></div></div><div class="resourcebar"><button class="secondary" type="button" id="q2Dep">deposit(amount)</button><button class="secondary" type="button" id="q2Wd">withdraw(amount)</button><button class="secondary" type="button" id="q2Show">displayBalance()</button></div><pre class="console" id="q2Out"></pre></div><details><summary>Reveal complete JDK 27 classes</summary><div><pre><code>// 2. A savings account opened with a name, an IC or passport number, and a first deposit.
+public class BankAccount {
+    private String name;
+    private String idNumber;     // IC or passport number
+    private double balance;
+
+    public BankAccount(String name, String idNumber, double deposit) {
+        this.name = name;
+        this.idNumber = idNumber;
+        balance = deposit &gt; 0 ? deposit : 0;
+    }
+
+    public void deposit(double amount) {
+        if (amount &lt;= 0) {
+            System.out.println("A deposit must be more than RM 0.00.");
+        } else {
+            balance += amount;
+            System.out.printf("Deposited RM %.2f%n", amount);
+        }
+    }
+
+    public void withdraw(double amount) {
+        if (amount &lt;= 0) {
+            System.out.println("A withdrawal must be more than RM 0.00.");
+        } else if (amount &gt; balance) {
+            System.out.printf("Cannot withdraw RM %.2f: the balance is only RM %.2f%n", amount, balance);
+        } else {
+            balance -= amount;
+            System.out.printf("Withdrew RM %.2f%n", amount);
+        }
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public void displayBalance() {
+        System.out.printf("%s (%s): current balance RM %.2f%n", name, idNumber, balance);
+    }
+}</code></pre><button class="secondary downloadJava" data-program="BankAccount.java">Download BankAccount.java</button><pre><code>public class BankAccountTester {
+    public static void main(String[] args) {
+        BankAccount acc = new BankAccount("Nur Aina", "040506-14-1234", 500);
+        acc.displayBalance();
+        acc.deposit(250.50);
+        acc.withdraw(1000);
+        acc.withdraw(120);
+        acc.deposit(-5);
+        acc.displayBalance();
+    }
+}</code></pre><button class="secondary downloadJava" data-program="BankAccountTester.java">Download BankAccountTester.java</button><h3>Output of BankAccountTester</h3><pre class="console">Nur Aina (040506-14-1234): current balance RM 500.00
+Deposited RM 250.50
+Cannot withdraw RM 1000.00: the balance is only RM 750.50
+Withdrew RM 120.00
+A deposit must be more than RM 0.00.
+Nur Aina (040506-14-1234): current balance RM 630.50</pre><p>The balance is private and changes only through <code>deposit</code> and <code>withdraw</code>, which refuse amounts of 0 or less and withdrawals above the balance. An IC number is a String: it has dashes and leading zeros.</p></div></details><label for="notes2">Your code, predicted results, and test notes</label><textarea id="notes2" data-save="notes2" rows="5" placeholder="Write your plan, code attempt, or evidence from running the Java program."></textarea><label class="complete"><input type="checkbox" class="done" data-save="done2"> I ran my program, checked its result, and can explain it</label></section>
+
+<section class="lesson" id="q3"><div class="eyebrow">LAB 08 · QUESTION 03</div><h2>WeightCalculator</h2><p class="lead">Define a class named WeightCalculator. The class has an input method that accepts the user's age and height, and a method that calculates the recommended weight with the formula recommended weight = (height − 100 + age / 10) × 0.9. The class displays the user's age, height and recommended weight. Create a Tester class to test the program.</p><div class="newvisual"><div class="controls"><div><label for="q3Age">age</label><input type="number" id="q3Age" value="25" step="1"></div><div><label for="q3H">height (cm)</label><input type="number" id="q3H" value="170" step="0.5"></div></div><pre class="console" id="q3Out"></pre><output id="q3Say" class="say" aria-live="polite"></output></div><details><summary>Reveal complete JDK 27 classes</summary><div><pre><code>import java.util.Scanner;
+
+// 3. Recommended weight = (height - 100 + age / 10) * 0.9, with height in cm.
+public class WeightCalculator {
+    private int age;
+    private double height;    // in centimetres
+
+    public void input() {
+        Scanner keyboard = new Scanner(System.in);
+        System.out.print("Age: ");
+        age = keyboard.nextInt();
+        System.out.print("Height (cm): ");
+        height = keyboard.nextDouble();
+    }
+
+    // age / 10.0 keeps the fraction; age / 10 with two ints would drop it.
+    public double recommendedWeight() {
+        return (height - 100 + age / 10.0) * 0.9;
+    }
+
+    public void display() {
+        System.out.println("Age: " + age);
+        System.out.println("Height: " + height + " cm");
+        System.out.printf("Recommended weight: %.2f kg%n", recommendedWeight());
+    }
+}</code></pre><button class="secondary downloadJava" data-program="WeightCalculator.java">Download WeightCalculator.java</button><pre><code>public class WeightCalculatorTester {
+    public static void main(String[] args) {
+        WeightCalculator calc = new WeightCalculator();
+        calc.input();
+        calc.display();
+    }
+}</code></pre><button class="secondary downloadJava" data-program="WeightCalculatorTester.java">Download WeightCalculatorTester.java</button><p>Height is in centimetres (the formula subtracts 100). With an <code>int</code> age, <code>age / 10</code> in Java is integer division: age 25 would add 2, not 2.5. The model writes <code>age / 10.0</code> so the fraction is kept, as in the written formula.</p></div></details><label for="notes3">Your code, predicted results, and test notes</label><textarea id="notes3" data-save="notes3" rows="5" placeholder="Write your plan, code attempt, or evidence from running the Java program."></textarea><label class="complete"><input type="checkbox" class="done" data-save="done3"> I ran my program, checked its result, and can explain it</label></section>
+
+<section class="lesson" id="q4"><div class="eyebrow">LAB 08 · QUESTION 04</div><h2>Fraction in lowest terms</h2><p class="lead">Define a class Fraction. The class has an input method that accepts the numerator and the denominator from the user. Use the mutator methods to set the numerator and denominator and the accessor methods to get their values. The class also has a method to display the fraction reduced to lowest terms (find the greatest common divisor of the numerator and denominator). Create a Tester class to test the program.</p><div class="newvisual"><div class="controls"><div><label for="q4N">numerator</label><input type="number" id="q4N" value="12" step="1"></div><div><label for="q4D">denominator</label><input type="number" id="q4D" value="-18" step="1"></div></div><div id="q4Trace" class="trace" aria-live="polite"></div><pre class="console" id="q4Out"></pre></div><details><summary>Reveal complete JDK 27 classes</summary><div><pre><code>import java.util.Scanner;
+
+// 4. A fraction that can be shown in lowest terms.
+public class Fraction {
+    private int numerator;
+    private int denominator = 1;
+
+    public void input() {
+        Scanner keyboard = new Scanner(System.in);
+        System.out.print("Numerator: ");
+        setNumerator(keyboard.nextInt());
+        System.out.print("Denominator: ");
+        int d = keyboard.nextInt();
+        while (d == 0) {
+            System.out.print("The denominator cannot be 0. Enter it again: ");
+            d = keyboard.nextInt();
+        }
+        setDenominator(d);
+    }
+
+    public void setNumerator(int numerator) {
+        this.numerator = numerator;
+    }
+
+    // Refuses 0, which would make the fraction undefined.
+    public void setDenominator(int denominator) {
+        if (denominator != 0) {
+            this.denominator = denominator;
+        }
+    }
+
+    public int getNumerator() {
+        return numerator;
+    }
+
+    public int getDenominator() {
+        return denominator;
+    }
+
+    // Euclid's algorithm (Lab 6): the greatest common divisor of a and b.
+    private static int gcd(int a, int b) {
+        a = Math.abs(a);
+        b = Math.abs(b);
+        while (b != 0) {
+            int remainder = a % b;
+            a = b;
+            b = remainder;
+        }
+        return a;
+    }
+
+    public void displayReduced() {
+        int g = gcd(getNumerator(), getDenominator());
+        int n = getNumerator() / g;
+        int d = getDenominator() / g;
+        if (d &lt; 0) {                 // keep the sign in the numerator
+            n = -n;
+            d = -d;
+        }
+        System.out.println(getNumerator() + "/" + getDenominator() + " in lowest terms: " + n + "/" + d);
+    }
+}</code></pre><button class="secondary downloadJava" data-program="Fraction.java">Download Fraction.java</button><pre><code>public class FractionTester {
+    public static void main(String[] args) {
+        Fraction f = new Fraction();
+        f.input();
+        f.displayReduced();
+    }
+}</code></pre><button class="secondary downloadJava" data-program="FractionTester.java">Download FractionTester.java</button><p>The GCD is Euclid's algorithm from Lab 6, as a private static helper. The input method keeps asking until the denominator is not 0, and <code>setDenominator</code> refuses 0 as well. A negative denominator moves its sign to the numerator: 12/−18 becomes −2/3.</p></div></details><label for="notes4">Your code, predicted results, and test notes</label><textarea id="notes4" data-save="notes4" rows="5" placeholder="Write your plan, code attempt, or evidence from running the Java program."></textarea><label class="complete"><input type="checkbox" class="done" data-save="done4"> I ran my program, checked its result, and can explain it</label></section>
+
+<section class="lesson" id="q5"><div class="eyebrow">LAB 08 · QUESTION 05</div><h2>Game: a dice race to 100</h2><p class="lead">Define a class Game. The class has a constructor that accepts the player's name, and a method move that rolls the dice. Create a Tester class to test the program with two players; the player that reaches 100 or more wins the game.</p><div class="newvisual"><div class="controls"><div style="flex:1 1 160px"><label for="q5P1">player 1</label><input type="text" id="q5P1" value="Aina" maxlength="12" autocomplete="off"></div><div style="flex:1 1 160px"><label for="q5P2">player 2</label><input type="text" id="q5P2" value="Ben" maxlength="12" autocomplete="off"></div></div><div class="resourcebar"><button class="button" type="button" id="q5Play">Play a game</button></div><div id="q5Bars"></div><pre class="console" id="q5Out"></pre></div><details><summary>Reveal complete JDK 27 classes</summary><div><pre><code>import java.util.Random;
+
+// 5. One player in a race to 100: each move rolls a dice and moves forward.
+public class Game {
+    private static final Random DICE = new Random();
+    private String name;
+    private int position = 0;
+
+    public Game(String name) {
+        this.name = name;
+    }
+
+    // Rolls the dice (1 to 6), moves the player, and returns the roll.
+    public int move() {
+        int roll = DICE.nextInt(6) + 1;
+        position += roll;
+        return roll;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getPosition() {
+        return position;
+    }
+
+    public boolean hasWon() {
+        return position &gt;= 100;
+    }
+}</code></pre><button class="secondary downloadJava" data-program="Game.java">Download Game.java</button><pre><code>public class GameTester {
+    public static void main(String[] args) {
+        Game[] players = {new Game("Aina"), new Game("Ben")};
+        Game winner = null;
+        int round = 0;
+        while (winner == null) {
+            round++;
+            System.out.print("Round " + round + ":");
+            for (int i = 0; i &lt; players.length &amp;&amp; winner == null; i++) {
+                Game p = players[i];
+                int roll = p.move();
+                System.out.print("  " + p.getName() + " rolls " + roll + " -&gt; " + p.getPosition());
+                if (p.hasWon()) {
+                    winner = p;
+                }
+            }
+            System.out.println();
+        }
+        System.out.println(winner.getName() + " reaches " + winner.getPosition() + " and wins!");
+    }
+}</code></pre><button class="secondary downloadJava" data-program="GameTester.java">Download GameTester.java</button><p>Each Game object is one player: its own name and position. One shared <code>Random</code> (static) rolls for everyone. The tester takes turns in a loop and stops the moment a player reaches 100, so the second player does not roll in the winning round.</p></div></details><label for="notes5">Your code, predicted results, and test notes</label><textarea id="notes5" data-save="notes5" rows="5" placeholder="Write your plan, code attempt, or evidence from running the Java program."></textarea><label class="complete"><input type="checkbox" class="done" data-save="done5"> I ran my program, checked its result, and can explain it</label></section>
+
+<section class="lesson" id="q6"><div class="eyebrow">LAB 08 · QUESTION 06</div><h2>Burger stalls and a static total</h2><p class="lead">You operate several burger stalls throughout town. Each stall has an ID and the number of burgers sold for the day. The class has a constructor to initialise the instance variables and a sold method that increases the number of burgers sold by the parameter value. The class also has a variable and a method that track the total number of burgers sold in all stalls. Display the burgers sold by each stall and the total for all stalls.</p><div class="newvisual"><div class="controls"><div><label for="q6N">burgers</label><input type="number" id="q6N" value="5" step="1" min="1"></div></div><div id="q6Stalls" class="heap"></div><div class="resourcebar"><button class="secondary" type="button" id="q6Show">Display all</button><button class="secondary" type="button" id="q6Reset">Start a new day</button></div><pre class="console" id="q6Out"></pre></div><details><summary>Reveal complete JDK 27 classes</summary><div><pre><code>// 6. A burger stall: its own ID and sales, plus the total for all stalls.
+public class BurgerStall {
+    private static int totalSold = 0;     // shared by all stalls
+    private String id;
+    private int burgersSold;              // this stall's sales for the day
+
+    public BurgerStall(String id) {
+        this.id = id;
+        burgersSold = 0;
+    }
+
+    // Records a sale of the given number of burgers.
+    public void sold(int burgers) {
+        if (burgers &gt; 0) {
+            burgersSold += burgers;
+            totalSold += burgers;
+        }
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public int getBurgersSold() {
+        return burgersSold;
+    }
+
+    public static int getTotalSold() {
+        return totalSold;
+    }
+
+    public void display() {
+        System.out.println("Stall " + id + ": " + burgersSold + " burgers");
+    }
+}</code></pre><button class="secondary downloadJava" data-program="BurgerStall.java">Download BurgerStall.java</button><pre><code>public class BurgerStallTester {
+    public static void main(String[] args) {
+        BurgerStall s1 = new BurgerStall("B01");
+        BurgerStall s2 = new BurgerStall("B02");
+        BurgerStall s3 = new BurgerStall("B03");
+        s1.sold(12);
+        s2.sold(7);
+        s1.sold(5);
+        s3.sold(20);
+        s2.sold(3);
+        s1.display();
+        s2.display();
+        s3.display();
+        System.out.println("All stalls: " + BurgerStall.getTotalSold() + " burgers");
+    }
+}</code></pre><button class="secondary downloadJava" data-program="BurgerStallTester.java">Download BurgerStallTester.java</button><h3>Output of BurgerStallTester</h3><pre class="console">Stall B01: 17 burgers
+Stall B02: 10 burgers
+Stall B03: 20 burgers
+All stalls: 47 burgers</pre><p>Each stall's <code>burgersSold</code> is an instance variable; <code>totalSold</code> is static, one copy for all stalls, and <code>sold</code> updates both. The method is named <code>sold</code>, as the worksheet asks, so the instance variable needs a different name.</p></div></details><label for="notes6">Your code, predicted results, and test notes</label><textarea id="notes6" data-save="notes6" rows="5" placeholder="Write your plan, code attempt, or evidence from running the Java program."></textarea><label class="complete"><input type="checkbox" class="done" data-save="done6"> I ran my program, checked its result, and can explain it</label></section>
+
+<section class="lesson" id="q7"><div class="eyebrow">LAB 08 · QUESTION 07</div><h2>Money: notes, coins and rounding</h2><p class="lead">Define a class money. The class calculates the number of notes and coins for a given amount of money. The notes are RM100, RM50, RM10, RM5 and RM1; the coins are 50 sen, 20 sen, 10 sen and 5 sen. The class rounds the amount according to the table below, and also has addition and subtraction methods that add or subtract two objects.</p><div class="tablewrap"><table class="mini"><thead><tr><th>Before rounding</th><th>After rounding</th></tr></thead><tbody><tr><td>10.11, 10.12</td><td>10.10</td></tr><tr><td>10.13, 10.14, 10.16, 10.17</td><td>10.15</td></tr><tr><td>10.18, 10.19</td><td>10.20</td></tr></tbody></table></div><div class="newvisual"><div class="controls"><div><label for="q7A">amount a (RM)</label><input type="text" id="q7A" value="188.88" maxlength="10" autocomplete="off"></div><div><label for="q7B">amount b (RM)</label><input type="text" id="q7B" value="57.32" maxlength="10" autocomplete="off"></div></div><div class="tablewrap"><table class="mini"><thead><tr><th>Object</th><th>Rounded</th><th>Notes and coins</th></tr></thead><tbody id="q7Rows"></tbody></table></div><pre class="console" id="q7Out"></pre><output id="q7Say" class="say" aria-live="polite"></output></div><details><summary>Reveal complete JDK 27 classes</summary><div><pre><code>// 7. An amount of money, rounded to the nearest 5 sen, with its notes and coins.
+// (The worksheet names the class money; Java class names start with a capital.)
+public class Money {
+    private static final int[] VALUES = {10000, 5000, 1000, 500, 100, 50, 20, 10, 5};
+    private static final String[] NAMES = {"RM100", "RM50", "RM10", "RM5", "RM1",
+                                           "50 sen", "20 sen", "10 sen", "5 sen"};
+    private int sen;   // the rounded amount, in sen (cents)
+
+    // Precondition: amount &gt;= 0.
+    public Money(double amount) {
+        sen = round((int) Math.round(amount * 100));
+    }
+
+    // Rounds by the last digit: 1, 2 -&gt; 0; 3 to 7 -&gt; 5; 8, 9 -&gt; 10.
+    private static int round(int s) {
+        int last = s % 10;
+        int base = s - last;
+        if (last &lt;= 2) {
+            return base;
+        } else if (last &lt;= 7) {
+            return base + 5;
+        } else {
+            return base + 10;
+        }
+    }
+
+    public double getAmount() {
+        return sen / 100.0;
+    }
+
+    public Money add(Money other) {
+        return new Money((sen + other.sen) / 100.0);
+    }
+
+    // Precondition: this amount is at least other's amount.
+    public Money subtract(Money other) {
+        return new Money((sen - other.sen) / 100.0);
+    }
+
+    public void display() {
+        System.out.printf("RM %.2f:", getAmount());
+        int left = sen;
+        for (int i = 0; i &lt; VALUES.length; i++) {
+            int count = left / VALUES[i];
+            left %= VALUES[i];
+            if (count &gt; 0) {
+                System.out.print("  " + NAMES[i] + " x " + count);
+            }
+        }
+        System.out.println();
+    }
+}</code></pre><button class="secondary downloadJava" data-program="Money.java">Download Money.java</button><pre><code>public class MoneyTester {
+    public static void main(String[] args) {
+        double[] tests = {10.11, 10.12, 10.13, 10.14, 10.15, 10.16, 10.17, 10.18, 10.19};
+        for (double t : tests) {
+            System.out.printf("%.2f -&gt; %.2f%n", t, new Money(t).getAmount());
+        }
+        Money a = new Money(188.88);
+        Money b = new Money(57.32);
+        a.display();
+        b.display();
+        a.add(b).display();
+        a.subtract(b).display();
+    }
+}</code></pre><button class="secondary downloadJava" data-program="MoneyTester.java">Download MoneyTester.java</button><h3>Output of MoneyTester</h3><pre class="console">10.11 -> 10.10
+10.12 -> 10.10
+10.13 -> 10.15
+10.14 -> 10.15
+10.15 -> 10.15
+10.16 -> 10.15
+10.17 -> 10.15
+10.18 -> 10.20
+10.19 -> 10.20
+RM 188.90:  RM100 x 1  RM50 x 1  RM10 x 3  RM5 x 1  RM1 x 3  50 sen x 1  20 sen x 2
+RM 57.30:  RM50 x 1  RM5 x 1  RM1 x 2  20 sen x 1  10 sen x 1
+RM 246.20:  RM100 x 2  RM10 x 4  RM5 x 1  RM1 x 1  20 sen x 1
+RM 131.60:  RM100 x 1  RM10 x 3  RM1 x 1  50 sen x 1  10 sen x 1</pre><p>The model stores the amount as a whole number of sen, so no floating-point error creeps into the counts: <code>10.13 * 100</code> is 1013.0000000000001 as a double, and <code>Math.round</code> turns it into exactly 1013 before anything else. The table's rule is applied to the last digit of the sen: 1 or 2 rounds down to 0, 3 to 7 become 5, and 8 or 9 round up to the next 10. The class is named <code>Money</code>, because Java class names start with a capital letter. <code>add</code> and <code>subtract</code> return a new Money object; the model expects <code>subtract</code>'s first amount to be the larger.</p></div></details><label for="notes7">Your code, predicted results, and test notes</label><textarea id="notes7" data-save="notes7" rows="5" placeholder="Write your plan, code attempt, or evidence from running the Java program."></textarea><label class="complete"><input type="checkbox" class="done" data-save="done7"> I ran my program, checked its result, and can explain it</label></section>
+
+<section class="lesson" id="finish"><div class="eyebrow">LAB 08 · COMPLETION</div><h2>Run, test, and explain</h2><ol><li>Download <a href="Lab8-JDK27-Models.zip" download="Lab8-JDK27-Models.zip">Lab8-JDK27-Models.zip</a> and unzip it: it holds the 14 classes (7 classes and their testers) and a README, in one folder.</li><li>Confirm java --version and javac --version both report JDK 27.</li><li>Compile everything, then run each tester:</li></ol><pre><code>javac --release 27 *.java
+java NumberTester
+java BankAccountTester
+java WeightCalculatorTester
+java FractionTester
+java GameTester
+java BurgerStallTester
+java MoneyTester</code></pre><p>The models keep instance variables private, use constructors, accessors and mutators where the worksheet asks for them, use static members only for shared data (the dice and the burger total), and need no preview features or external libraries.</p><div class="callout">Browser activities use JavaScript to demonstrate the classes. They do not compile your Java code. Browser random draws are independent of Java's Random.</div><h3>Show your tutor</h3><p>Show all seven programs, with these tests: Question 1 with all three constructors, and a list with no primes (it prints “(none)”); Question 2 refuses a withdrawal above the balance and a deposit of 0; Question 3 gives 65.25 kg for age 25 and height 170 cm; Question 4 reduces 12/18 to 2/3, 12/−18 to −2/3 and 0/5 to 0/1; Question 5 ends as soon as one player reaches 100; Question 6's total equals the sum of the stalls; Question 7 rounds every value in the worksheet's table correctly, and adds and subtracts two objects.</p><h3>Optional AI review</h3><p>If AI use is allowed, ask it to review a Money class that stores the amount as a <code>double</code> and counts coins with <code>%</code> on doubles, or a BurgerStall whose total is an instance variable. Predict which output goes wrong before reading the AI answer, then explain it.</p><h3>Source and references</h3><ul><li>Original source: L-1002-08.pdf, Lab 8: Class. All seven tasks are covered. The worksheet says “class money” and “withdraws method”; the models use <code>Money</code> and <code>withdraw</code>.</li><li><a href="../../lectures/week10/">Week 10 lecture: Classes and Objects &amp; Vibe Coding</a></li><li><a href="https://docs.oracle.com/javase/tutorial/java/javaOO/classes.html">The Java Tutorials: classes</a></li><li><a href="https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html">The Java Tutorials: understanding class members (static)</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/Random.html">JDK 27 Random API</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/Scanner.html">JDK 27 Scanner API</a></li></ul><p class="source-note">Behaviour the worksheet does not specify (what “square number” means, invalid deposits and withdrawals, a zero denominator, the order of play in the game, and subtracting a larger amount of money) is stated in each model.</p></section></main></div><div class="bottomnav"><button class="secondary" id="prev">← Previous</button><span id="pageCount"></span><button class="button" id="next">Next →</button></div><footer>WIX1002 · Week 11 · Lab 8 · JDK 27 · Universiti Malaya</footer><script>
+
+const lessons=[...document.querySelectorAll('.lesson')],links=[...document.querySelectorAll('nav a')];let current=0,teach=false;
+function go(n){current=Math.max(0,Math.min(lessons.length-1,n));lessons.forEach((s,i)=>s.classList.toggle('current',i===current));links.forEach((a,i)=>a.classList.toggle('active',i===current));document.querySelector('#pageCount').textContent=`${current+1} / ${lessons.length}`;document.querySelector('#prev').disabled=current===0;document.querySelector('#next').disabled=current===lessons.length-1;document.querySelector('.progress').style.width=`${(current+1)/lessons.length*100}%`;if(teach){history.replaceState(null,'','#'+lessons[current].id);window.scrollTo(0,0);}}
+links.forEach((a,i)=>a.addEventListener('click',e=>{document.body.classList.remove('menu-open');if(teach){e.preventDefault();go(i);}}));
+document.querySelector('#teachButton').onclick=()=>{teach=!teach;document.body.classList.toggle('teach',teach);document.querySelector('#teachButton').textContent=teach?'Reading mode':'Teach mode';document.querySelector('#teachButton').setAttribute('aria-pressed',String(teach));go(current);if(!teach)lessons[current].scrollIntoView();};
+document.querySelector('#menuButton').onclick=()=>document.body.classList.toggle('menu-open');
+document.querySelector('#prev').onclick=()=>go(current-1);document.querySelector('#next').onclick=()=>go(current+1);
+document.querySelector('a.button[href="#q1"]').onclick=e=>{if(teach){e.preventDefault();go(1);}};
+document.addEventListener('keydown',e=>{if(!teach||/INPUT|TEXTAREA|SELECT|SUMMARY|BUTTON/.test(e.target.tagName))return;if(e.key==='ArrowRight'){e.preventDefault();go(current+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(current-1);}});
+const observer=new IntersectionObserver(entries=>{if(teach)return;const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);if(visible.length)go(lessons.indexOf(visible[0].target));},{rootMargin:'-140px 0px -40% 0px',threshold:[0,.1,.3]});lessons.forEach(s=>observer.observe(s));go(Math.max(0,lessons.findIndex(s=>'#'+s.id===location.hash)));
+document.querySelector('#fullscreenButton').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){document.querySelector('#screenStatus').textContent='Fullscreen is unavailable in this viewer. Open this page in a browser tab.';}};
+document.addEventListener('fullscreenchange',()=>document.querySelector('#fullscreenButton').textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen');
+document.querySelector('#printButton').onclick=()=>{const ds=[...document.querySelectorAll('details')],states=ds.map(d=>d.open);ds.forEach(d=>d.open=true);window.print();ds.forEach((d,i)=>d.open=states[i]);};
+const stored=[...document.querySelectorAll('[data-save]')],storageKey='wix1002-week11-lab8-v1';
+function updateProgress(){document.querySelector('#completionCount').textContent=[...document.querySelectorAll('.done')].filter(e=>e.checked).length+' / 7 tasks completed';}
+function snapshot(){return Object.fromEntries(stored.map(e=>[e.dataset.save,e.type==='checkbox'?e.checked:e.value]));}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(snapshot()));}catch(e){document.querySelector('#saveStatus').textContent='Browser storage is unavailable. Export your notes before leaving.';}updateProgress();}
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');stored.forEach(e=>{if(Object.hasOwn(saved,e.dataset.save)){if(e.type==='checkbox')e.checked=saved[e.dataset.save]===true;else if(typeof saved[e.dataset.save]==='string')e.value=saved[e.dataset.save];}});}catch(e){document.querySelector('#saveStatus').textContent='Saved notes could not be restored. You can still use and export this page.';}
+stored.forEach(e=>e.addEventListener(e.type==='checkbox'?'change':'input',persist));updateProgress();
+function download(text,name,type='text/plain'){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+document.querySelector('#exportNotes').onclick=()=>download('WIX1002 · Week 11 · Lab 8\n\n'+stored.filter(e=>e.tagName==='TEXTAREA').map(e=>e.dataset.save+'\n'+e.value).join('\n\n')+'\n\nCompleted: '+[...document.querySelectorAll('.done')].filter(e=>e.checked).length+'/7\n','Lab8-MyNotes.txt');
+document.querySelector('#resetProgress').onclick=()=>{if(!confirm('Clear your saved notes and completion ticks for Lab 8?'))return;stored.forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value='';});persist();document.querySelectorAll('.feedback').forEach(e=>e.textContent='');};
+
+function numberValue(id){const e=document.getElementById(id);if(e.value.trim()==='')return null;const v=Number(e.value);return Number.isFinite(v)?v:null;}
+function intValue(id){const v=numberValue(id);return v!==null&&Number.isInteger(v)&&v>=-2147483648&&v<=2147483647?v:null;}
+function setTrace(id,rows){document.getElementById(id).replaceChildren(...rows.map(r=>{const [t,c]=Array.isArray(r)?r:[r,''];const d=document.createElement('div');d.textContent=t;if(c)d.className=c;return d;}));}
+function tileRow(id,items){document.getElementById(id).replaceChildren(...items.map(([v,label,cls])=>{const s=document.createElement('span');s.textContent=v;if(label){const sm=document.createElement('small');sm.textContent=label;s.appendChild(sm);}if(cls)s.className=cls;return s;}));}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+const rnd=n=>Math.floor(Math.random()*n);
+const $=id=>document.getElementById(id);
+function rowsOf(id,rows){$(id).replaceChildren(...rows.map(r=>{const tr=document.createElement('tr');if(r.cls)tr.className=r.cls;(r.cells||r).forEach(c=>{const td=document.createElement('td');td.textContent=c;tr.appendChild(td);});return tr;}));}
+
+// ---- shared file-view helpers (Week 10 tutorial and lab)
+const byId=id=>document.getElementById(id);
+function mk(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+const hex2=b=>b.toString(16).toUpperCase().padStart(2,'0');
+const hexStr=a=>a.map(hex2).join(' ');
+const utf8=new TextEncoder();
+function intBytes(n){const v=new DataView(new ArrayBuffer(4));v.setInt32(0,n);return [...new Uint8Array(v.buffer)];}
+function charBytes(c){const u=c.charCodeAt(0);return [u>>8,u&255];}
+function utfBytes(s){const out=[];for(const ch of s.split('')){const u=ch.charCodeAt(0);if(u>=1&&u<=0x7f)out.push(u);else if(u<=0x7ff)out.push(0xc0|u>>6,0x80|u&63);else out.push(0xe0|u>>12,0x80|(u>>6)&63,0x80|u&63);}return out;}
+function writeUTFBytes(s){const b=utfBytes(s);return [b.length>>8,b.length&255,...b];}
+// ObjectOutputStream: a 4-byte header, then block-data markers (77 n for up to 255 bytes, 7A + 4-byte length up to 1024).
+function oosGroups(n){const g=[{bytes:[0xAC,0xED,0x00,0x05],label:'stream header',cls:'hdr'}];if(n>0)g.push({bytes:n<=255?[0x77,n]:[0x7A,0,0,n>>8,n&255],label:`block marker: ${n} bytes of data`,cls:'blk'});return g;}
+const oosSize=n=>4+(n===0?0:n<=255?2:5)+n;
+function hexGroups(id,groups){byId(id).replaceChildren(...groups.map(g=>{const d=mk('div',undefined,'grp'+(g.cls?' '+g.cls:''));d.append(mk('code',g.bytes.length?hexStr(g.bytes):'(none)'),mk('small',g.label));return d;}));}
+// A text file with visible line breaks (↵). hit = [start, end) to highlight.
+function renderFile(id,text,hit,emptyMsg){const box=byId(id);box.replaceChildren();box.classList.toggle('empty',text==='');if(text===''){box.append(mk('span',emptyMsg||'(empty file: 0 bytes)'));return;}let buf='',bc='';const flush=()=>{if(buf){box.append(bc?mk('span',buf,bc):document.createTextNode(buf));buf='';}};for(let i=0;i<text.length;i++){const c=text[i],k=hit&&i>=hit[0]&&i<hit[1]?'hit':'';if(c==='\n'){flush();box.append(mk('span','↵','nl'+(k?' '+k:'')),document.createTextNode('\n'));bc='';continue;}if(k!==bc){flush();bc=k;}buf+=c;}flush();}
+// String.format("%.<d>f", x): Java rounds the shortest decimal form of the double HALF_UP.
+function javaFixed(x,d){if(Number.isNaN(x))return 'NaN';if(!Number.isFinite(x))return x>0?'Infinity':'-Infinity';const neg=x<0||Object.is(x,-0);let [m,e]=Math.abs(x).toExponential().split('e');let digits=m.replace('.',''),point=Number(e)+1;if(point<=0){digits='0'.repeat(1-point)+digits;point=1;}const need=point+d;digits=digits.padEnd(need+1,'0');const arr=digits.slice(0,need).split('').map(Number);if(digits[need]>='5'){let i=arr.length-1;while(i>=0&&arr[i]===9){arr[i]=0;i--;}if(i<0){arr.unshift(1);point++;}else arr[i]++;}const s=arr.join(''),ip=s.slice(0,point).replace(/^0+(?=\d)/,''),fp=s.slice(point);return (neg?'-':'')+ip+(d>0?'.'+fp:'');}
+const padR=(s,w)=>s+' '.repeat(Math.max(0,w-s.length)),padL=(s,w)=>' '.repeat(Math.max(0,w-s.length))+s;
+const randInt=n=>Math.floor(Math.random()*n);
+// A small choice quiz: buttons in #id, feedback in the next .feedback element.
+function choiceQuiz(id,options,answer,why,hint){const box=byId(id),fb=box.nextElementSibling;options.forEach((o,j)=>{const b=mk('button',o,'secondary');b.type='button';b.addEventListener('click',()=>{box.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');const ok=j===answer;fb.className='feedback '+(ok?'correct':'incorrect');fb.textContent=ok?'Correct. '+why:'Not quite. '+hint;});box.appendChild(b);});}
+function fillRows(id,rows){byId(id).replaceChildren(...rows.map(r=>{const tr=document.createElement('tr');r.forEach(c=>{const td=document.createElement('td');if(c instanceof Node)td.appendChild(c);else td.textContent=c;tr.appendChild(td);});return tr;}));}
+const programs={"Number.java": "import java.util.Random;\n\n// 1. Handles an array of random integers and displays facts about them.\n// (Inside this folder, Number means this class, not java.lang.Number.)\npublic class Number {\n    private static final Random GENERATOR = new Random();\n    private int[] items;\n\n    // 10 random integers from 0 to 100\n    public Number() {\n        fill(10, 100);\n    }\n\n    // count random integers from 0 to 100\n    public Number(int count) {\n        fill(count, 100);\n    }\n\n    // count random integers from 0 to max\n    public Number(int count, int max) {\n        fill(count, max);\n    }\n\n    private void fill(int count, int max) {\n        items = new int[count];\n        for (int i = 0; i < count; i++) {\n            items[i] = GENERATOR.nextInt(max + 1);\n        }\n    }\n\n    public static boolean isPrime(int n) {\n        if (n < 2) {\n            return false;\n        }\n        for (int d = 2; d * d <= n; d++) {\n            if (n % d == 0) {\n                return false;\n            }\n        }\n        return true;\n    }\n\n    // A square number is an integer times itself: 0, 1, 4, 9, 16, ...\n    public static boolean isSquare(int n) {\n        int root = (int) Math.round(Math.sqrt(n));\n        return root * root == n;\n    }\n\n    public int getMax() {\n        int max = items[0];\n        for (int value : items) {\n            if (value > max) {\n                max = value;\n            }\n        }\n        return max;\n    }\n\n    public int getMin() {\n        int min = items[0];\n        for (int value : items) {\n            if (value < min) {\n                min = value;\n            }\n        }\n        return min;\n    }\n\n    public double getAverage() {\n        int sum = 0;\n        for (int value : items) {\n            sum += value;\n        }\n        return (double) sum / items.length;\n    }\n\n    // kind: \"all\", \"even\", \"prime\" or \"square\"\n    private void displayList(String label, String kind) {\n        System.out.print(label);\n        int shown = 0;\n        for (int value : items) {\n            boolean show = kind.equals(\"all\")\n                    || (kind.equals(\"even\") && value % 2 == 0)\n                    || (kind.equals(\"prime\") && isPrime(value))\n                    || (kind.equals(\"square\") && isSquare(value));\n            if (show) {\n                System.out.print(\" \" + value);\n                shown++;\n            }\n        }\n        System.out.println(shown == 0 ? \" (none)\" : \"\");\n    }\n\n    public void display() {\n        displayList(\"Numbers:\", \"all\");\n        displayList(\"Even:   \", \"even\");\n        displayList(\"Prime:  \", \"prime\");\n        displayList(\"Square: \", \"square\");\n        System.out.println(\"Maximum: \" + getMax());\n        System.out.println(\"Minimum: \" + getMin());\n        System.out.printf(\"Average: %.2f%n\", getAverage());\n    }\n}\n", "NumberTester.java": "public class NumberTester {\n    public static void main(String[] args) {\n        Number a = new Number();          // 10 random integers from 0 to 100\n        Number b = new Number(5);         // 5 random integers from 0 to 100\n        Number c = new Number(4, 50);     // 4 random integers from 0 to 50\n        System.out.println(\"--- a ---\");\n        a.display();\n        System.out.println(\"--- b ---\");\n        b.display();\n        System.out.println(\"--- c ---\");\n        c.display();\n    }\n}\n", "BankAccount.java": "// 2. A savings account opened with a name, an IC or passport number, and a first deposit.\npublic class BankAccount {\n    private String name;\n    private String idNumber;     // IC or passport number\n    private double balance;\n\n    public BankAccount(String name, String idNumber, double deposit) {\n        this.name = name;\n        this.idNumber = idNumber;\n        balance = deposit > 0 ? deposit : 0;\n    }\n\n    public void deposit(double amount) {\n        if (amount <= 0) {\n            System.out.println(\"A deposit must be more than RM 0.00.\");\n        } else {\n            balance += amount;\n            System.out.printf(\"Deposited RM %.2f%n\", amount);\n        }\n    }\n\n    public void withdraw(double amount) {\n        if (amount <= 0) {\n            System.out.println(\"A withdrawal must be more than RM 0.00.\");\n        } else if (amount > balance) {\n            System.out.printf(\"Cannot withdraw RM %.2f: the balance is only RM %.2f%n\", amount, balance);\n        } else {\n            balance -= amount;\n            System.out.printf(\"Withdrew RM %.2f%n\", amount);\n        }\n    }\n\n    public double getBalance() {\n        return balance;\n    }\n\n    public void displayBalance() {\n        System.out.printf(\"%s (%s): current balance RM %.2f%n\", name, idNumber, balance);\n    }\n}\n", "BankAccountTester.java": "public class BankAccountTester {\n    public static void main(String[] args) {\n        BankAccount acc = new BankAccount(\"Nur Aina\", \"040506-14-1234\", 500);\n        acc.displayBalance();\n        acc.deposit(250.50);\n        acc.withdraw(1000);\n        acc.withdraw(120);\n        acc.deposit(-5);\n        acc.displayBalance();\n    }\n}\n", "WeightCalculator.java": "import java.util.Scanner;\n\n// 3. Recommended weight = (height - 100 + age / 10) * 0.9, with height in cm.\npublic class WeightCalculator {\n    private int age;\n    private double height;    // in centimetres\n\n    public void input() {\n        Scanner keyboard = new Scanner(System.in);\n        System.out.print(\"Age: \");\n        age = keyboard.nextInt();\n        System.out.print(\"Height (cm): \");\n        height = keyboard.nextDouble();\n    }\n\n    // age / 10.0 keeps the fraction; age / 10 with two ints would drop it.\n    public double recommendedWeight() {\n        return (height - 100 + age / 10.0) * 0.9;\n    }\n\n    public void display() {\n        System.out.println(\"Age: \" + age);\n        System.out.println(\"Height: \" + height + \" cm\");\n        System.out.printf(\"Recommended weight: %.2f kg%n\", recommendedWeight());\n    }\n}\n", "WeightCalculatorTester.java": "public class WeightCalculatorTester {\n    public static void main(String[] args) {\n        WeightCalculator calc = new WeightCalculator();\n        calc.input();\n        calc.display();\n    }\n}\n", "Fraction.java": "import java.util.Scanner;\n\n// 4. A fraction that can be shown in lowest terms.\npublic class Fraction {\n    private int numerator;\n    private int denominator = 1;\n\n    public void input() {\n        Scanner keyboard = new Scanner(System.in);\n        System.out.print(\"Numerator: \");\n        setNumerator(keyboard.nextInt());\n        System.out.print(\"Denominator: \");\n        int d = keyboard.nextInt();\n        while (d == 0) {\n            System.out.print(\"The denominator cannot be 0. Enter it again: \");\n            d = keyboard.nextInt();\n        }\n        setDenominator(d);\n    }\n\n    public void setNumerator(int numerator) {\n        this.numerator = numerator;\n    }\n\n    // Refuses 0, which would make the fraction undefined.\n    public void setDenominator(int denominator) {\n        if (denominator != 0) {\n            this.denominator = denominator;\n        }\n    }\n\n    public int getNumerator() {\n        return numerator;\n    }\n\n    public int getDenominator() {\n        return denominator;\n    }\n\n    // Euclid's algorithm (Lab 6): the greatest common divisor of a and b.\n    private static int gcd(int a, int b) {\n        a = Math.abs(a);\n        b = Math.abs(b);\n        while (b != 0) {\n            int remainder = a % b;\n            a = b;\n            b = remainder;\n        }\n        return a;\n    }\n\n    public void displayReduced() {\n        int g = gcd(getNumerator(), getDenominator());\n        int n = getNumerator() / g;\n        int d = getDenominator() / g;\n        if (d < 0) {                 // keep the sign in the numerator\n            n = -n;\n            d = -d;\n        }\n        System.out.println(getNumerator() + \"/\" + getDenominator() + \" in lowest terms: \" + n + \"/\" + d);\n    }\n}\n", "FractionTester.java": "public class FractionTester {\n    public static void main(String[] args) {\n        Fraction f = new Fraction();\n        f.input();\n        f.displayReduced();\n    }\n}\n", "Game.java": "import java.util.Random;\n\n// 5. One player in a race to 100: each move rolls a dice and moves forward.\npublic class Game {\n    private static final Random DICE = new Random();\n    private String name;\n    private int position = 0;\n\n    public Game(String name) {\n        this.name = name;\n    }\n\n    // Rolls the dice (1 to 6), moves the player, and returns the roll.\n    public int move() {\n        int roll = DICE.nextInt(6) + 1;\n        position += roll;\n        return roll;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public int getPosition() {\n        return position;\n    }\n\n    public boolean hasWon() {\n        return position >= 100;\n    }\n}\n", "GameTester.java": "public class GameTester {\n    public static void main(String[] args) {\n        Game[] players = {new Game(\"Aina\"), new Game(\"Ben\")};\n        Game winner = null;\n        int round = 0;\n        while (winner == null) {\n            round++;\n            System.out.print(\"Round \" + round + \":\");\n            for (int i = 0; i < players.length && winner == null; i++) {\n                Game p = players[i];\n                int roll = p.move();\n                System.out.print(\"  \" + p.getName() + \" rolls \" + roll + \" -> \" + p.getPosition());\n                if (p.hasWon()) {\n                    winner = p;\n                }\n            }\n            System.out.println();\n        }\n        System.out.println(winner.getName() + \" reaches \" + winner.getPosition() + \" and wins!\");\n    }\n}\n", "BurgerStall.java": "// 6. A burger stall: its own ID and sales, plus the total for all stalls.\npublic class BurgerStall {\n    private static int totalSold = 0;     // shared by all stalls\n    private String id;\n    private int burgersSold;              // this stall's sales for the day\n\n    public BurgerStall(String id) {\n        this.id = id;\n        burgersSold = 0;\n    }\n\n    // Records a sale of the given number of burgers.\n    public void sold(int burgers) {\n        if (burgers > 0) {\n            burgersSold += burgers;\n            totalSold += burgers;\n        }\n    }\n\n    public String getId() {\n        return id;\n    }\n\n    public int getBurgersSold() {\n        return burgersSold;\n    }\n\n    public static int getTotalSold() {\n        return totalSold;\n    }\n\n    public void display() {\n        System.out.println(\"Stall \" + id + \": \" + burgersSold + \" burgers\");\n    }\n}\n", "BurgerStallTester.java": "public class BurgerStallTester {\n    public static void main(String[] args) {\n        BurgerStall s1 = new BurgerStall(\"B01\");\n        BurgerStall s2 = new BurgerStall(\"B02\");\n        BurgerStall s3 = new BurgerStall(\"B03\");\n        s1.sold(12);\n        s2.sold(7);\n        s1.sold(5);\n        s3.sold(20);\n        s2.sold(3);\n        s1.display();\n        s2.display();\n        s3.display();\n        System.out.println(\"All stalls: \" + BurgerStall.getTotalSold() + \" burgers\");\n    }\n}\n", "Money.java": "// 7. An amount of money, rounded to the nearest 5 sen, with its notes and coins.\n// (The worksheet names the class money; Java class names start with a capital.)\npublic class Money {\n    private static final int[] VALUES = {10000, 5000, 1000, 500, 100, 50, 20, 10, 5};\n    private static final String[] NAMES = {\"RM100\", \"RM50\", \"RM10\", \"RM5\", \"RM1\",\n                                           \"50 sen\", \"20 sen\", \"10 sen\", \"5 sen\"};\n    private int sen;   // the rounded amount, in sen (cents)\n\n    // Precondition: amount >= 0.\n    public Money(double amount) {\n        sen = round((int) Math.round(amount * 100));\n    }\n\n    // Rounds by the last digit: 1, 2 -> 0; 3 to 7 -> 5; 8, 9 -> 10.\n    private static int round(int s) {\n        int last = s % 10;\n        int base = s - last;\n        if (last <= 2) {\n            return base;\n        } else if (last <= 7) {\n            return base + 5;\n        } else {\n            return base + 10;\n        }\n    }\n\n    public double getAmount() {\n        return sen / 100.0;\n    }\n\n    public Money add(Money other) {\n        return new Money((sen + other.sen) / 100.0);\n    }\n\n    // Precondition: this amount is at least other's amount.\n    public Money subtract(Money other) {\n        return new Money((sen - other.sen) / 100.0);\n    }\n\n    public void display() {\n        System.out.printf(\"RM %.2f:\", getAmount());\n        int left = sen;\n        for (int i = 0; i < VALUES.length; i++) {\n            int count = left / VALUES[i];\n            left %= VALUES[i];\n            if (count > 0) {\n                System.out.print(\"  \" + NAMES[i] + \" x \" + count);\n            }\n        }\n        System.out.println();\n    }\n}\n", "MoneyTester.java": "public class MoneyTester {\n    public static void main(String[] args) {\n        double[] tests = {10.11, 10.12, 10.13, 10.14, 10.15, 10.16, 10.17, 10.18, 10.19};\n        for (double t : tests) {\n            System.out.printf(\"%.2f -> %.2f%n\", t, new Money(t).getAmount());\n        }\n        Money a = new Money(188.88);\n        Money b = new Money(57.32);\n        a.display();\n        b.display();\n        a.add(b).display();\n        a.subtract(b).display();\n    }\n}\n"};
+
+function javaDouble(x){if(Number.isNaN(x))return 'NaN';if(!Number.isFinite(x))return x>0?'Infinity':'-Infinity';if(Object.is(x,-0))return '-0.0';const a=Math.abs(x);if(a!==0&&(a>=1e7||a<1e-3)){let [m,e]=x.toExponential().split('e');if(!m.includes('.'))m+='.0';return `${m}E${Number(e)}`;}return Number.isInteger(x)?x.toFixed(1):String(x);}
+function objBox(title,fields,cls){const d=mk('div',undefined,'hobj'+(cls?' '+cls:''));d.appendChild(mk('b',title));const v=mk('div',undefined,'vars');fields.forEach(([n,val,c])=>{const s=mk('span',undefined,c||'');s.appendChild(mk('small',n));s.append(String(val));v.appendChild(s);});d.appendChild(v);return d;}
+
+// ---- Q1 Number
+const isPrime=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true;};
+const isSquare=n=>{const r=Math.round(Math.sqrt(n));return r*r===n;};
+function q1(){const k=Number(byId('q1Ctor').value),[count,max]=[[10,100],[5,100],[4,50]][k];const items=Array.from({length:count},()=>randInt(max+1));
+tileRow('q1Tiles',items.map(v=>[v,[v%2===0?'even':'',isPrime(v)?'prime':'',isSquare(v)?'square':''].filter(Boolean).join(' '),isPrime(v)?'min':isSquare(v)?'sq':v%2===0?'hit':'']));
+const list=(label,f)=>{const s=items.filter(f);return label+(s.length?s.map(v=>' '+v).join(''):' (none)');};const sum=items.reduce((a,b)=>a+b,0);
+byId('q1Out').textContent=[list('Numbers:',()=>true),list('Even:   ',v=>v%2===0),list('Prime:  ',isPrime),list('Square: ',isSquare),'Maximum: '+Math.max(...items),'Minimum: '+Math.min(...items),'Average: '+javaFixed(sum/items.length,2)].join('\n');}
+byId('q1Run').addEventListener('click',q1);byId('q1Ctor').addEventListener('change',q1);q1();
+
+// ---- Q2 BankAccount
+let acct=null,q2Log=[];
+const money2=x=>javaFixed(x,2);
+function q2Print(){byId('q2Out').textContent=q2Log.join('\n');}
+function q2Amount(){const v=Number(byId('q2Amt').value);return byId('q2Amt').value.trim()===''||!Number.isFinite(v)?null:v;}
+byId('q2New').addEventListener('click',()=>{const d=Number(byId('q2Open').value);acct={name:byId('q2Name').value,id:byId('q2Id').value,bal:Number.isFinite(d)&&d>0?d:0};q2Log=[`// new BankAccount(${JSON.stringify(acct.name)}, ${JSON.stringify(acct.id)}, ${byId('q2Open').value||0})`];q2Print();});
+byId('q2Dep').addEventListener('click',()=>{if(!acct){q2Log.push('Open the account first.');return q2Print();}const a=q2Amount();if(a===null)return;if(a<=0)q2Log.push('A deposit must be more than RM 0.00.');else{acct.bal+=a;q2Log.push(`Deposited RM ${money2(a)}`);}q2Print();});
+byId('q2Wd').addEventListener('click',()=>{if(!acct){q2Log.push('Open the account first.');return q2Print();}const a=q2Amount();if(a===null)return;if(a<=0)q2Log.push('A withdrawal must be more than RM 0.00.');else if(a>acct.bal)q2Log.push(`Cannot withdraw RM ${money2(a)}: the balance is only RM ${money2(acct.bal)}`);else{acct.bal-=a;q2Log.push(`Withdrew RM ${money2(a)}`);}q2Print();});
+byId('q2Show').addEventListener('click',()=>{if(!acct){q2Log.push('Open the account first.');return q2Print();}q2Log.push(`${acct.name} (${acct.id}): current balance RM ${money2(acct.bal)}`);q2Print();});
+byId('q2New').click();
+
+// ---- Q3 WeightCalculator
+function q3(){const age=intValue('q3Age'),h=Number(byId('q3H').value);if(age===null||byId('q3H').value.trim()===''||!Number.isFinite(h)){byId('q3Out').textContent='Enter a whole-number age and a height in cm.';byId('q3Say').textContent='';return;}
+const w=(h-100+age/10)*0.9,wInt=(h-100+Math.trunc(age/10))*0.9;byId('q3Out').textContent=`Age: ${age}\nHeight (cm): ${byId('q3H').value.trim()}\nAge: ${age}\nHeight: ${javaDouble(h)} cm\nRecommended weight: ${javaFixed(w,2)} kg`;
+byId('q3Say').textContent=`(${javaDouble(h)} − 100 + ${age} / 10.0) × 0.9 = ${javaFixed(w,2)}.`+(age%10!==0?` With int division (age / 10 = ${Math.trunc(age/10)}), the result would be ${javaFixed(wInt,2)} kg instead.`:' Here age / 10 has no fraction, so int division gives the same result.')+(w<=0?' A result of 0 or less means the inputs are outside the formula\'s sensible range.':'');}
+['q3Age','q3H'].forEach(id=>byId(id).addEventListener('input',q3));q3();
+
+// ---- Q4 Fraction
+function q4(){const n=intValue('q4N'),d=intValue('q4D');if(n===null||d===null){setTrace('q4Trace',[]);byId('q4Out').textContent='Enter two whole numbers.';return;}if(d===0){setTrace('q4Trace',[['setDenominator(0) is refused: the denominator stays 1 (input() asks again)','skipped']]);byId('q4Out').textContent='Numerator: '+n+'\nDenominator: 0\nThe denominator cannot be 0. Enter it again: ';return;}
+let a=Math.abs(n),b=Math.abs(d);const rows=[[`gcd(${a}, ${b})`,'taken']];while(b!==0){const r=a%b;rows.push([`${a} % ${b} = ${r} → gcd(${b}, ${r})`,'taken']);a=b;b=r;}const g=a;rows.push([`gcd = ${g}`,'taken']);let rn=n/g,rd=d/g;if(rd<0){rn=-rn;rd=-rd;rows.push(['the denominator is negative: move the sign to the numerator','taken']);}
+setTrace('q4Trace',rows);byId('q4Out').textContent=`Numerator: ${n}\nDenominator: ${d}\n${n}/${d} in lowest terms: ${rn===0?0:rn}/${rd}`;}
+['q4N','q4D'].forEach(id=>byId(id).addEventListener('input',q4));q4();
+
+// ---- Q5 Game
+function q5(){const names=[byId('q5P1').value.trim()||'Player 1',byId('q5P2').value.trim()||'Player 2'],pos=[0,0],lines=[];let winner=-1,round=0;
+while(winner<0){round++;let line=`Round ${round}:`;for(let i=0;i<2&&winner<0;i++){const r=randInt(6)+1;pos[i]+=r;line+=`  ${names[i]} rolls ${r} -> ${pos[i]}`;if(pos[i]>=100)winner=i;}lines.push(line);}
+lines.push(`${names[winner]} reaches ${pos[winner]} and wins!`);byId('q5Out').textContent=lines.join('\n');
+byId('q5Bars').replaceChildren(...names.map((n,i)=>{const d=mk('div');d.style.margin='8px 0';d.append(mk('b',`${n}: ${pos[i]}`));const bar=mk('div',undefined,'rangebar');const fill=mk('div');fill.style.cssText=`position:absolute;top:0;bottom:0;left:0;width:${Math.min(100,pos[i])}%;background:${i===winner?'#087f83':'#175db0'};opacity:.75`;bar.style.position='relative';bar.style.height='16px';bar.style.background='#e4ebf3';bar.style.borderRadius='8px';bar.style.overflow='hidden';bar.appendChild(fill);d.appendChild(bar);return d;}));}
+byId('q5Play').addEventListener('click',q5);q5();
+
+// ---- Q6 burger stalls
+let stalls,q6Log=[];const q6Total=()=>stalls.reduce((a,s)=>a+s.n,0);
+function q6Show(){byId('q6Stalls').replaceChildren(...stalls.map((s,i)=>{const b=objBox(`Stall ${s.id}`,[['burgersSold',s.n,'chg']]);const btn=mk('button',`stall${i+1}.sold(n)`,'secondary');btn.type='button';btn.addEventListener('click',()=>{const k=intValue('q6N');if(k===null||k<=0){q6Log.push('Enter a number of burgers above 0.');}else{s.n+=k;q6Log.push(`// stall${i+1}.sold(${k})`);}q6Show();});b.appendChild(btn);return b;}),objBox('BurgerStall (the class)',[['totalSold (static)',q6Total(),'chg']],'shared'));byId('q6Out').textContent=q6Log.join('\n');}
+byId('q6Show').addEventListener('click',()=>{stalls.forEach(s=>q6Log.push(`Stall ${s.id}: ${s.n} burgers`));q6Log.push(`All stalls: ${q6Total()} burgers`);q6Show();});
+byId('q6Reset').addEventListener('click',()=>{stalls=[{id:'B01',n:0},{id:'B02',n:0},{id:'B03',n:0}];q6Log=[];q6Show();});byId('q6Reset').click();
+
+// ---- Q7 Money
+const VALUES=[10000,5000,1000,500,100,50,20,10,5],VNAMES=['RM100','RM50','RM10','RM5','RM1','50 sen','20 sen','10 sen','5 sen'];
+const roundSen=s=>{const last=s%10,base=s-last;return last<=2?base:last<=7?base+5:base+10;};
+const toSen=x=>roundSen(Math.round(x*100));
+const breakdown=sen=>{let left=sen;const parts=[];VALUES.forEach((v,i)=>{const c=Math.floor(left/v);left%=v;if(c>0)parts.push(`${VNAMES[i]} x ${c}`);});return parts;};
+const showLine=sen=>`RM ${javaFixed(sen/100,2)}:`+breakdown(sen).map(p=>'  '+p).join('');
+function q7(){const ra=byId('q7A').value.trim(),rb=byId('q7B').value.trim(),a=Number(ra),b=Number(rb);if(ra===''||rb===''||!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<0){byId('q7Out').textContent='Enter two amounts of 0 or more.';fillRows('q7Rows',[]);byId('q7Say').textContent='';return;}
+const sa=toSen(a),sb=toSen(b),sum=toSen((sa+sb)/100),diff=sa-sb;const rows=[['a = new Money('+ra+')',javaFixed(sa/100,2),breakdown(sa).join(', ')||'(nothing)'],['b = new Money('+rb+')',javaFixed(sb/100,2),breakdown(sb).join(', ')||'(nothing)'],['a.add(b)',javaFixed(sum/100,2),breakdown(sum).join(', ')||'(nothing)']];
+const lines=[showLine(sa),showLine(sb),showLine(sum)];if(diff>=0){const sd=toSen(diff/100);rows.push(['a.subtract(b)',javaFixed(sd/100,2),breakdown(sd).join(', ')||'(nothing)']);lines.push(showLine(sd));}else rows.push(['a.subtract(b)','—','b is larger than a: the model\'s precondition is broken']);
+fillRows('q7Rows',rows);byId('q7Out').textContent=lines.join('\n');const last=Math.round(a*100)%10;byId('q7Say').textContent=`a has ${last} as its last sen digit, so it ${last<=2&&last>0?'rounds down to 0':last>=3&&last<=7&&last!==5?'becomes 5':last>=8?'rounds up to the next 10':'needs no rounding'}.`;}
+['q7A','q7B'].forEach(id=>byId(id).addEventListener('input',q7));q7();
+document.querySelectorAll(".downloadJava").forEach(b=>b.onclick=()=>download(programs[b.dataset.program],b.dataset.program));
+</script></body></html>

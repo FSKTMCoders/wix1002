@@ -1,1 +1,435 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="WIX1002 Week 11 tutorials materials."><title>Week 11 Tutorials · WIX1002</title><link rel="stylesheet" href="../../assets/course.css"></head><body><header><div class="topbar"><a href="../../" aria-label="WIX1002 course home"><img class="logo" src="https://portal.um.edu.my/frontpage-umportal/assets/images/img-logo-UM-new.webp" alt="Universiti Malaya"></a><span class="courselabel">WIX1002 · TUTORIALS</span><nav class="topnav" aria-label="Course navigation"><a href="../../lectures/">Lectures</a><a href="../../labs/">Labs</a><a href="../../tutorials/" aria-current="page">Tutorials</a></nav></div></header><main><div class="placeholder"><div class="eyebrow">WIX1002 · TUTORIALS · WEEK 11</div><h1>Tutorial materials<br><span>coming soon</span></h1><p>Week 11 tutorials materials have not been released yet.</p><div class="actions"><a class="open" href="../">All weekly tutorials</a><a class="secondary" href="../../">Course home</a></div></div></main><footer><span>Faculty Of Computer Science and Information Technology<br>Universiti Malaya</span><span>WIX1002 · Fundamentals of Programming</span></footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 11 · Tutorial 8 · Class · WIX1002</title><meta name="description" content="WIX1002 Week 11 Tutorial 8 for JDK 27: a Student class with a contact number, constructors, accessor, mutator and display method, objects of Student, Animal and Number, a Digit class with digit multiplication, a two-dimensional Coordinate class, an overloaded Payment class, and a Connection class with a static count, with interactive object views and Java models."><style>
+:root{--ink:#18304b;--navy:#092b58;--blue:#175db0;--teal:#087f83;--gold:#efbd44;--paper:#f5f8fc;--line:#d7e3ee;--muted:#51657b}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;font:18px/1.65 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}a{color:var(--blue)}button,input{font:inherit}button,a.button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ecad27;outline-offset:4px}header{height:82px;background:white;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 30px;border-bottom:1px solid var(--line);gap:20px}.brand{display:flex;align-items:center;gap:20px}.brand img{width:188px;height:55px;object-fit:contain}.brand small{font-size:13px;line-height:1.45;color:var(--muted);border-left:1px solid var(--line);padding-left:20px}.tools{display:flex;gap:8px;align-items:center}.secondary{background:white;border:1px solid #b7cce0;color:var(--navy);border-radius:8px;padding:8px 15px;font-size:14px}.button{background:var(--navy);color:white;border:0;border-radius:8px;padding:11px 20px;display:inline-block;text-decoration:none;font-size:16px}.progress{height:3px;background:var(--gold);position:fixed;top:81px;left:0;z-index:30;width:0}.layout{display:grid;grid-template-columns:275px minmax(0,1fr);max-width:1600px;margin:auto}aside{position:sticky;top:85px;height:calc(100vh - 85px);overflow:auto;padding:26px 20px 40px;border-right:1px solid var(--line)}aside h3{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin:0 12px 16px}nav a{display:flex;gap:12px;padding:10px 12px;font-size:13px;line-height:1.4;color:var(--muted);text-decoration:none;border-radius:7px}nav a span{font-weight:700;color:#899aaf}nav a:hover,nav a.active{background:#e5eef9;color:var(--navy)}main{min-width:0;padding:34px 45px 80px}.lesson{background:white;border:1px solid var(--line);border-radius:16px;padding:44px;margin-bottom:32px;box-shadow:0 4px 14px #15375504;scroll-margin-top:100px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:3px;color:var(--teal)}.eyebrow span{color:#8b9eb3}h2{font-size:clamp(30px,3vw,46px);line-height:1.2;letter-spacing:-1.2px;color:var(--navy);margin:14px 0 18px}h3{font-size:21px;line-height:1.35;color:var(--navy);margin:16px 0 10px}p{margin:12px 0}.lead{font-size:21px;line-height:1.55;color:var(--muted);margin-bottom:28px}.accent{color:var(--teal)}.instructor{font-size:22px;font-weight:650}.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}.bigidea{font-size:26px;line-height:1.4;margin:28px 0}.heroart{padding:35px;background:#edf5fb;border-radius:20px;text-align:center}.orbit{border:1px solid #b8cce0;border-radius:10px;background:white;padding:14px;font-size:18px;font-weight:600}.orbit.dark{color:white;background:var(--navy);border:0}.linkline{width:2px;height:25px;background:var(--teal);margin:auto}.heroart p{font-size:14px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}.cards article{border-top:3px solid var(--teal);padding:8px 19px 18px;background:#f4f8fc;border-radius:0 0 9px 9px}.cards p{margin-bottom:0}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin:22px 0}.split>div{min-width:0}.callout{border-left:4px solid var(--teal);background:#eaf7f5;border-radius:0 8px 8px 0;padding:18px 22px;margin:24px 0}.activity{border:1px solid #eed58e;background:#fff9e8;padding:20px 24px;border-radius:10px;margin:24px 0}.activity>b{color:#80601a}.note,.source{font-size:14px;color:var(--muted);margin:20px 0}.note{padding-top:15px;border-top:1px solid var(--line)}pre{background:#102943;color:#e4f2ff;border-radius:10px;padding:22px;overflow:auto;font:15px/1.8 Consolas,"Courier New",monospace;tab-size:4;margin:15px 0}code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:#eaf0f7;padding:2px 5px;border-radius:4px;color:#164880}pre code{background:none;padding:0;color:inherit;font-size:inherit}.tablewrap{overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:16px;text-align:left}th{background:#edf3fa;color:var(--navy);font-size:13px;letter-spacing:.3px}th,td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600}details{border:1px solid var(--line);border-radius:8px;margin:15px 0;background:#fbfdff}summary{cursor:pointer;font-weight:600;padding:15px 19px;color:var(--navy)}details>div,details>p,details>pre{margin:0;padding:0 20px 20px}details>pre{margin:10px 20px 20px;padding:16px}ul,ol{padding-left:24px}li{padding-left:5px;margin:8px 0}.steps{list-style:none;counter-reset:step;padding:0}.steps li{counter-increment:step;position:relative;border-bottom:1px solid var(--line);padding:16px 0 16px 58px;margin:0}.steps li::before{content:counter(step);position:absolute;left:0;top:18px;width:34px;height:34px;border-radius:50%;background:#e7f1fb;color:var(--blue);font-weight:700;text-align:center;line-height:34px}.steps p{margin:5px 0}.ipo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.ipo article{background:#edf4fb;padding:22px;border-radius:12px}.ipo article:nth-child(2){background:#e9f7f4}.ipo article:nth-child(3){background:#fff6da}.ipo span{font-size:12px;letter-spacing:2px;font-weight:700}.ipo label{display:block;font-size:14px}.ipo input{width:100%;border:1px solid #b9cddd;border-radius:6px;padding:10px;background:white}.result{font-size:23px;font-weight:700;color:var(--navy);display:block;margin-top:20px;overflow-wrap:anywhere}.symbols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;text-align:center;font-size:14px}.symbols svg{width:100%;height:90px;fill:#edf4fb;stroke:#175db0;stroke-width:2}.symbols p{margin:5px 0}.flowchart{width:100%;max-height:650px;background:#f7faff;border-radius:12px;padding:10px}.flowchart rect,.flowchart g path{fill:#e4f1fa;stroke:#244f80;stroke-width:2}.flowchart g:has(path) path{fill:#edf8f1}.flowchart text{font:17px "Segoe UI",sans-serif;fill:#18304b}.flowchart .arrow{fill:none;stroke:#244f80;stroke-width:2}.tint{background:#eef4fa;padding:20px;border-radius:10px}.quizitem{padding:24px 0;border-bottom:1px solid var(--line)}.quizitem h3{font-size:19px}.answers{display:grid;gap:8px}.answers button{text-align:left;background:white;border:1px solid #bfd2e4;border-radius:7px;padding:12px 16px;color:var(--ink);font-size:16px}.answers button.selected{border:2px solid var(--blue);background:#eef5ff}.feedback{font-size:16px;padding:12px 0}.correct{color:#076d50}.incorrect{color:#8c431c}.bottomnav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);padding:10px 30px;display:none;align-items:center;justify-content:center;gap:22px;z-index:30}.bottomnav span{font-size:14px;color:var(--muted)}body.teach .layout{display:block;max-width:1250px}body.teach aside{display:none}body.teach main{padding:26px 35px 95px}body.teach .lesson{display:none;margin:0;min-height:calc(100vh - 215px)}body.teach .lesson.current{display:block}body.teach .bottomnav{display:flex}body.teach h2{font-size:42px}footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 50px}#menuButton{display:none}
+@media(max-width:1100px){.layout{grid-template-columns:230px minmax(0,1fr)}main{padding:25px}.lesson{padding:30px}.three,.ipo{grid-template-columns:1fr}.three pre{font-size:14px}.hero{grid-template-columns:1fr}.heroart{display:none}.symbols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){body{font-size:17px}header{padding:10px 15px;height:76px}.brand img{width:145px;height:48px}.brand small{display:none}.tools{gap:5px}.secondary{padding:7px 9px;font-size:12px}.progress{top:75px}#menuButton{display:block}.layout{display:block}aside{display:none;position:fixed;top:76px;left:0;background:white;z-index:19;width:min(340px,90vw);height:calc(100vh - 76px)}body.menu-open aside{display:block}main{padding:18px 12px 50px}.lesson{padding:24px 19px;border-radius:10px}.cards,.split{grid-template-columns:1fr;gap:16px}h2,body.teach h2{font-size:31px}.lead{font-size:19px}.symbols{grid-template-columns:repeat(2,1fr)}body.teach main{padding:18px 12px 90px}.bottomnav{padding:10px}pre{font-size:13px;padding:16px}th,td{padding:12px;font-size:14px}.instructor{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,aside,.tools,.progress,.bottomnav,footer,.button,.secondary{display:none!important}.layout{display:block}main{padding:0}.lesson,body.teach .lesson{display:block!important;min-height:0;border:0;box-shadow:none;padding:16px 0;margin:0 0 30px;break-inside:auto}h2{font-size:27px}.lead{font-size:17px}body{background:white;font-size:13px}pre{white-space:pre-wrap;background:#f0f4f9;color:#162c43;font-size:11px}h2,h3,summary{break-after:avoid}tr,pre,.cards article,.activity{break-inside:avoid}.flowchart{max-height:430px}details>div,details>p{display:block}.heroart{display:none}table{font-size:12px}.quizitem{break-inside:avoid}}
+
+/* Larger lecture typography and explicit form contrast. */
+:root{color-scheme:light}body{font-size:22px;line-height:1.65}.layout{max-width:1800px;grid-template-columns:270px minmax(0,1fr)}main{padding:32px}.lesson{padding:40px}h2,body.teach h2{font-size:clamp(38px,3.5vw,54px)}h3{font-size:26px}.lead{font-size:26px}.instructor{font-size:27px}.bigidea{font-size:31px}.eyebrow{font-size:15px}nav a{font-size:16px}nav a span{font-size:14px}.note,.source{font-size:18px}.brand small{font-size:15px}.secondary{font-size:16px}.button{font-size:20px}.bottomnav span{font-size:18px}pre{font-size:19px;line-height:1.8}table{font-size:20px}th{font-size:17px}.symbols{font-size:19px}.symbols svg{height:110px}.result{font-size:30px}.ipo label{font-size:19px}.ipo span{font-size:16px}.quizitem h3{font-size:24px}.answers button,.feedback{font-size:21px}.orbit{font-size:23px}.heroart p{font-size:18px}.flowchart text{font-size:20px}body.teach .layout{max-width:1600px}.three{grid-template-columns:1fr}.three article{display:grid;grid-template-columns:1fr 1.5fr;column-gap:25px}.three article h3{grid-column:1;grid-row:1}.three article p{grid-column:1;grid-row:2}.three article pre{grid-column:2;grid-row:1 / span 3;font-size:19px;white-space:pre-wrap}.ipo input,.circlelab input{color:#092b58!important;-webkit-text-fill-color:#092b58!important;caret-color:#092b58;opacity:1;color-scheme:light;background:#fff!important;border:2px solid #829fbc;border-radius:8px;font:700 27px/1.4 "Segoe UI",Arial,sans-serif;width:100%;min-height:64px;padding:12px 16px}.ipo input::selection,.circlelab input::selection{background:#cfe5ff;color:#092b58}input:focus-visible{outline:3px solid #e4af29;outline-offset:3px}#screenStatus:not(:empty){position:fixed;top:90px;right:25px;max-width:420px;background:#fff7df;border:1px solid #e3c471;padding:15px;z-index:100;font-size:18px;border-radius:8px}.newvisual{background:#f3f8fe;border:1px solid #cbdced;border-radius:15px;padding:26px;margin:28px 0 34px}.newvisual>svg{display:block;width:100%;height:auto}.newvisual figcaption{font-size:18px;color:#4d647c;margin-top:20px;line-height:1.6}.vtitle{font:700 23px "Segoe UI",Arial,sans-serif;fill:#092b58}.vsub{font:20px "Segoe UI",Arial,sans-serif;fill:#3d5872}.visualkicker,.languagevisual span,.javajourney span,.aiworkflow span,.formularesult span{font-size:15px;color:#087f83;letter-spacing:1.3px;font-weight:700;display:block;margin-bottom:10px}.languagevisual,.javajourney,.aiworkflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.languagevisual>div,.javajourney>div,.aiworkflow>div{padding:20px;background:#fff;border:1px solid #cfdeee;border-radius:10px;min-width:0}.languagevisual strong,.javajourney strong,.aiworkflow strong{display:block;font-size:25px;color:#092b58;margin-bottom:15px}.languagevisual code,.javajourney code{display:block;overflow-wrap:anywhere;font-size:18px;margin-bottom:15px}.languagevisual p,.aiworkflow p{font-size:20px}.languagevisual figcaption{grid-column:1 / -1}.binary{font:23px Consolas,monospace;letter-spacing:2px;color:#175db0;padding:8px;background:#eef5fd}.javajourney small{font-size:19px;display:block;color:#4d647c}.javajourney small code{display:inline;font-size:inherit}.platforms{margin:20px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px;font-size:20px}.platforms span{padding:8px 20px;border:1px solid #aac6e1;border-radius:6px;background:#fff}.selectionlab,.circlelab{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.selectionlab figcaption,.circlelab figcaption{grid-column:1 / -1}.selectionlab label,.circlelab label{font-size:22px;font-weight:600;display:block}.selectionlab input{width:100%;margin:22px 0 4px;accent-color:#175db0;min-height:25px}.rangelabels{display:flex;justify-content:space-between;font-size:18px}.decisionoutput{border-left:4px solid #087f83;padding:20px;background:#e2f5ee;border-radius:0 12px 12px 0}.decisionoutput strong{display:block;font-size:27px;margin:15px 0}.decisionoutput p{font-size:20px}.classframe{padding:22px;border:3px solid #175db0;border-radius:12px;color:#175db0}.methodframe{padding:20px;border:3px solid #087f83;border-radius:10px;margin-top:18px;color:#087f83}.statementframe{padding:18px;border-left:5px solid #bb870b;background:#fff6d9;color:#18304b;margin-top:18px}.statementframe code{font-size:22px;overflow-wrap:anywhere}.statementframe p{font-size:20px}.feedbackstrip{background:#e1f2ed;border-left:5px solid #087f83;padding:18px;margin-top:20px;font-size:21px}.circlelab svg{width:100%;height:auto}.formularesult{padding:18px;background:white;border-radius:9px;margin-top:18px;border:1px solid #cbdced}.formularesult output{font-size:28px;font-weight:700;color:#092b58}#circleFeedback{font-size:19px}.heroart{display:block}
+@media(max-width:1200px){.languagevisual,.javajourney,.aiworkflow{grid-template-columns:1fr}.languagevisual figcaption{grid-column:1}.newvisual>svg{min-width:650px}.newvisual:has(>svg){overflow-x:auto}.ipo{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.heroart{padding:20px}.newvisual .vsub{font-size:21px}.symbols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){body{font-size:20px}header{height:auto;min-height:112px;flex-wrap:wrap;padding:10px 14px;gap:9px}.brand{width:100%}.brand img{width:165px;height:45px}.tools{width:100%;justify-content:space-between}.secondary{font-size:13px;padding:7px 9px}.progress{top:111px}aside{top:112px;height:calc(100vh - 112px)}html{scroll-padding-top:128px}.lesson{scroll-margin-top:128px;padding:25px 20px}main{padding:16px 12px}.lead{font-size:23px}h2,body.teach h2{font-size:36px}h3{font-size:25px}.instructor{font-size:23px}.bigidea{font-size:26px}pre{font-size:17px}.note,.source{font-size:17px}th,td{font-size:18px;padding:12px}.selectionlab,.circlelab{grid-template-columns:1fr}.selectionlab figcaption,.circlelab figcaption{grid-column:1}.three article{display:block}.three article pre{font-size:17px}.newvisual{padding:18px;margin:25px 0}.statementframe code{font-size:17px}.classframe,.methodframe{padding:15px}.heroart p{font-size:18px}.symbols{font-size:17px;grid-template-columns:repeat(2,1fr)}.button{font-size:18px}body.teach main{padding-bottom:100px}.bottomnav span{font-size:16px}}
+@media print{.newvisual{break-inside:avoid;padding:15px;margin:16px 0}.newvisual>svg{min-width:0;max-height:240px}.newvisual figcaption{font-size:11px}.languagevisual,.javajourney,.aiworkflow{grid-template-columns:repeat(3,1fr)}.languagevisual strong,.javajourney strong,.aiworkflow strong{font-size:16px}.newvisual p,.newvisual small{font-size:12px}.newvisual span,.languagevisual code,.javajourney code{font-size:10px}body{font-size:13px}h2,body.teach h2{font-size:27px}h3{font-size:18px}.lead{font-size:17px}table,th,td{font-size:12px}pre,.three article pre{font-size:11px}.note{font-size:11px}.circlelab{grid-template-columns:1fr 1fr}.formularesult output{font-size:18px}.ipo input,.circlelab input{font-size:18px;min-height:40px}#screenStatus{display:none}}
+.facultyname{font-size:25px;line-height:1.55;color:var(--navy);margin:0 0 25px}.facultyname strong{font-weight:700;display:inline-block;margin-top:8px}@media(max-width:760px){.facultyname{font-size:22px}}@media print{.facultyname{font-size:17px}}.coursehome{display:inline-block;color:#087f83;font-size:20px;font-weight:650;text-decoration:none;margin:0 0 22px;padding:8px 0}body.teach .coursehome{font-size:18px;margin-bottom:8px}@media print{.coursehome{display:none}}
+input[type=number],select{color:#092b58;background:#fff;border:2px solid #829fbc;border-radius:8px;font:700 25px/1.4 Arial;padding:12px;width:100%;max-width:340px;display:block;margin:12px 0}input[type=checkbox]{width:23px;height:23px;accent-color:#087f83;vertical-align:middle;margin-right:8px}label{font-size:22px;display:block}.controls{display:flex;flex-wrap:wrap;gap:25px}.trace{display:grid;gap:10px;margin:20px 0}.trace div{padding:12px 16px;border-left:4px solid #9fb3c9;background:#e9f0f7;font-size:21px}.trace div.taken{border-color:#087f83;background:#e2f4ee}.trace div.skipped{opacity:.65}.prompt{border:1px solid #cbdced;background:#f0f6fd;border-radius:12px;padding:25px}.download{margin-bottom:15px}pre{tab-size:4}.heroart .cards{font-size:20px}body.teach .lesson{height:auto} @media print{details{break-inside:auto}.download{display:none}.trace{display:block}}@media(max-width:760px){header{height:125px;display:grid;grid-template-columns:1fr;gap:4px;padding:8px 15px}.brand img{height:45px}.tools{display:flex;justify-content:flex-start;gap:5px}.tools .secondary{font-size:12px;padding:7px 8px}.progress{top:124px}aside{top:125px;height:calc(100vh - 125px)}.lesson{scroll-margin-top:140px}html{scroll-padding-top:140px}.controls{display:block}.controls label{margin:10px 0}.trace div{font-size:18px}label{font-size:20px}}
+@media print{body{font-size:13px}.lead{font-size:17px}h2,body.teach h2{font-size:27px}h3{font-size:18px}pre{font-size:11px}th,td{font-size:12px}.eyebrow,.note,.source{font-size:11px}.newvisual{padding:12px}.result{font-size:17px}.trace div{font-size:13px}.facultyname,.instructor{font-size:17px}input[type=number],select{font-size:15px}.cards{display:block}.cards article{margin-bottom:12px}}
+
+textarea{display:block;width:100%;border:2px solid #829fbc;border-radius:8px;background:#fff;color:#092b58;font:19px/1.6 Consolas,monospace;padding:15px;resize:vertical;margin:12px 0}input[type=number]{color:#092b58;background:white}.complete{padding:15px;background:#eaf7f5;border-radius:8px;margin-top:25px;font-size:19px}.feedback{min-height:40px}.typefeedback{font-size:17px;display:block;margin-top:10px}.flow svg{display:block;max-width:650px;margin:auto}.lesson>label{margin-top:25px}.tools a{color:#092b58;text-decoration:none}.resourcebar{display:flex;gap:12px;flex-wrap:wrap}.resourcebar .secondary{display:inline-block;text-decoration:none}.storage-note{font-size:17px;color:#51657b}#saveStatus:not(:empty){padding:12px;color:#8c431c}.counter{font-size:25px;font-weight:700}.note-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.note-grid{grid-template-columns:1fr}.tools a{font-size:12px}.tools{flex-wrap:wrap}header{height:140px}aside{top:140px;height:calc(100vh - 140px)}.progress{top:139px}.lesson{scroll-margin-top:150px}th,td{font-size:16px}select{font-size:17px;max-width:200px}}@media print{textarea,.complete,.storage-note,.resourcebar,button{display:none}.flow{break-inside:avoid}header{display:none!important}}
+input[type=text]{color:#092b58;background:#fff;border:2px solid #829fbc;border-radius:8px;font:700 25px/1.4 Arial;padding:12px;width:100%;max-width:340px;display:block;margin:12px 0}.controls input[type=number]{max-width:200px}.controls select{max-width:200px}#q3Explorer pre{min-height:60px}#q3Explorer h3{margin-top:0}.numbertiles div.picked{background:#e2f4ee;border-color:#087f83}.dice div{font-size:44px;line-height:1.1;text-align:center}.dice div:last-child{font-size:30px}#commissionRows tr.band td{background:#e2f4ee}#circlePlot{max-width:420px;margin:auto}.split .newvisual>svg{min-width:0}@media(max-width:760px){input[type=text]{font-size:19px}.dice div{font-size:34px}}@media print{input[type=text]{font-size:15px}}
+
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}.tiles span{min-width:58px;text-align:center;border:2px solid #b7cce0;border-radius:7px;background:#fff;padding:6px 6px 4px;font:700 21px/1.3 Consolas,"Courier New",monospace;color:#092b58}.tiles span small{display:block;font:600 14px/1.3 "Segoe UI",Arial,sans-serif;color:#51657b}.tiles span.hit{background:#e2f4ee;border-color:#087f83}table.matrix{width:auto;margin:10px 0}table.matrix td{font:700 21px Consolas,monospace;text-align:right;padding:8px 16px;border:1px solid #d7e3ee;background:#fff}p code,li code,td code{overflow-wrap:anywhere}
+@media(max-width:760px){.tiles span{min-width:44px;font-size:17px}table.matrix td{font-size:16px;padding:6px 9px}}
+@media print{.tiles span{font-size:12px;min-width:28px;padding:2px}table.matrix td{font-size:12px;padding:3px 6px}}
+.choicebar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.choicebar button.selected{border:2px solid var(--blue);background:#eef5ff;color:var(--navy);font-weight:600}.tiles span.changed{background:#fff1d0;border-color:#bb870b}.tiles span.bad{background:#fde6e1;border-color:#b5432a;border-style:dashed}.tiles span.null{color:#8b9eb3;font-size:17px}.tiles.bits span{min-width:66px}table.matrix td.changed{background:#fff1d0;border-color:#bb870b}.trace div.bad{border-color:#b5432a;background:#fde6e1}.vars{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.vars span{background:#fff;border:1px solid #b7cce0;border-radius:7px;padding:5px 12px;font:700 19px Consolas,"Courier New",monospace;color:#092b58}.predictgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:12px 0}.predictgrid label{font:600 19px Consolas,"Courier New",monospace}.predictgrid input[type=number]{max-width:none}.memrows{display:grid;gap:10px;margin:16px 0}.memrows>div{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:700 19px Consolas,"Courier New",monospace;color:#092b58}.memrows .tiles{margin:0}.memrows .nullref{color:#8c431c;background:#fde6e1;border:2px dashed #b5432a;border-radius:7px;padding:4px 10px}.memrows .okref{color:#076d50}#q3Line,#declCode{white-space:pre-wrap}
+@media(max-width:760px){.predictgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.choicebar button{font-size:14px}.tiles.bits span{min-width:44px}.memrows>div,.vars span{font-size:16px}}
+@media print{.choicebar{display:none}.tiles.bits span{min-width:28px}.memrows>div,.vars span{font-size:11px}.predictgrid label{font-size:11px}}
+#q1gTiles span{min-width:210px}#q1hSeen span{min-width:64px;font-size:16px}.memrows>div>span:first-child{min-width:300px}@media(max-width:760px){#q1gTiles span{min-width:140px}.memrows>div>span:first-child{min-width:0}#q1hSeen span{min-width:52px;font-size:13px}}
+.say{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid #087f83;background:#e2f4ee;font-size:19px;line-height:1.5;color:#123}.say:empty{display:none}
+pre.console{background:#102943;color:#e4f2ff;font:18px/1.5 Consolas,"Courier New",monospace;border-radius:8px;padding:12px 16px;min-height:48px;white-space:pre;overflow:auto;margin:14px 0}@media(max-width:760px){pre.console{font-size:15px}}@media print{pre.console{font-size:11px;background:#f0f4f9;color:#162c43;white-space:pre-wrap}}
+table.mini{font-size:17px}table.mini th,table.mini td{padding:8px 12px}table.mini td{font-family:Consolas,"Courier New",monospace}@media(max-width:760px){table.mini{font-size:14px}}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:17px;color:var(--muted);margin-top:10px}.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;border:2px solid;vertical-align:-2px;margin-right:6px}
+/* Week 11 · object views */
+.stepgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}.stepgrid>div{min-width:0}
+pre.codelines{padding:14px 0;font-size:14px;line-height:1.55;white-space:pre}pre.codelines .line{display:block;padding:1px 16px;border-left:4px solid transparent}pre.codelines .line.now{background:#2d4a6b;border-left-color:#efbd44;color:#fff}
+.vars{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.vars span{background:#fff;border:1px solid #b7cce0;border-radius:7px;padding:5px 10px;font:700 17px Consolas,monospace;color:#092b58}.vars small{display:block;font:600 12px "Segoe UI",Arial,sans-serif;color:#51657b}.vars span.chg{background:#e2f4ee;border-color:#087f83}
+.frames{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}.frame{border:2px solid #b7cce0;border-radius:10px;background:#fff;padding:8px 12px}.frame>b{font:700 17px Consolas,monospace;color:#175db0}.frame.top{border-color:#087f83;box-shadow:0 0 0 3px #e2f4ee}.frame .vars{margin-top:6px}.frame .fnote{display:block;font-size:14px;color:#51657b;margin-top:4px}
+.heap{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}.hobj{border:2px dashed #175db0;border-radius:10px;background:#fff;padding:8px 12px}.hobj>b{display:block;font:700 15px Consolas,monospace;color:#175db0}.hobj.gone{opacity:.5;border-color:#9fb3c9}.hobj.shared{border-style:solid;border-color:#087f83;background:#e2f4ee}.hobj .vars{margin-top:6px}.hobj button{margin-top:8px;font:700 14px Consolas,monospace}.emptyrow{font-size:16px;color:#51657b}
+.tiles span.sq{background:#e5eef9;border-color:#175db0}.choicebar button{text-align:left}.trace div{overflow-wrap:anywhere}#q3Plot{max-width:360px;display:block;margin:auto;background:#fff;border:1px solid #cfdeee;border-radius:10px}
+@media(max-width:900px){.stepgrid{grid-template-columns:1fr}}@media(max-width:760px){pre.codelines{font-size:12px}.vars span{font-size:15px}}@media print{pre.codelines{font-size:10px}.vars span{font-size:11px}.hobj button{display:none}}
+</style></head><body><header><div class="brand"><a href="../../" aria-label="Course home"><img src="https://portal.um.edu.my/frontpage-umportal/assets/images/img-logo-UM-new.webp" alt="Universiti Malaya"></a><small>WIX1002 · WEEK 11<br>Tutorial 08 · JDK 27</small></div><div class="tools"><button class="secondary" id="menuButton">Contents</button><button class="secondary" id="teachButton" aria-pressed="false">Teach mode</button><button class="secondary" id="fullscreenButton">Fullscreen</button><button class="secondary" id="printButton">Print / PDF</button></div></header><div id="screenStatus" role="status"></div><div class="progress"></div><div class="layout"><aside><h3>Week 11 · Tutorial 8</h3><nav><a href="#s1"><span>00</span>Overview and downloads</a><a href="#q1a"><span>1a</span>1a–1f · The Student class</a><a href="#q1g"><span>1g</span>1g–1h · A Student object</a><a href="#q1i"><span>1i</span>1i–1k · Animal and Number objects</a><a href="#q2"><span>02</span>Digit: multiply the digits</a><a href="#q3"><span>03</span>A 2D coordinate class</a><a href="#q4"><span>04</span>Payment: one name, three methods</a><a href="#q5"><span>05</span>Connection: a shared count</a><a href="#finish"><span>06</span>Check, explain, and run</a></nav></aside><main>
+
+<section class="lesson" id="s1"><div class="eyebrow">WEEK 11 · TUTORIAL 08</div><h2>Class</h2><p class="lead">Practise the Week 10 lecture: define classes with instance variables, constructors, accessors, mutators and display methods; create objects; overload a method; and count objects with a static variable.</p><p class="facultyname">Faculty Of Computer Science and Information Technology<br><strong>Universiti Malaya</strong></p><p class="instructor">Ts. Dr. Mohamad Hazim Md Hanif</p><div class="resourcebar"><a class="button" href="#q1a">Start Question 1a</a><a class="secondary" download="T-1002-08.pdf" href="T-1002-08.pdf">Download original tutorial PDF</a><a class="secondary" href="../../lectures/week10/">Review Week 10 lecture</a></div><div class="callout">Week 11 uses Tutorial 8. Tutorial 8 practises the Week 10 lecture, Classes and Objects.</div><p>The original worksheet has five questions. Question 1 builds a <code>Student</code> class step by step and creates objects (parts a to k); Question 2 builds a <code>Digit</code> class and a tester; Questions 3 to 5 each ask for a complete class: a 2D coordinate, a <code>Payment</code> class with one overloaded method name, and a <code>Connection</code> class that counts its objects. This page groups Question 1 into three parts. Original wording remains in the PDF; this page uses JDK 27.</p><p class="counter" id="completionCount" aria-live="polite">0 / 7 parts completed</p><p class="storage-note">Notes and completion ticks are saved in this browser when storage is available. They are not submitted to your tutor. Export your notes before using another device.</p><div class="resourcebar"><button class="secondary" id="exportNotes">Export my notes</button><button class="secondary" id="resetProgress">Clear my notes and progress</button><a class="secondary" download="Tutorial8-JDK27-Models.zip" href="Tutorial8-JDK27-Models.zip">Download all Java models (ZIP)</a></div><p id="saveStatus" role="status"></p></section>
+
+<section class="lesson" id="q1a"><div class="eyebrow">TUTORIAL 08 · QUESTION 1A–1F</div><h2>1a–1f · The Student class</h2><p>Write statements for each of the following.</p><ol type="a"><li>Define a class Student.</li><li>Declare the instance variable that is used to store the contact number.</li><li>Create the constructor that initialises the contact number to null.</li><li>Create another constructor that assigns the parameter value to the contact number.</li><li>Create an accessor and a mutator method for the contact number.</li><li>Create a method that is used to display the contact number.</li></ol><div class="newvisual"><div class="controls"><div><label for="q1aPart">Show the statements for part</label><select id="q1aPart"><option value="a">1a · the class</option><option value="b">1b · the instance variable</option><option value="c">1c · constructor: null</option><option value="d">1d · constructor: parameter</option><option value="e">1e · accessor and mutator</option><option value="f">1f · display method</option></select></div></div><pre class="codelines" aria-label="Student.java with the selected part highlighted"><code id="q1aCode"></code></pre><output id="q1aSay" class="say" aria-live="polite"></output></div><details><summary>Why a String for a contact number?</summary><div><p>A phone number is not a quantity you calculate with. As an <code>int</code>, <code>0123456789</code> would lose its leading zero (and an <code>int</code> literal starting with 0 is read in base 8), and symbols such as <code>+60</code> or <code>-</code> could not be stored. A <code>String</code> also allows <code>null</code>, which 1c asks for; an <code>int</code> cannot be null.</p></div></details><label for="notes1a">Your statements</label><textarea id="notes1a" data-save="notes1a" rows="6" placeholder="Write the Student class for parts a to f."></textarea><label class="complete"><input type="checkbox" data-save="done1a" class="done"> I completed parts 1a–1f and can explain each member</label></section>
+
+<section class="lesson" id="q1g"><div class="eyebrow">TUTORIAL 08 · QUESTION 1G–1H</div><h2>1g–1h · A Student object</h2><ol type="a" start="7"><li>Create an object of the class Student.</li><li>Change the contact number using the mutator method.</li></ol><pre><code>Student s = new Student();               // 1g
+s.setContactNumber("012-3456789");       // 1h</code></pre><div class="newvisual"><h3>Try the object</h3><div class="controls"><div style="flex:1 1 240px"><label for="q1gNum">Contact number</label><input type="text" id="q1gNum" value="012-3456789" maxlength="20" autocomplete="off" spellcheck="false"></div></div><div class="resourcebar"><button class="secondary" type="button" id="q1gNew">Student s = new Student();</button><button class="secondary" type="button" id="q1gNew2">Student s = new Student(number);</button><button class="secondary" type="button" id="q1gSet">s.setContactNumber(number);</button><button class="secondary" type="button" id="q1gShow">s.displayContactNumber();</button></div><div class="stepgrid"><div><span class="visualkicker">THE OBJECT s REFERS TO</span><div id="q1gHeap" class="heap"></div></div><div><span class="visualkicker">CONSOLE OUTPUT</span><pre class="console" id="q1gOut"></pre></div></div></div><label for="notes1g">Your statements</label><textarea id="notes1g" data-save="notes1g" rows="4" placeholder="Write 1g and 1h, and predict what displayContactNumber prints before and after 1h."></textarea><label class="complete"><input type="checkbox" data-save="done1g" class="done"> I completed parts 1g–1h and can explain them</label></section>
+
+<section class="lesson" id="q1i"><div class="eyebrow">TUTORIAL 08 · QUESTION 1I–1K</div><h2>1i–1k · Animal and Number objects</h2><ol type="a" start="9"><li>Create an object of the class Animal.</li><li>Create an object of the class Animal that is used to represent a cat.</li><li>Create an object of the class Number with the values 20 and 40.</li></ol><p>The worksheet does not show the Animal and Number classes, so the statements assume suitable constructors exist: <code>Animal()</code>, <code>Animal(String type)</code> and <code>Number(int first, int second)</code>. The models include these small classes so that everything compiles.</p><div class="newvisual"><h3>Which statement creates the cat in 1j?</h3><div class="choicebar" id="q1jQuiz"></div><p class="feedback" aria-live="polite"></p></div><details><summary>Reveal the statements for 1i–1k</summary><div><pre><code>Animal a = new Animal();             // 1i
+Animal cat = new Animal("cat");      // 1j
+Number n = new Number(20, 40);       // 1k</code></pre><p>Each <code>new</code> runs the constructor whose parameters match the arguments: no arguments, one String, or two ints. The variable names are your choice; the class name and the arguments are what the question specifies.</p><p class="note">A class you name <code>Number</code> hides <code>java.lang.Number</code> inside its own folder (package). That is legal, but in larger programs choose a name that does not clash with a Java class.</p></div></details><label for="notes1i">Your statements</label><textarea id="notes1i" data-save="notes1i" rows="4" placeholder="Write 1i, 1j and 1k, and the constructor each one needs."></textarea><label class="complete"><input type="checkbox" data-save="done1i" class="done"> I completed parts 1i–1k and can explain them</label></section>
+
+<section class="lesson" id="q2"><div class="eyebrow">TUTORIAL 08 · QUESTION 2</div><h2>Digit: multiply the digits</h2><p>Write statements for each of the following: (a) define a class Digit; (b) declare the instance variable that stores a number; (c) create a constructor that assigns the parameter value to the number; (d) create a <code>digitMultiplication</code> method that returns the multiplication of the digits of the number (if the number is 1345, it returns 60); (e) create a method that displays the digit multiplication; (f) create a tester class that displays the digit multiplication of 4567.</p><div class="newvisual"><label for="q2N">The number</label><input id="q2N" type="number" step="1" value="4567"><div id="q2Tiles" class="tiles" aria-hidden="true"></div><div id="q2Trace" class="trace" aria-live="polite"></div><pre class="console" id="q2Out"></pre></div><details><summary>Reveal the Digit class and tester</summary><div><pre><code>// 2a. Define a class Digit.
+public class Digit {
+    // 2b. The number.
+    private int number;
+
+    // 2c. A constructor that assigns the parameter value to the number.
+    public Digit(int number) {
+        this.number = number;
+    }
+
+    // 2d. Returns the product of the digits: 1345 -&gt; 1 * 3 * 4 * 5 = 60.
+    // Precondition: number &gt;= 0 (a negative number uses its digits without the sign).
+    public int digitMultiplication() {
+        int n = Math.abs(number);
+        int product = 1;
+        do {
+            product *= n % 10;      // the last digit
+            n /= 10;                // remove the last digit
+        } while (n &gt; 0);
+        return product;
+    }
+
+    // 2e. Displays the digit multiplication of the number.
+    public void display() {
+        System.out.println("Digit multiplication of " + number + " = " + digitMultiplication());
+    }
+}</code></pre><pre><code>// 2f. A tester class that displays the digit multiplication of 4567.
+public class DigitTester {
+    public static void main(String[] args) {
+        Digit d = new Digit(4567);
+        d.display();
+        new Digit(1345).display();
+    }
+}</code></pre><button class="secondary downloadJava" data-program="Digit.java">Download Digit.java</button><button class="secondary downloadJava" data-program="DigitTester.java">Download DigitTester.java</button><p><code>n % 10</code> is the last digit and <code>n / 10</code> removes it (Week 4). Start the product at 1, not 0. The <code>do</code>-<code>while</code> loop makes 0 return 0: its single digit is 0. Any number containing a 0 digit gives 0.</p></div></details><label for="notes2">Your class and test notes</label><textarea id="notes2" data-save="notes2" rows="5" placeholder="Write Digit and DigitTester. Test 4567, 1345, 7 and 105."></textarea><label class="complete"><input type="checkbox" data-save="done2" class="done"> I completed this question and can explain my class</label></section>
+
+<section class="lesson" id="q3"><div class="eyebrow">TUTORIAL 08 · QUESTION 3</div><h2>A 2D coordinate class</h2><p>Create a class that represents a point in the 2-dimensional coordinate system. The class consists of constructors, instance variables, accessor and mutator methods, and an output method that displays the x-coordinate and y-coordinate.</p><div class="newvisual"><div class="split"><div><svg id="q3Plot" viewBox="-110 -110 220 220" role="img" aria-label="The point on a grid from -10 to 10"></svg></div><div><div class="controls"><div><label for="q3X">setX(…)</label><input id="q3X" type="number" step="0.5" value="3"></div><div><label for="q3Y">setY(…)</label><input id="q3Y" type="number" step="0.5" value="-2.5"></div></div><pre><code id="q3Code"></code></pre><span class="visualkicker">p.display()</span><pre class="console" id="q3Out"></pre></div></div></div><details><summary>Reveal the Coordinate class and tester</summary><div><pre><code>// 3. A point in the two-dimensional coordinate system.
+public class Coordinate {
+    private double x;
+    private double y;
+
+    public Coordinate() {              // the origin (0, 0)
+        x = 0;
+        y = 0;
+    }
+
+    public Coordinate(double x, double y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    public double getX() {
+        return x;
+    }
+
+    public double getY() {
+        return y;
+    }
+
+    public void setX(double x) {
+        this.x = x;
+    }
+
+    public void setY(double y) {
+        this.y = y;
+    }
+
+    // The output method: displays the x-coordinate and the y-coordinate.
+    public void display() {
+        System.out.println("x-coordinate: " + x + ", y-coordinate: " + y);
+    }
+}</code></pre><pre><code>public class CoordinateTester {
+    public static void main(String[] args) {
+        Coordinate origin = new Coordinate();
+        Coordinate p = new Coordinate(3, -2.5);
+        origin.display();
+        p.display();
+        p.setX(-4);
+        p.setY(p.getY() + 1);
+        p.display();
+    }
+}</code></pre><button class="secondary downloadJava" data-program="Coordinate.java">Download Coordinate.java</button><button class="secondary downloadJava" data-program="CoordinateTester.java">Download CoordinateTester.java</button><p>Two constructors: the no-argument one makes the origin (0, 0). <code>double</code> coordinates allow points such as (3, −2.5); <code>int</code> would also answer the question if you only need whole numbers.</p></div></details><label for="notes3">Your class and test notes</label><textarea id="notes3" data-save="notes3" rows="5" placeholder="Write the class and a tester that uses every constructor and method."></textarea><label class="complete"><input type="checkbox" data-save="done3" class="done"> I completed this question and can explain my class</label></section>
+
+<section class="lesson" id="q4"><div class="eyebrow">TUTORIAL 08 · QUESTION 4</div><h2>Payment: one name, three methods</h2><p>Create a class Payment that accepts different payment methods: cash, cheque and credit card. For cash, the class accepts the amount; for cheque, the amount and the cheque number; for credit card, the amount, card holder name, card type, expiration date and validation code. Use the same method name for the payment.</p><div class="newvisual"><div class="controls"><div><label for="q4Type">Payment method</label><select id="q4Type"><option value="cash">Cash</option><option value="cheque">Cheque</option><option value="card">Credit card</option></select></div><div><label for="q4Amt">amount (RM)</label><input type="text" id="q4Amt" value="89.90" maxlength="12" autocomplete="off"></div></div><div id="q4Extra" class="controls"></div><div class="resourcebar"><button class="button" type="button" id="q4Pay">Call p.pay(…)</button><button class="secondary" type="button" id="q4Reset">New Payment object</button></div><pre><code id="q4Call"></code></pre><div class="tablewrap"><table class="mini"><thead><tr><th>Overload</th><th>Matches the call?</th></tr></thead><tbody id="q4Rows"></tbody></table></div><span class="visualkicker">CONSOLE OUTPUT</span><pre class="console" id="q4Out"></pre></div><details><summary>Reveal the Payment class and tester</summary><div><pre><code>// 4. One method name, pay, overloaded for three payment methods.
+public class Payment {
+    private double total = 0;    // the amount paid so far
+
+    // Cash: the amount only.
+    public void pay(double amount) {
+        total += amount;
+        System.out.printf("Cash payment of RM %.2f%n", amount);
+    }
+
+    // Cheque: the amount and the cheque number.
+    public void pay(double amount, String chequeNumber) {
+        total += amount;
+        System.out.printf("Cheque payment of RM %.2f, cheque no. %s%n", amount, chequeNumber);
+    }
+
+    // Credit card: the amount, card holder name, card type, expiration date and validation code.
+    public void pay(double amount, String cardHolder, String cardType, String expiryDate, String validationCode) {
+        total += amount;
+        System.out.printf("%s card payment of RM %.2f by %s, expires %s, code %s%n",
+                cardType, amount, cardHolder, expiryDate, validationCode);
+    }
+
+    public double getTotal() {
+        return total;
+    }
+}</code></pre><pre><code>public class PaymentTester {
+    public static void main(String[] args) {
+        Payment p = new Payment();
+        p.pay(50.00);
+        p.pay(1200.00, "000123");
+        p.pay(89.90, "Nur Aina", "Visa", "08/29", "123");
+        System.out.printf("Total paid: RM %.2f%n", p.getTotal());
+    }
+}</code></pre><button class="secondary downloadJava" data-program="Payment.java">Download Payment.java</button><button class="secondary downloadJava" data-program="PaymentTester.java">Download PaymentTester.java</button><p>One method name, <code>pay</code>, with three parameter lists: (double), (double, String) and (double, String, String, String, String). Java picks the overload from the number and types of the arguments. Cheque numbers, dates and codes are Strings: they can start with 0 and are never used in arithmetic.</p></div></details><label for="notes4">Your class and test notes</label><textarea id="notes4" data-save="notes4" rows="5" placeholder="Write Payment and a tester that calls each overload."></textarea><label class="complete"><input type="checkbox" data-save="done4" class="done"> I completed this question and can explain my class</label></section>
+
+<section class="lesson" id="q5"><div class="eyebrow">TUTORIAL 08 · QUESTION 5</div><h2>Connection: a shared count</h2><p>Create a class Connection. The Connection class keeps track of the number of connections to the server. Whenever an object is created, a connection is established. The class has a disconnect method and a display method that displays the number of connections to the server.</p><div class="newvisual"><div class="resourcebar"><button class="button" type="button" id="q5New">new Connection()</button><button class="secondary" type="button" id="q5Show">Connection.display()</button><button class="secondary" type="button" id="q5Reset">Start again</button></div><div class="stepgrid"><div><span class="visualkicker">THE CLASS AND ITS OBJECTS</span><div id="q5Class" class="frames"></div><div id="q5Heap" class="heap"></div></div><div><span class="visualkicker">CONSOLE OUTPUT</span><pre class="console" id="q5Out"></pre></div></div><output id="q5Say" class="say" aria-live="polite"></output></div><details><summary>Reveal the Connection class and tester</summary><div><pre><code>// 5. Counts the connections to the server with a static variable.
+public class Connection {
+    private static int connections = 0;   // shared by all Connection objects
+    private boolean connected;            // this object's own state
+
+    // Creating an object establishes a connection.
+    public Connection() {
+        connected = true;
+        connections++;
+    }
+
+    // Disconnect once: a second call does not count again.
+    public void disconnect() {
+        if (connected) {
+            connected = false;
+            connections--;
+        }
+    }
+
+    public static void display() {
+        System.out.println("Connections to the server: " + connections);
+    }
+}</code></pre><pre><code>public class ConnectionTester {
+    public static void main(String[] args) {
+        Connection a = new Connection();
+        Connection b = new Connection();
+        Connection c = new Connection();
+        Connection.display();
+        b.disconnect();
+        b.disconnect();          // already disconnected: no change
+        Connection.display();
+        Connection d = new Connection();
+        Connection.display();
+    }
+}</code></pre><button class="secondary downloadJava" data-program="Connection.java">Download Connection.java</button><button class="secondary downloadJava" data-program="ConnectionTester.java">Download ConnectionTester.java</button><p>The count is <code>static</code>: one copy shared by every Connection object. Each constructor adds 1; <code>disconnect</code> subtracts 1, but only once per object, thanks to the instance variable <code>connected</code>. <code>display</code> uses only the static count, so it can be static too.</p></div></details><label for="notes5">Your class and test notes</label><textarea id="notes5" data-save="notes5" rows="5" placeholder="Write Connection and a tester. What happens if disconnect is called twice?"></textarea><label class="complete"><input type="checkbox" data-save="done5" class="done"> I completed this question and can explain my class</label></section>
+
+<section class="lesson" id="finish"><div class="eyebrow">TUTORIAL 08 · REVIEW</div><h2>Check, explain, and run</h2><ol><li>For each class you wrote, list its instance variables, constructors, accessors, mutators and other methods.</li><li>Explain why 1c's constructor and 1d's constructor can both be named <code>Student</code>.</li><li>Which Payment overload runs for <code>p.pay(100)</code>, and why does an int argument work?</li><li>In Question 5, which variable is static and which is an instance variable, and why does each need to be that kind?</li><li>Test Question 2 with a number that contains a 0, and with a single digit.</li></ol><h3>Run the downloaded Java models</h3><p>Put all the files in one folder (the ZIP does this), then:</p><pre><code>javac --release 27 *.java
+java StudentTest
+java DigitTester
+java CoordinateTester
+java PaymentTester
+java ConnectionTester</code></pre><p>Each tester uses the classes in the same folder. Individual files:</p><div class="resourcebar"><button class="secondary downloadJava" data-program="Student.java">Student.java</button><button class="secondary downloadJava" data-program="Animal.java">Animal.java</button><button class="secondary downloadJava" data-program="Number.java">Number.java</button><button class="secondary downloadJava" data-program="StudentTest.java">StudentTest.java</button><button class="secondary downloadJava" data-program="Digit.java">Digit.java</button><button class="secondary downloadJava" data-program="DigitTester.java">DigitTester.java</button><button class="secondary downloadJava" data-program="Coordinate.java">Coordinate.java</button><button class="secondary downloadJava" data-program="CoordinateTester.java">CoordinateTester.java</button><button class="secondary downloadJava" data-program="Payment.java">Payment.java</button><button class="secondary downloadJava" data-program="PaymentTester.java">PaymentTester.java</button><button class="secondary downloadJava" data-program="Connection.java">Connection.java</button><button class="secondary downloadJava" data-program="ConnectionTester.java">ConnectionTester.java</button></div><details><summary>Full programs for Question 1: Student, Animal, Number and StudentTest</summary><div><pre><code>// 1a. Define a class Student.
+public class Student {
+    // 1b. An instance variable for the contact number. A String keeps leading
+    //     zeros and symbols such as + and -, which an int would lose.
+    private String contactNumber;
+
+    // 1c. A constructor that initialises the contact number to null.
+    public Student() {
+        contactNumber = null;
+    }
+
+    // 1d. Another constructor that assigns the parameter value to the contact number.
+    public Student(String contactNumber) {
+        this.contactNumber = contactNumber;
+    }
+
+    // 1e. Accessor and mutator for the contact number.
+    public String getContactNumber() {
+        return contactNumber;
+    }
+
+    public void setContactNumber(String contactNumber) {
+        this.contactNumber = contactNumber;
+    }
+
+    // 1f. A method that displays the contact number.
+    public void displayContactNumber() {
+        System.out.println("Contact number: " + contactNumber);
+    }
+}</code></pre><pre><code>// A small Animal class, so that 1i and 1j can create objects of it.
+public class Animal {
+    private String type;
+
+    public Animal() {
+        type = "unknown";
+    }
+
+    public Animal(String type) {
+        this.type = type;
+    }
+
+    public String getType() {
+        return type;
+    }
+}</code></pre><pre><code>// A small Number class that holds two integers, for 1k.
+// (Inside this folder, Number means this class, not java.lang.Number.)
+public class Number {
+    private int first;
+    private int second;
+
+    public Number(int first, int second) {
+        this.first = first;
+        this.second = second;
+    }
+
+    public int getFirst() {
+        return first;
+    }
+
+    public int getSecond() {
+        return second;
+    }
+}</code></pre><pre><code>public class StudentTest {
+    public static void main(String[] args) {
+        // 1g. Create an object of the class Student.
+        Student s = new Student();
+        s.displayContactNumber();
+
+        // 1h. Change the contact number using the mutator method.
+        s.setContactNumber("012-3456789");
+        s.displayContactNumber();
+
+        Student t = new Student("019-8765432");   // the constructor from 1d
+        System.out.println("Second student: " + t.getContactNumber());
+
+        // 1i. Create an object of the class Animal.
+        Animal a = new Animal();
+
+        // 1j. Create an object of the class Animal that represents a cat.
+        Animal cat = new Animal("cat");
+        System.out.println(a.getType() + ", " + cat.getType());
+
+        // 1k. Create an object of the class Number with the values 20 and 40.
+        Number n = new Number(20, 40);
+        System.out.println(n.getFirst() + " and " + n.getSecond());
+    }
+}</code></pre></div></details><details><summary>Sample output</summary><div><pre><code>java StudentTest
+Contact number: null
+Contact number: 012-3456789
+Second student: 019-8765432
+unknown, cat
+20 and 40
+
+java DigitTester
+Digit multiplication of 4567 = 840
+Digit multiplication of 1345 = 60
+
+java CoordinateTester
+x-coordinate: 0.0, y-coordinate: 0.0
+x-coordinate: 3.0, y-coordinate: -2.5
+x-coordinate: -4.0, y-coordinate: -1.5
+
+java PaymentTester
+Cash payment of RM 50.00
+Cheque payment of RM 1200.00, cheque no. 000123
+Visa card payment of RM 89.90 by Nur Aina, expires 08/29, code 123
+Total paid: RM 1339.90
+
+java ConnectionTester
+Connections to the server: 3
+Connections to the server: 2
+Connections to the server: 3</code></pre></div></details><div class="callout">Browser demonstrations use JavaScript and do not execute Java. Completion is a self-check, not a grade.</div><h3>Optional AI review</h3><p>If AI use is allowed, ask an AI to write Question 5 “with a count of connections”. Check whether its count is <code>static</code>, and whether calling <code>disconnect</code> twice on one object counts twice. Test both with the steps above.</p><h3>Source and references</h3><p>Based on the supplied Tutorial 8 Class worksheet, T-1002-08.pdf. All parts of Questions 1 to 5 are covered. Interpretations: the contact number is a String; the Animal and Number classes for 1i–1k are minimal classes with the constructors those statements need; Question 2's digit multiplication of 0 is 0; Question 3 uses double coordinates; Question 4's cheque number, dates and codes are Strings; Question 5's disconnect counts once per object.</p><ul><li><a href="../../lectures/week10/">Week 10 lecture: Classes and Objects &amp; Vibe Coding</a></li><li><a href="https://docs.oracle.com/javase/tutorial/java/javaOO/classes.html">The Java Tutorials: classes</a></li><li><a href="https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html">The Java Tutorials: defining methods (overloading)</a></li><li><a href="https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html">The Java Tutorials: understanding class members (static)</a></li></ul></section></main></div><div class="bottomnav"><button class="secondary" id="prev">← Previous</button><span id="pageCount"></span><button class="button" id="next">Next →</button></div><footer>WIX1002 · Week 11 · Tutorial 8 · JDK 27 · Universiti Malaya</footer><script>
+
+const lessons=[...document.querySelectorAll('.lesson')],links=[...document.querySelectorAll('nav a')];let current=0,teach=false;
+function go(n){current=Math.max(0,Math.min(lessons.length-1,n));lessons.forEach((s,i)=>s.classList.toggle('current',i===current));links.forEach((a,i)=>a.classList.toggle('active',i===current));document.querySelector('#pageCount').textContent=`${current+1} / ${lessons.length}`;document.querySelector('#prev').disabled=current===0;document.querySelector('#next').disabled=current===lessons.length-1;document.querySelector('.progress').style.width=`${(current+1)/lessons.length*100}%`;if(teach){history.replaceState(null,'','#'+lessons[current].id);window.scrollTo(0,0);}}
+links.forEach((a,i)=>a.addEventListener('click',e=>{document.body.classList.remove('menu-open');if(teach){e.preventDefault();go(i);}}));
+document.querySelector('#teachButton').onclick=()=>{teach=!teach;document.body.classList.toggle('teach',teach);document.querySelector('#teachButton').textContent=teach?'Reading mode':'Teach mode';document.querySelector('#teachButton').setAttribute('aria-pressed',String(teach));go(current);if(!teach)lessons[current].scrollIntoView();};
+document.querySelector('#menuButton').onclick=()=>document.body.classList.toggle('menu-open');
+document.querySelector('#prev').onclick=()=>go(current-1);document.querySelector('#next').onclick=()=>go(current+1);
+document.querySelector('a.button[href="#q1a"]').onclick=e=>{if(teach){e.preventDefault();go(1);}};
+document.addEventListener('keydown',e=>{if(!teach||/INPUT|TEXTAREA|SELECT|SUMMARY|BUTTON/.test(e.target.tagName))return;if(e.key==='ArrowRight'){e.preventDefault();go(current+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(current-1);}});
+const observer=new IntersectionObserver(entries=>{if(teach)return;const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);if(visible.length)go(lessons.indexOf(visible[0].target));},{rootMargin:'-140px 0px -40% 0px',threshold:[0,.1,.3]});lessons.forEach(s=>observer.observe(s));go(Math.max(0,lessons.findIndex(s=>'#'+s.id===location.hash)));
+document.querySelector('#fullscreenButton').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){document.querySelector('#screenStatus').textContent='Fullscreen is unavailable in this viewer. Open this page in a browser tab.';}};
+document.addEventListener('fullscreenchange',()=>document.querySelector('#fullscreenButton').textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen');
+document.querySelector('#printButton').onclick=()=>{const ds=[...document.querySelectorAll('details')],states=ds.map(d=>d.open);ds.forEach(d=>d.open=true);window.print();ds.forEach((d,i)=>d.open=states[i]);};
+const stored=[...document.querySelectorAll('[data-save]')],storageKey='wix1002-week11-tutorial8-v1';
+function updateProgress(){document.querySelector('#completionCount').textContent=[...document.querySelectorAll('.done')].filter(e=>e.checked).length+' / 7 parts completed';}
+function snapshot(){return Object.fromEntries(stored.map(e=>[e.dataset.save,e.type==='checkbox'?e.checked:e.value]));}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(snapshot()));}catch(e){document.querySelector('#saveStatus').textContent='Browser storage is unavailable. Export your notes before leaving.';}updateProgress();}
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');stored.forEach(e=>{if(Object.hasOwn(saved,e.dataset.save)){if(e.type==='checkbox')e.checked=saved[e.dataset.save]===true;else if(typeof saved[e.dataset.save]==='string')e.value=saved[e.dataset.save];}});}catch(e){document.querySelector('#saveStatus').textContent='Saved notes could not be restored. You can still use and export this page.';}
+stored.forEach(e=>e.addEventListener(e.type==='checkbox'?'change':'input',persist));updateProgress();
+function download(text,name,type='text/plain'){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+document.querySelector('#exportNotes').onclick=()=>download('WIX1002 · Week 11 · Tutorial 8\n\n'+stored.filter(e=>e.type!=='checkbox').map(e=>e.dataset.save+'\n'+e.value).join('\n\n')+'\n\nCompleted: '+[...document.querySelectorAll('.done')].filter(e=>e.checked).length+'/7\n','Tutorial8-MyNotes.txt');
+document.querySelector('#resetProgress').onclick=()=>{if(!confirm('Clear your saved notes and completion ticks for Tutorial 8?'))return;stored.forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value='';});persist();document.querySelectorAll('.feedback').forEach(e=>e.textContent='');};
+function normaliseOutput(s){return s.replace(/\r\n/g,'\n').replace(/\n+$/,'');}
+document.querySelectorAll('[data-output]').forEach(b=>b.onclick=()=>{const answer=normaliseOutput(document.getElementById(b.dataset.output).value),expected=b.dataset.expected,ok=answer===expected;const f=b.nextElementSibling;f.className='feedback '+(ok?'correct':'incorrect');f.textContent=ok?'The output matches. Now explain the statements and line breaks.':'Check spaces, quotation marks, spelling, and line breaks. A final newline is ignored.';});
+function intValue(id){const e=document.getElementById(id);if(e.value.trim()==='')return null;const v=Number(e.value);return Number.isInteger(v)&&v>=-2147483648&&v<=2147483647?v:null;}
+function setTrace(id,rows){document.getElementById(id).replaceChildren(...rows.map(([t,c])=>{const d=document.createElement('div');d.textContent=t;if(c)d.className=c;return d;}));}
+function tileRow(id,items){document.getElementById(id).replaceChildren(...items.map(([v,label,cls])=>{const s=document.createElement('span');s.textContent=v;if(label!==undefined&&label!==''){const sm=document.createElement('small');sm.textContent=label;s.appendChild(sm);}if(cls)s.className=cls;return s;}));}
+function feedback(el,ok,yes,no){el.className='feedback '+(ok?'correct':'incorrect');el.textContent=ok?yes:no;}
+const on=(id,ev,fn)=>document.getElementById(id).addEventListener(ev,fn);
+
+// ---- shared file-view helpers (Week 10 tutorial and lab)
+const byId=id=>document.getElementById(id);
+function mk(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+const hex2=b=>b.toString(16).toUpperCase().padStart(2,'0');
+const hexStr=a=>a.map(hex2).join(' ');
+const utf8=new TextEncoder();
+function intBytes(n){const v=new DataView(new ArrayBuffer(4));v.setInt32(0,n);return [...new Uint8Array(v.buffer)];}
+function charBytes(c){const u=c.charCodeAt(0);return [u>>8,u&255];}
+function utfBytes(s){const out=[];for(const ch of s.split('')){const u=ch.charCodeAt(0);if(u>=1&&u<=0x7f)out.push(u);else if(u<=0x7ff)out.push(0xc0|u>>6,0x80|u&63);else out.push(0xe0|u>>12,0x80|(u>>6)&63,0x80|u&63);}return out;}
+function writeUTFBytes(s){const b=utfBytes(s);return [b.length>>8,b.length&255,...b];}
+// ObjectOutputStream: a 4-byte header, then block-data markers (77 n for up to 255 bytes, 7A + 4-byte length up to 1024).
+function oosGroups(n){const g=[{bytes:[0xAC,0xED,0x00,0x05],label:'stream header',cls:'hdr'}];if(n>0)g.push({bytes:n<=255?[0x77,n]:[0x7A,0,0,n>>8,n&255],label:`block marker: ${n} bytes of data`,cls:'blk'});return g;}
+const oosSize=n=>4+(n===0?0:n<=255?2:5)+n;
+function hexGroups(id,groups){byId(id).replaceChildren(...groups.map(g=>{const d=mk('div',undefined,'grp'+(g.cls?' '+g.cls:''));d.append(mk('code',g.bytes.length?hexStr(g.bytes):'(none)'),mk('small',g.label));return d;}));}
+// A text file with visible line breaks (↵). hit = [start, end) to highlight.
+function renderFile(id,text,hit,emptyMsg){const box=byId(id);box.replaceChildren();box.classList.toggle('empty',text==='');if(text===''){box.append(mk('span',emptyMsg||'(empty file: 0 bytes)'));return;}let buf='',bc='';const flush=()=>{if(buf){box.append(bc?mk('span',buf,bc):document.createTextNode(buf));buf='';}};for(let i=0;i<text.length;i++){const c=text[i],k=hit&&i>=hit[0]&&i<hit[1]?'hit':'';if(c==='\n'){flush();box.append(mk('span','↵','nl'+(k?' '+k:'')),document.createTextNode('\n'));bc='';continue;}if(k!==bc){flush();bc=k;}buf+=c;}flush();}
+// String.format("%.<d>f", x): Java rounds the shortest decimal form of the double HALF_UP.
+function javaFixed(x,d){if(Number.isNaN(x))return 'NaN';if(!Number.isFinite(x))return x>0?'Infinity':'-Infinity';const neg=x<0||Object.is(x,-0);let [m,e]=Math.abs(x).toExponential().split('e');let digits=m.replace('.',''),point=Number(e)+1;if(point<=0){digits='0'.repeat(1-point)+digits;point=1;}const need=point+d;digits=digits.padEnd(need+1,'0');const arr=digits.slice(0,need).split('').map(Number);if(digits[need]>='5'){let i=arr.length-1;while(i>=0&&arr[i]===9){arr[i]=0;i--;}if(i<0){arr.unshift(1);point++;}else arr[i]++;}const s=arr.join(''),ip=s.slice(0,point).replace(/^0+(?=\d)/,''),fp=s.slice(point);return (neg?'-':'')+ip+(d>0?'.'+fp:'');}
+const padR=(s,w)=>s+' '.repeat(Math.max(0,w-s.length)),padL=(s,w)=>' '.repeat(Math.max(0,w-s.length))+s;
+const randInt=n=>Math.floor(Math.random()*n);
+// A small choice quiz: buttons in #id, feedback in the next .feedback element.
+function choiceQuiz(id,options,answer,why,hint){const box=byId(id),fb=box.nextElementSibling;options.forEach((o,j)=>{const b=mk('button',o,'secondary');b.type='button';b.addEventListener('click',()=>{box.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');const ok=j===answer;fb.className='feedback '+(ok?'correct':'incorrect');fb.textContent=ok?'Correct. '+why:'Not quite. '+hint;});box.appendChild(b);});}
+function fillRows(id,rows){byId(id).replaceChildren(...rows.map(r=>{const tr=document.createElement('tr');r.forEach(c=>{const td=document.createElement('td');if(c instanceof Node)td.appendChild(c);else td.textContent=c;tr.appendChild(td);});return tr;}));}
+const programs={"Student.java": "// 1a. Define a class Student.\npublic class Student {\n    // 1b. An instance variable for the contact number. A String keeps leading\n    //     zeros and symbols such as + and -, which an int would lose.\n    private String contactNumber;\n\n    // 1c. A constructor that initialises the contact number to null.\n    public Student() {\n        contactNumber = null;\n    }\n\n    // 1d. Another constructor that assigns the parameter value to the contact number.\n    public Student(String contactNumber) {\n        this.contactNumber = contactNumber;\n    }\n\n    // 1e. Accessor and mutator for the contact number.\n    public String getContactNumber() {\n        return contactNumber;\n    }\n\n    public void setContactNumber(String contactNumber) {\n        this.contactNumber = contactNumber;\n    }\n\n    // 1f. A method that displays the contact number.\n    public void displayContactNumber() {\n        System.out.println(\"Contact number: \" + contactNumber);\n    }\n}\n", "Animal.java": "// A small Animal class, so that 1i and 1j can create objects of it.\npublic class Animal {\n    private String type;\n\n    public Animal() {\n        type = \"unknown\";\n    }\n\n    public Animal(String type) {\n        this.type = type;\n    }\n\n    public String getType() {\n        return type;\n    }\n}\n", "Number.java": "// A small Number class that holds two integers, for 1k.\n// (Inside this folder, Number means this class, not java.lang.Number.)\npublic class Number {\n    private int first;\n    private int second;\n\n    public Number(int first, int second) {\n        this.first = first;\n        this.second = second;\n    }\n\n    public int getFirst() {\n        return first;\n    }\n\n    public int getSecond() {\n        return second;\n    }\n}\n", "StudentTest.java": "public class StudentTest {\n    public static void main(String[] args) {\n        // 1g. Create an object of the class Student.\n        Student s = new Student();\n        s.displayContactNumber();\n\n        // 1h. Change the contact number using the mutator method.\n        s.setContactNumber(\"012-3456789\");\n        s.displayContactNumber();\n\n        Student t = new Student(\"019-8765432\");   // the constructor from 1d\n        System.out.println(\"Second student: \" + t.getContactNumber());\n\n        // 1i. Create an object of the class Animal.\n        Animal a = new Animal();\n\n        // 1j. Create an object of the class Animal that represents a cat.\n        Animal cat = new Animal(\"cat\");\n        System.out.println(a.getType() + \", \" + cat.getType());\n\n        // 1k. Create an object of the class Number with the values 20 and 40.\n        Number n = new Number(20, 40);\n        System.out.println(n.getFirst() + \" and \" + n.getSecond());\n    }\n}\n", "Digit.java": "// 2a. Define a class Digit.\npublic class Digit {\n    // 2b. The number.\n    private int number;\n\n    // 2c. A constructor that assigns the parameter value to the number.\n    public Digit(int number) {\n        this.number = number;\n    }\n\n    // 2d. Returns the product of the digits: 1345 -> 1 * 3 * 4 * 5 = 60.\n    // Precondition: number >= 0 (a negative number uses its digits without the sign).\n    public int digitMultiplication() {\n        int n = Math.abs(number);\n        int product = 1;\n        do {\n            product *= n % 10;      // the last digit\n            n /= 10;                // remove the last digit\n        } while (n > 0);\n        return product;\n    }\n\n    // 2e. Displays the digit multiplication of the number.\n    public void display() {\n        System.out.println(\"Digit multiplication of \" + number + \" = \" + digitMultiplication());\n    }\n}\n", "DigitTester.java": "// 2f. A tester class that displays the digit multiplication of 4567.\npublic class DigitTester {\n    public static void main(String[] args) {\n        Digit d = new Digit(4567);\n        d.display();\n        new Digit(1345).display();\n    }\n}\n", "Coordinate.java": "// 3. A point in the two-dimensional coordinate system.\npublic class Coordinate {\n    private double x;\n    private double y;\n\n    public Coordinate() {              // the origin (0, 0)\n        x = 0;\n        y = 0;\n    }\n\n    public Coordinate(double x, double y) {\n        this.x = x;\n        this.y = y;\n    }\n\n    public double getX() {\n        return x;\n    }\n\n    public double getY() {\n        return y;\n    }\n\n    public void setX(double x) {\n        this.x = x;\n    }\n\n    public void setY(double y) {\n        this.y = y;\n    }\n\n    // The output method: displays the x-coordinate and the y-coordinate.\n    public void display() {\n        System.out.println(\"x-coordinate: \" + x + \", y-coordinate: \" + y);\n    }\n}\n", "CoordinateTester.java": "public class CoordinateTester {\n    public static void main(String[] args) {\n        Coordinate origin = new Coordinate();\n        Coordinate p = new Coordinate(3, -2.5);\n        origin.display();\n        p.display();\n        p.setX(-4);\n        p.setY(p.getY() + 1);\n        p.display();\n    }\n}\n", "Payment.java": "// 4. One method name, pay, overloaded for three payment methods.\npublic class Payment {\n    private double total = 0;    // the amount paid so far\n\n    // Cash: the amount only.\n    public void pay(double amount) {\n        total += amount;\n        System.out.printf(\"Cash payment of RM %.2f%n\", amount);\n    }\n\n    // Cheque: the amount and the cheque number.\n    public void pay(double amount, String chequeNumber) {\n        total += amount;\n        System.out.printf(\"Cheque payment of RM %.2f, cheque no. %s%n\", amount, chequeNumber);\n    }\n\n    // Credit card: the amount, card holder name, card type, expiration date and validation code.\n    public void pay(double amount, String cardHolder, String cardType, String expiryDate, String validationCode) {\n        total += amount;\n        System.out.printf(\"%s card payment of RM %.2f by %s, expires %s, code %s%n\",\n                cardType, amount, cardHolder, expiryDate, validationCode);\n    }\n\n    public double getTotal() {\n        return total;\n    }\n}\n", "PaymentTester.java": "public class PaymentTester {\n    public static void main(String[] args) {\n        Payment p = new Payment();\n        p.pay(50.00);\n        p.pay(1200.00, \"000123\");\n        p.pay(89.90, \"Nur Aina\", \"Visa\", \"08/29\", \"123\");\n        System.out.printf(\"Total paid: RM %.2f%n\", p.getTotal());\n    }\n}\n", "Connection.java": "// 5. Counts the connections to the server with a static variable.\npublic class Connection {\n    private static int connections = 0;   // shared by all Connection objects\n    private boolean connected;            // this object's own state\n\n    // Creating an object establishes a connection.\n    public Connection() {\n        connected = true;\n        connections++;\n    }\n\n    // Disconnect once: a second call does not count again.\n    public void disconnect() {\n        if (connected) {\n            connected = false;\n            connections--;\n        }\n    }\n\n    public static void display() {\n        System.out.println(\"Connections to the server: \" + connections);\n    }\n}\n", "ConnectionTester.java": "public class ConnectionTester {\n    public static void main(String[] args) {\n        Connection a = new Connection();\n        Connection b = new Connection();\n        Connection c = new Connection();\n        Connection.display();\n        b.disconnect();\n        b.disconnect();          // already disconnected: no change\n        Connection.display();\n        Connection d = new Connection();\n        Connection.display();\n    }\n}\n"};
+
+// ---- object-view helpers
+const jstr=s=>s===null?'null':JSON.stringify(s);
+function codeView(id,lines,now){byId(id).replaceChildren(...lines.map((t,k)=>mk('span',t===''?' ':t,'line'+(now.includes(k)?' now':''))));}
+function objBox(title,fields,cls){const d=mk('div',undefined,'hobj'+(cls?' '+cls:''));d.appendChild(mk('b',title));const v=mk('div',undefined,'vars');fields.forEach(([n,val,c])=>{const s=mk('span',undefined,c||'');s.appendChild(mk('small',n));s.append(String(val));v.appendChild(s);});d.appendChild(v);return d;}
+function frameBox(name,vars,note){const d=mk('div',undefined,'frame top');d.appendChild(mk('b',name));const v=mk('div',undefined,'vars');vars.forEach(([n,val,c])=>{const s=mk('span',undefined,c||'');s.appendChild(mk('small',n));s.append(String(val));v.appendChild(s);});d.appendChild(v);if(note)d.appendChild(mk('small',note,'fnote'));return d;}
+function javaDouble(x){if(Number.isNaN(x))return 'NaN';if(!Number.isFinite(x))return x>0?'Infinity':'-Infinity';if(Object.is(x,-0))return '-0.0';const a=Math.abs(x);if(a!==0&&(a>=1e7||a<1e-3)){let [m,e]=x.toExponential().split('e');if(!m.includes('.'))m+='.0';return `${m}E${Number(e)}`;}return Number.isInteger(x)?x.toFixed(1):String(x);}
+
+// ---- 1a-1f: the Student class, part by part
+const STUDENT=programs['Student.java'].replace(/\n$/,'').split('\n');
+// 0-based line numbers of Student.java for each part (checked against the file)
+const Q1A={a:{now:[0,1,29],say:'A class definition: public class, the class name with a capital letter, and braces around everything in it. Save it as Student.java.'},b:{now:[2,3,4],say:'One private instance variable: every Student object has its own contactNumber. Private, so other classes must use the accessor and mutator.'},c:{now:[6,7,8,9],say:'The no-argument constructor: same name as the class, no return type. null means “no String yet”. (Java would set null anyway; writing it states the intent.)'},d:{now:[11,12,13,14],say:'A second constructor, overloaded by its parameter. this.contactNumber is the instance variable; contactNumber alone is the parameter.'},e:{now:[16,17,18,19,21,22,23],say:'The accessor returns the value; the mutator replaces it. Both are public: they are how other classes reach the private variable.'},f:{now:[25,26,27,28],say:'A void method that prints the value. It returns nothing, so a caller writes s.displayContactNumber(); as a statement on its own.'}};
+function q1a(){const p=Q1A[byId('q1aPart').value];codeView('q1aCode',STUDENT,p.now);byId('q1aSay').textContent=p.say;}
+byId('q1aPart').addEventListener('change',q1a);q1a();
+
+// ---- 1g-1h: try the object
+let q1gObj=null,q1gLog=[];
+function q1gShow(changed){byId('q1gHeap').replaceChildren(q1gObj?objBox('a Student object',[['contactNumber',jstr(q1gObj.num),changed?'chg':'']]):mk('p','(no object yet: create one)','emptyrow'));byId('q1gOut').textContent=q1gLog.join('\n');}
+byId('q1gNew').addEventListener('click',()=>{q1gObj={num:null};q1gLog.push('// new Student(): contactNumber is null');q1gShow(true);});
+byId('q1gNew2').addEventListener('click',()=>{q1gObj={num:byId('q1gNum').value};q1gLog.push(`// new Student(${jstr(byId('q1gNum').value)})`);q1gShow(true);});
+byId('q1gSet').addEventListener('click',()=>{if(!q1gObj){q1gLog.push('Exception in thread "main" java.lang.NullPointerException (s is null: create the object first)');q1gShow();return;}q1gObj.num=byId('q1gNum').value;q1gLog.push(`// s.setContactNumber(${jstr(q1gObj.num)})`);q1gShow(true);});
+byId('q1gShow').addEventListener('click',()=>{if(!q1gObj){q1gLog.push('Exception in thread "main" java.lang.NullPointerException (s is null: create the object first)');q1gShow();return;}q1gLog.push('Contact number: '+(q1gObj.num===null?'null':q1gObj.num));q1gShow();});
+q1gShow();
+
+// ---- 1i-1k
+choiceQuiz('q1jQuiz',['Animal cat = new Animal();','Animal cat = new Animal("cat");','Cat animal = new Cat();'],1,'The String argument selects the Animal(String type) constructor and records that this animal is a cat. The variable name cat is only a name.','1j asks for an object of the class Animal that represents a cat: which constructor can record “cat”?');
+
+// ---- 2: Digit
+function q2(){const n=intValue('q2N');if(n===null){tileRow('q2Tiles',[]);setTrace('q2Trace',[]);byId('q2Out').textContent='Enter a whole number in the int range.';return;}let m=Math.abs(n),p=1;const rows=[['product = 1','taken']],digits=[];do{const d=m%10;digits.unshift(d);p*=d;rows.push([`last digit = ${m} % 10 = ${d} · product = ${p} · n = ${m} / 10 = ${Math.floor(m/10)}`,d===0?'skipped':'taken']);m=Math.floor(m/10);}while(m>0);rows.push(['n is 0: the loop ends','taken']);
+tileRow('q2Tiles',digits.map((d,i)=>[d,i===0?'first':'',d===0?'':'hit']));setTrace('q2Trace',rows);byId('q2Out').textContent=`Digit multiplication of ${n} = ${p}`+(Math.abs(p)>2147483647?'\n(this product is larger than an int can hold; Java would overflow)':'');}
+byId('q2N').addEventListener('input',q2);q2();
+
+// ---- 3: Coordinate
+function q3(){const x=Number(byId('q3X').value),y=Number(byId('q3Y').value);if(!Number.isFinite(x)||!Number.isFinite(y)||byId('q3X').value===''||byId('q3Y').value===''){byId('q3Out').textContent='Enter two numbers.';return;}
+byId('q3Code').textContent=`Coordinate p = new Coordinate();\np.setX(${javaDouble(x)});\np.setY(${javaDouble(y)});\np.display();`;byId('q3Out').textContent=`x-coordinate: ${javaDouble(x)}, y-coordinate: ${javaDouble(y)}`;
+const svg=byId('q3Plot'),ns='http://www.w3.org/2000/svg',E=(t,a)=>{const e=document.createElementNS(ns,t);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));return e;};svg.replaceChildren();for(let i=-10;i<=10;i++){svg.append(E('line',{x1:i*10,y1:-100,x2:i*10,y2:100,stroke:i===0?'#51657b':'#d7e3ee','stroke-width':i===0?1.5:.6}),E('line',{x1:-100,y1:i*10,x2:100,y2:i*10,stroke:i===0?'#51657b':'#d7e3ee','stroke-width':i===0?1.5:.6}));}
+const cx=Math.max(-100,Math.min(100,x*10)),cy=Math.max(-100,Math.min(100,-y*10));svg.append(E('circle',{cx,cy,r:5,fill:'#c0562a'}));const t=E('text',{x:cx+7,y:cy-7,'font-size':11,fill:'#092b58','font-family':'Consolas,monospace'});t.textContent=`(${javaDouble(x)}, ${javaDouble(y)})`;svg.append(t);}
+['q3X','q3Y'].forEach(id=>byId(id).addEventListener('input',q3));q3();
+
+// ---- 4: Payment overloads
+let q4Total=0,q4Log=[];
+const Q4F={cash:[],cheque:[['chequeNumber','000123']],card:[['cardHolder','Nur Aina'],['cardType','Visa'],['expiryDate','08/29'],['validationCode','123']]};
+function q4Fields(){const t=byId('q4Type').value;byId('q4Extra').replaceChildren(...Q4F[t].map(([n,v])=>{const d=mk('div');d.style.flex='1 1 180px';const l=mk('label',n);l.htmlFor='q4f_'+n;const i=document.createElement('input');i.type='text';i.id='q4f_'+n;i.value=v;i.maxLength=24;i.autocomplete='off';i.addEventListener('input',q4Preview);d.append(l,i);return d;}));q4Preview();}
+function q4Args(){const t=byId('q4Type').value;return Q4F[t].map(([n])=>byId('q4f_'+n).value);}
+function q4Preview(){const t=byId('q4Type').value,args=q4Args();byId('q4Call').textContent=`p.pay(${[byId('q4Amt').value.trim()||'?',...args.map(a=>JSON.stringify(a))].join(', ')});`;const n=1+args.length;fillRows('q4Rows',[['pay(double amount)',n===1?'yes: 1 argument':'no: needs 1 argument'],['pay(double amount, String chequeNumber)',n===2?'yes: a double and a String':'no: needs 2 arguments'],['pay(double amount, String cardHolder, String cardType, String expiryDate, String validationCode)',n===5?'yes: a double and four Strings':'no: needs 5 arguments']]);}
+byId('q4Type').addEventListener('change',q4Fields);byId('q4Amt').addEventListener('input',q4Preview);
+byId('q4Pay').addEventListener('click',()=>{const raw=byId('q4Amt').value.trim(),amt=Number(raw);if(raw===''||!Number.isFinite(amt)||amt<0){q4Log.push('Enter an amount of 0 or more.');byId('q4Out').textContent=q4Log.join('\n');return;}const t=byId('q4Type').value,a=q4Args();q4Total+=amt;
+q4Log.push(t==='cash'?`Cash payment of RM ${javaFixed(amt,2)}`:t==='cheque'?`Cheque payment of RM ${javaFixed(amt,2)}, cheque no. ${a[0]}`:`${a[1]} card payment of RM ${javaFixed(amt,2)} by ${a[0]}, expires ${a[2]}, code ${a[3]}`);byId('q4Out').textContent=q4Log.join('\n')+`\n// p.getTotal() is now ${javaDouble(q4Total)}`;});
+byId('q4Reset').addEventListener('click',()=>{q4Total=0;q4Log=[];byId('q4Out').textContent='// Payment p = new Payment();  total = 0.0';});
+q4Fields();byId('q4Out').textContent='// Payment p = new Payment();  total = 0.0';
+
+// ---- 5: Connection
+let q5Objs=[],q5Count=0,q5Log=[];
+function q5Show(say){byId('q5Class').replaceChildren(frameBox('Connection (the class)',[['connections (static)',q5Count,'chg']],'one count, shared by every object'));byId('q5Heap').replaceChildren(...q5Objs.map((o,i)=>{const b=objBox(`c${i+1}`,[['connected',String(o)]],o?'':'gone');if(o){const btn=mk('button',`c${i+1}.disconnect()`,'secondary');btn.type='button';btn.addEventListener('click',()=>{q5Objs[i]=false;q5Count--;q5Show(`c${i+1} disconnected: connections went down to ${q5Count}.`);});b.appendChild(btn);}else{const btn=mk('button',`c${i+1}.disconnect() again`,'secondary');btn.type='button';btn.addEventListener('click',()=>q5Show(`c${i+1} is already disconnected, so the count stays at ${q5Count}.`));b.appendChild(btn);}return b;}));byId('q5Out').textContent=q5Log.join('\n');byId('q5Say').textContent=say||'';}
+byId('q5New').addEventListener('click',()=>{if(q5Objs.length>=6){q5Show('This model shows up to six objects. Start again.');return;}q5Objs.push(true);q5Count++;q5Show(`Creating c${q5Objs.length} established a connection: the constructor added 1.`);});
+byId('q5Show').addEventListener('click',()=>{q5Log.push('Connections to the server: '+q5Count);q5Show();});
+byId('q5Reset').addEventListener('click',()=>{q5Objs=[];q5Count=0;q5Log=[];q5Show();});q5Show();
+document.querySelectorAll(".downloadJava").forEach(b=>b.onclick=()=>download(programs[b.dataset.program],b.dataset.program));
+</script></body></html>

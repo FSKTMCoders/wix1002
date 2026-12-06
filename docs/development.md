@@ -6,7 +6,7 @@
 
 The site is static HTML, CSS, and JavaScript served directly by GitHub Pages. There is no application backend, Java execution service, package manifest, site generator, or build step. Browser interactions use JavaScript; Java source is teaching content or a downloadable model to run separately with a JDK.
 
-Each section has an index page and 14 teaching-week directories, each containing `index.html`. Weeks 1–10 contain released materials in every section, except notice pages: the Week 6 tutorial and lab pages are Viva 1 Questions Released notices and the Week 9 tutorial and lab pages are Viva 2 Session notices (there is no tutorial or lab in those weeks), and the Week 8 lecture page is an Online Mid-Semester Test notice (there is no lecture that week). Weeks 11–14 currently contain availability placeholders. Most released weekly pages keep their styles and scripts inline. Tutorial 0 uses separate shared files.
+Each section has an index page and 14 teaching-week directories, each containing `index.html`. Weeks 1–11 contain released materials in every section, except notice pages: the Week 6 tutorial and lab pages are Viva 1 Questions Released notices and the Week 9 tutorial and lab pages are Viva 2 Session notices (there is no tutorial or lab in those weeks), and the Week 8 lecture page is an Online Mid-Semester Test notice (there is no lecture that week). Weeks 12–14 currently contain availability placeholders. Most released weekly pages keep their styles and scripts inline. Tutorial 0 uses separate shared files.
 
 ## Preview locally
 
@@ -45,7 +45,7 @@ Use HTTP preview when checking module imports, downloads, and storage. Opening a
 - Landing pages load the UM logo from the university portal. External reference sites and the logo need a network connection.
 - Three.js is stored locally and dynamically imported by `landing-motion.js`. The animation supports reduced-motion preferences and a static fallback if WebGL is unavailable.
 - Week 2's tutorial and lab PDFs are stored alongside their pages. The lab also includes `source-figure-000.jpg`.
-- Week 3's tutorial and lab PDFs, and Lab 2's Java-model ZIP, are embedded as data URLs. Individual Java downloads may be generated from page content with `Blob` URLs. Retain these payloads when editing surrounding markup. The Week 4, 5, 7, 8, and 10 tutorials and labs instead store their PDFs and the Lab 3–7 ZIPs as separate files beside each page; Lab 7 also keeps its original data files, `Lab07.zip`.
+- Week 3's tutorial and lab PDFs, and Lab 2's Java-model ZIP, are embedded as data URLs. Individual Java downloads may be generated from page content with `Blob` URLs. Retain these payloads when editing surrounding markup. The Week 4, 5, 7, 8, 10, and 11 tutorials and labs instead store their PDFs and the Lab 3–8 ZIPs as separate files beside each page; Lab 7 also keeps its original data files, `Lab07.zip`, and Tutorial 8 has its own models ZIP.
 - Selected tutorial/lab scripts use local storage with page-specific keys. Preserve keys and saved-field identifiers when making compatible edits; changing them can disconnect existing saved work. Document an intentional reset if a content change requires one.
 - Shared stylesheets on landing pages include query-string versions. If changing a cache version, update the relevant references consistently.
 
