@@ -67,7 +67,7 @@ Update the [README materials table](../README.md#available-materials) and curren
 
 ## Manage NEW banners separately
 
-The homepage currently highlights **Week 9** as NEW: the **File Input and Output & Vibe Coding** lecture, alongside two **Viva 2 Session** notices that link to `tutorials/week9/` and `labs/week9/` and show “—” in place of a worksheet number (there is no tutorial or lab in Week 9). The highlights moved with the Week 9 release; the Week 10 and Week 11 releases left them unchanged. NEW banners are an editorial choice, separate from whether a page is available. Publishing or correcting material should retain the current highlights unless the release update also calls for moving them.
+The homepage currently highlights **Week 10** as NEW: the **Classes and Objects & Vibe Coding** lecture, **Tutorial 7** and **Lab 7** (File Input and Output). The Week 10 and Week 11 releases left the highlights on Week 9; they were moved to Week 10 in a separate update. NEW banners are an editorial choice, separate from whether a page is available. Publishing or correcting material should retain the current highlights unless the release update also calls for moving them.
 
 When moving a highlight, update the corresponding featured card in root `index.html`: its link, displayed week or worksheet number, heading, description, and call to action. The current featured cards use `.available` and `.new-release`; retain the reduced-motion treatment for the animation. Check all three cards rather than assuming their labels share the same number.
 
