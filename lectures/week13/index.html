@@ -1,1 +1,704 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="WIX1002 Week 13 lectures materials."><title>Week 13 Lectures · WIX1002</title><link rel="stylesheet" href="../../assets/course.css"></head><body><header><div class="topbar"><a href="../../" aria-label="WIX1002 course home"><img class="logo" src="https://portal.um.edu.my/frontpage-umportal/assets/images/img-logo-UM-new.webp" alt="Universiti Malaya"></a><span class="courselabel">WIX1002 · LECTURES</span><nav class="topnav" aria-label="Course navigation"><a href="../../lectures/" aria-current="page">Lectures</a><a href="../../labs/">Labs</a><a href="../../tutorials/">Tutorials</a></nav></div></header><main><div class="placeholder"><div class="eyebrow">WIX1002 · LECTURES · WEEK 13</div><h1>Lecture notes<br><span>coming soon</span></h1><p>Week 13 lectures materials have not been released yet.</p><div class="actions"><a class="open" href="../">All weekly lectures</a><a class="secondary" href="../../">Course home</a></div></div></main><footer><span>Faculty Of Computer Science and Information Technology<br>Universiti Malaya</span><span>WIX1002 · Fundamentals of Programming</span></footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="WIX1002 Week 13 exception handling for JDK 27: what an exception is, stack traces, the Throwable hierarchy, checked and unchecked exceptions, try, catch and finally with a flow stepper, when finally does not run, multiple catch blocks and their order, multi-catch, a which-catch checker, nested try, throws and a propagation stepper, custom exception classes, try-with-resources, common errors, and vibe coding review."><title>Week 13 · Exception Handling &amp; Vibe Coding · WIX1002</title><style>
+:root{--ink:#18304b;--navy:#092b58;--blue:#175db0;--teal:#087f83;--gold:#efbd44;--paper:#f5f8fc;--line:#d7e3ee;--muted:#51657b}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;font:18px/1.65 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}a{color:var(--blue)}button,input{font:inherit}button,a.button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ecad27;outline-offset:4px}header{height:82px;background:white;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 30px;border-bottom:1px solid var(--line);gap:20px}.brand{display:flex;align-items:center;gap:20px}.brand img{width:188px;height:55px;object-fit:contain}.brand small{font-size:13px;line-height:1.45;color:var(--muted);border-left:1px solid var(--line);padding-left:20px}.tools{display:flex;gap:8px;align-items:center}.secondary{background:white;border:1px solid #b7cce0;color:var(--navy);border-radius:8px;padding:8px 15px;font-size:14px}.button{background:var(--navy);color:white;border:0;border-radius:8px;padding:11px 20px;display:inline-block;text-decoration:none;font-size:16px}.progress{height:3px;background:var(--gold);position:fixed;top:81px;left:0;z-index:30;width:0}.layout{display:grid;grid-template-columns:275px minmax(0,1fr);max-width:1600px;margin:auto}aside{position:sticky;top:85px;height:calc(100vh - 85px);overflow:auto;padding:26px 20px 40px;border-right:1px solid var(--line)}aside h3{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin:0 12px 16px}nav a{display:flex;gap:12px;padding:10px 12px;font-size:13px;line-height:1.4;color:var(--muted);text-decoration:none;border-radius:7px}nav a span{font-weight:700;color:#899aaf}nav a:hover,nav a.active{background:#e5eef9;color:var(--navy)}main{min-width:0;padding:34px 45px 80px}.lesson{background:white;border:1px solid var(--line);border-radius:16px;padding:44px;margin-bottom:32px;box-shadow:0 4px 14px #15375504;scroll-margin-top:100px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:3px;color:var(--teal)}.eyebrow span{color:#8b9eb3}h2{font-size:clamp(30px,3vw,46px);line-height:1.2;letter-spacing:-1.2px;color:var(--navy);margin:14px 0 18px}h3{font-size:21px;line-height:1.35;color:var(--navy);margin:16px 0 10px}p{margin:12px 0}.lead{font-size:21px;line-height:1.55;color:var(--muted);margin-bottom:28px}.accent{color:var(--teal)}.instructor{font-size:22px;font-weight:650}.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}.bigidea{font-size:26px;line-height:1.4;margin:28px 0}.heroart{padding:35px;background:#edf5fb;border-radius:20px;text-align:center}.orbit{border:1px solid #b8cce0;border-radius:10px;background:white;padding:14px;font-size:18px;font-weight:600}.orbit.dark{color:white;background:var(--navy);border:0}.linkline{width:2px;height:25px;background:var(--teal);margin:auto}.heroart p{font-size:14px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}.cards article{border-top:3px solid var(--teal);padding:8px 19px 18px;background:#f4f8fc;border-radius:0 0 9px 9px}.cards p{margin-bottom:0}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin:22px 0}.split>div{min-width:0}.callout{border-left:4px solid var(--teal);background:#eaf7f5;border-radius:0 8px 8px 0;padding:18px 22px;margin:24px 0}.activity{border:1px solid #eed58e;background:#fff9e8;padding:20px 24px;border-radius:10px;margin:24px 0}.activity>b{color:#80601a}.note,.source{font-size:14px;color:var(--muted);margin:20px 0}.note{padding-top:15px;border-top:1px solid var(--line)}pre{background:#102943;color:#e4f2ff;border-radius:10px;padding:22px;overflow:auto;font:15px/1.8 Consolas,"Courier New",monospace;tab-size:4;margin:15px 0}code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:#eaf0f7;padding:2px 5px;border-radius:4px;color:#164880}pre code{background:none;padding:0;color:inherit;font-size:inherit}.tablewrap{overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:16px;text-align:left}th{background:#edf3fa;color:var(--navy);font-size:13px;letter-spacing:.3px}th,td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600}details{border:1px solid var(--line);border-radius:8px;margin:15px 0;background:#fbfdff}summary{cursor:pointer;font-weight:600;padding:15px 19px;color:var(--navy)}details>div,details>p,details>pre{margin:0;padding:0 20px 20px}details>pre{margin:10px 20px 20px;padding:16px}ul,ol{padding-left:24px}li{padding-left:5px;margin:8px 0}.steps{list-style:none;counter-reset:step;padding:0}.steps li{counter-increment:step;position:relative;border-bottom:1px solid var(--line);padding:16px 0 16px 58px;margin:0}.steps li::before{content:counter(step);position:absolute;left:0;top:18px;width:34px;height:34px;border-radius:50%;background:#e7f1fb;color:var(--blue);font-weight:700;text-align:center;line-height:34px}.steps p{margin:5px 0}.ipo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.ipo article{background:#edf4fb;padding:22px;border-radius:12px}.ipo article:nth-child(2){background:#e9f7f4}.ipo article:nth-child(3){background:#fff6da}.ipo span{font-size:12px;letter-spacing:2px;font-weight:700}.ipo label{display:block;font-size:14px}.ipo input{width:100%;border:1px solid #b9cddd;border-radius:6px;padding:10px;background:white}.result{font-size:23px;font-weight:700;color:var(--navy);display:block;margin-top:20px;overflow-wrap:anywhere}.symbols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;text-align:center;font-size:14px}.symbols svg{width:100%;height:90px;fill:#edf4fb;stroke:#175db0;stroke-width:2}.symbols p{margin:5px 0}.flowchart{width:100%;max-height:650px;background:#f7faff;border-radius:12px;padding:10px}.flowchart rect,.flowchart g path{fill:#e4f1fa;stroke:#244f80;stroke-width:2}.flowchart g:has(path) path{fill:#edf8f1}.flowchart text{font:17px "Segoe UI",sans-serif;fill:#18304b}.flowchart .arrow{fill:none;stroke:#244f80;stroke-width:2}.tint{background:#eef4fa;padding:20px;border-radius:10px}.quizitem{padding:24px 0;border-bottom:1px solid var(--line)}.quizitem h3{font-size:19px}.answers{display:grid;gap:8px}.answers button{text-align:left;background:white;border:1px solid #bfd2e4;border-radius:7px;padding:12px 16px;color:var(--ink);font-size:16px}.answers button.selected{border:2px solid var(--blue);background:#eef5ff}.feedback{font-size:16px;padding:12px 0}.correct{color:#076d50}.incorrect{color:#8c431c}.bottomnav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);padding:10px 30px;display:none;align-items:center;justify-content:center;gap:22px;z-index:30}.bottomnav span{font-size:14px;color:var(--muted)}body.teach .layout{display:block;max-width:1250px}body.teach aside{display:none}body.teach main{padding:26px 35px 95px}body.teach .lesson{display:none;margin:0;min-height:calc(100vh - 215px)}body.teach .lesson.current{display:block}body.teach .bottomnav{display:flex}body.teach h2{font-size:42px}footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 50px}#menuButton{display:none}
+@media(max-width:1100px){.layout{grid-template-columns:230px minmax(0,1fr)}main{padding:25px}.lesson{padding:30px}.three,.ipo{grid-template-columns:1fr}.three pre{font-size:14px}.hero{grid-template-columns:1fr}.heroart{display:none}.symbols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){body{font-size:17px}header{padding:10px 15px;height:76px}.brand img{width:145px;height:48px}.brand small{display:none}.tools{gap:5px}.secondary{padding:7px 9px;font-size:12px}.progress{top:75px}#menuButton{display:block}.layout{display:block}aside{display:none;position:fixed;top:76px;left:0;background:white;z-index:19;width:min(340px,90vw);height:calc(100vh - 76px)}body.menu-open aside{display:block}main{padding:18px 12px 50px}.lesson{padding:24px 19px;border-radius:10px}.cards,.split{grid-template-columns:1fr;gap:16px}h2,body.teach h2{font-size:31px}.lead{font-size:19px}.symbols{grid-template-columns:repeat(2,1fr)}body.teach main{padding:18px 12px 90px}.bottomnav{padding:10px}pre{font-size:13px;padding:16px}th,td{padding:12px;font-size:14px}.instructor{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,aside,.tools,.progress,.bottomnav,footer,.button,.secondary{display:none!important}.layout{display:block}main{padding:0}.lesson,body.teach .lesson{display:block!important;min-height:0;border:0;box-shadow:none;padding:16px 0;margin:0 0 30px;break-inside:auto}h2{font-size:27px}.lead{font-size:17px}body{background:white;font-size:13px}pre{white-space:pre-wrap;background:#f0f4f9;color:#162c43;font-size:11px}h2,h3,summary{break-after:avoid}tr,pre,.cards article,.activity{break-inside:avoid}.flowchart{max-height:430px}details>div,details>p{display:block}.heroart{display:none}table{font-size:12px}.quizitem{break-inside:avoid}}
+
+/* Larger lecture typography and explicit form contrast. */
+:root{color-scheme:light}body{font-size:22px;line-height:1.65}.layout{max-width:1800px;grid-template-columns:270px minmax(0,1fr)}main{padding:32px}.lesson{padding:40px}h2,body.teach h2{font-size:clamp(38px,3.5vw,54px)}h3{font-size:26px}.lead{font-size:26px}.instructor{font-size:27px}.bigidea{font-size:31px}.eyebrow{font-size:15px}nav a{font-size:16px}nav a span{font-size:14px}.note,.source{font-size:18px}.brand small{font-size:15px}.secondary{font-size:16px}.button{font-size:20px}.bottomnav span{font-size:18px}pre{font-size:19px;line-height:1.8}table{font-size:20px}th{font-size:17px}.symbols{font-size:19px}.symbols svg{height:110px}.result{font-size:30px}.ipo label{font-size:19px}.ipo span{font-size:16px}.quizitem h3{font-size:24px}.answers button,.feedback{font-size:21px}.orbit{font-size:23px}.heroart p{font-size:18px}.flowchart text{font-size:20px}body.teach .layout{max-width:1600px}.three{grid-template-columns:1fr}.three article{display:grid;grid-template-columns:1fr 1.5fr;column-gap:25px}.three article h3{grid-column:1;grid-row:1}.three article p{grid-column:1;grid-row:2}.three article pre{grid-column:2;grid-row:1 / span 3;font-size:19px;white-space:pre-wrap}.ipo input,.circlelab input{color:#092b58!important;-webkit-text-fill-color:#092b58!important;caret-color:#092b58;opacity:1;color-scheme:light;background:#fff!important;border:2px solid #829fbc;border-radius:8px;font:700 27px/1.4 "Segoe UI",Arial,sans-serif;width:100%;min-height:64px;padding:12px 16px}.ipo input::selection,.circlelab input::selection{background:#cfe5ff;color:#092b58}input:focus-visible{outline:3px solid #e4af29;outline-offset:3px}#screenStatus:not(:empty){position:fixed;top:90px;right:25px;max-width:420px;background:#fff7df;border:1px solid #e3c471;padding:15px;z-index:100;font-size:18px;border-radius:8px}.newvisual{background:#f3f8fe;border:1px solid #cbdced;border-radius:15px;padding:26px;margin:28px 0 34px}.newvisual>svg{display:block;width:100%;height:auto}.newvisual figcaption{font-size:18px;color:#4d647c;margin-top:20px;line-height:1.6}.vtitle{font:700 23px "Segoe UI",Arial,sans-serif;fill:#092b58}.vsub{font:20px "Segoe UI",Arial,sans-serif;fill:#3d5872}.visualkicker,.languagevisual span,.javajourney span,.aiworkflow span,.formularesult span{font-size:15px;color:#087f83;letter-spacing:1.3px;font-weight:700;display:block;margin-bottom:10px}.languagevisual,.javajourney,.aiworkflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.languagevisual>div,.javajourney>div,.aiworkflow>div{padding:20px;background:#fff;border:1px solid #cfdeee;border-radius:10px;min-width:0}.languagevisual strong,.javajourney strong,.aiworkflow strong{display:block;font-size:25px;color:#092b58;margin-bottom:15px}.languagevisual code,.javajourney code{display:block;overflow-wrap:anywhere;font-size:18px;margin-bottom:15px}.languagevisual p,.aiworkflow p{font-size:20px}.languagevisual figcaption{grid-column:1 / -1}.binary{font:23px Consolas,monospace;letter-spacing:2px;color:#175db0;padding:8px;background:#eef5fd}.javajourney small{font-size:19px;display:block;color:#4d647c}.javajourney small code{display:inline;font-size:inherit}.platforms{margin:20px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px;font-size:20px}.platforms span{padding:8px 20px;border:1px solid #aac6e1;border-radius:6px;background:#fff}.selectionlab,.circlelab{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.selectionlab figcaption,.circlelab figcaption{grid-column:1 / -1}.selectionlab label,.circlelab label{font-size:22px;font-weight:600;display:block}.selectionlab input{width:100%;margin:22px 0 4px;accent-color:#175db0;min-height:25px}.rangelabels{display:flex;justify-content:space-between;font-size:18px}.decisionoutput{border-left:4px solid #087f83;padding:20px;background:#e2f5ee;border-radius:0 12px 12px 0}.decisionoutput strong{display:block;font-size:27px;margin:15px 0}.decisionoutput p{font-size:20px}.classframe{padding:22px;border:3px solid #175db0;border-radius:12px;color:#175db0}.methodframe{padding:20px;border:3px solid #087f83;border-radius:10px;margin-top:18px;color:#087f83}.statementframe{padding:18px;border-left:5px solid #bb870b;background:#fff6d9;color:#18304b;margin-top:18px}.statementframe code{font-size:22px;overflow-wrap:anywhere}.statementframe p{font-size:20px}.feedbackstrip{background:#e1f2ed;border-left:5px solid #087f83;padding:18px;margin-top:20px;font-size:21px}.circlelab svg{width:100%;height:auto}.formularesult{padding:18px;background:white;border-radius:9px;margin-top:18px;border:1px solid #cbdced}.formularesult output{font-size:28px;font-weight:700;color:#092b58}#circleFeedback{font-size:19px}.heroart{display:block}
+@media(max-width:1200px){.languagevisual,.javajourney,.aiworkflow{grid-template-columns:1fr}.languagevisual figcaption{grid-column:1}.newvisual>svg{min-width:650px}.newvisual:has(>svg){overflow-x:auto}.ipo{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.heroart{padding:20px}.newvisual .vsub{font-size:21px}.symbols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){body{font-size:20px}header{height:auto;min-height:112px;flex-wrap:wrap;padding:10px 14px;gap:9px}.brand{width:100%}.brand img{width:165px;height:45px}.tools{width:100%;justify-content:space-between}.secondary{font-size:13px;padding:7px 9px}.progress{top:111px}aside{top:112px;height:calc(100vh - 112px)}html{scroll-padding-top:128px}.lesson{scroll-margin-top:128px;padding:25px 20px}main{padding:16px 12px}.lead{font-size:23px}h2,body.teach h2{font-size:36px}h3{font-size:25px}.instructor{font-size:23px}.bigidea{font-size:26px}pre{font-size:17px}.note,.source{font-size:17px}th,td{font-size:18px;padding:12px}.selectionlab,.circlelab{grid-template-columns:1fr}.selectionlab figcaption,.circlelab figcaption{grid-column:1}.three article{display:block}.three article pre{font-size:17px}.newvisual{padding:18px;margin:25px 0}.statementframe code{font-size:17px}.classframe,.methodframe{padding:15px}.heroart p{font-size:18px}.symbols{font-size:17px;grid-template-columns:repeat(2,1fr)}.button{font-size:18px}body.teach main{padding-bottom:100px}.bottomnav span{font-size:16px}}
+@media print{.newvisual{break-inside:avoid;padding:15px;margin:16px 0}.newvisual>svg{min-width:0;max-height:240px}.newvisual figcaption{font-size:11px}.languagevisual,.javajourney,.aiworkflow{grid-template-columns:repeat(3,1fr)}.languagevisual strong,.javajourney strong,.aiworkflow strong{font-size:16px}.newvisual p,.newvisual small{font-size:12px}.newvisual span,.languagevisual code,.javajourney code{font-size:10px}body{font-size:13px}h2,body.teach h2{font-size:27px}h3{font-size:18px}.lead{font-size:17px}table,th,td{font-size:12px}pre,.three article pre{font-size:11px}.note{font-size:11px}.circlelab{grid-template-columns:1fr 1fr}.formularesult output{font-size:18px}.ipo input,.circlelab input{font-size:18px;min-height:40px}#screenStatus{display:none}}
+.facultyname{font-size:25px;line-height:1.55;color:var(--navy);margin:0 0 25px}.facultyname strong{font-weight:700;display:inline-block;margin-top:8px}@media(max-width:760px){.facultyname{font-size:22px}}@media print{.facultyname{font-size:17px}}.coursehome{display:inline-block;color:#087f83;font-size:20px;font-weight:650;text-decoration:none;margin:0 0 22px;padding:8px 0}body.teach .coursehome{font-size:18px;margin-bottom:8px}@media print{.coursehome{display:none}}
+input[type=number],select{color:#092b58;background:#fff;border:2px solid #829fbc;border-radius:8px;font:700 25px/1.4 Arial;padding:12px;width:100%;max-width:340px;display:block;margin:12px 0}input[type=checkbox]{width:23px;height:23px;accent-color:#087f83;vertical-align:middle;margin-right:8px}label{font-size:22px;display:block}.controls{display:flex;flex-wrap:wrap;gap:25px}.trace{display:grid;gap:10px;margin:20px 0}.trace div{padding:12px 16px;border-left:4px solid #9fb3c9;background:#e9f0f7;font-size:21px}.trace div.taken{border-color:#087f83;background:#e2f4ee}.trace div.skipped{opacity:.65}.prompt{border:1px solid #cbdced;background:#f0f6fd;border-radius:12px;padding:25px}.download{margin-bottom:15px}pre{tab-size:4}.heroart .cards{font-size:20px}body.teach .lesson{height:auto} @media print{details{break-inside:auto}.download{display:none}.trace{display:block}}@media(max-width:760px){header{height:125px;display:grid;grid-template-columns:1fr;gap:4px;padding:8px 15px}.brand img{height:45px}.tools{display:flex;justify-content:flex-start;gap:5px}.tools .secondary{font-size:12px;padding:7px 8px}.progress{top:124px}aside{top:125px;height:calc(100vh - 125px)}.lesson{scroll-margin-top:140px}html{scroll-padding-top:140px}.controls{display:block}.controls label{margin:10px 0}.trace div{font-size:18px}label{font-size:20px}}
+@media print{body{font-size:13px}.lead{font-size:17px}h2,body.teach h2{font-size:27px}h3{font-size:18px}pre{font-size:11px}th,td{font-size:12px}.eyebrow,.note,.source{font-size:11px}.newvisual{padding:12px}.result{font-size:17px}.trace div{font-size:13px}.facultyname,.instructor{font-size:17px}input[type=number],select{font-size:15px}.cards{display:block}.cards article{margin-bottom:12px}}
+
+.countcells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:20px 0}.countcells span{display:block;text-align:center;padding:10px 0;border-radius:6px;font-weight:700;border:2px solid #b7cce0;background:#fff;color:#092b58}.countcells .added,.labelgrid .added{background:#e2f4ee;border-color:#087f83}.countcells .jump,.labelgrid .jump{background:#fff1d0;border-color:#bb870b}.countcells .skipped,.labelgrid .skipped{opacity:.45;background:#eef2f6}.labelgrid{display:grid;grid-template-columns:repeat(5,34px);grid-auto-rows:22px;gap:4px;margin:20px 0}.labelgrid span{border:2px solid #b7cce0;border-radius:4px;background:#fff}.newvisual>svg.compact{min-width:0;max-width:380px;margin:auto}#bugCode{min-height:150px}.controls input[type=number]{max-width:200px}.controls select{max-width:200px}#sentinelInput{color:#092b58;background:#fff;border:2px solid #829fbc;border-radius:8px;font:700 25px/1.4 Consolas,monospace;padding:12px;width:100%;margin:12px 0}@media(max-width:760px){.countcells{grid-template-columns:repeat(5,minmax(0,1fr))}#sentinelInput{font-size:19px}}@media print{.countcells span{padding:4px 0;font-size:12px}.labelgrid{grid-template-columns:repeat(5,20px);grid-auto-rows:12px}#sentinelInput{font-size:13px}}
+
+p code,li code,.callout code,.note code,td code{overflow-wrap:anywhere}.arr{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.arr span{min-width:62px;text-align:center;border:2px solid #b7cce0;border-radius:7px;background:#fff;padding:6px 6px 4px;font:700 22px/1.3 Consolas,"Courier New",monospace;color:#092b58}.arr span small{display:block;font:600 14px/1.3 "Segoe UI",Arial,sans-serif;color:#51657b}.arr span.hit{background:#e2f4ee;border-color:#087f83}.arr span.cmp{background:#fff1d0;border-color:#bb870b}.arr span.swap{background:#ffe3d6;border-color:#c0562a}.arr span.sorted{background:#e5eef9;border-color:#175db0}.arr span.final{color:#175db0;border-color:#175db0;background:#e5eef9}.arr span.out{opacity:.38}.arr span.bad{background:#fde6e1;border-color:#b5432a}.arr.small{gap:4px}.arr.small span{min-width:34px;font-size:16px;padding:3px 4px}.passes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.passes .arr{margin:6px 0;flex-wrap:nowrap}.passes .arr span{min-width:46px;font-size:19px}.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:17px;color:var(--muted);margin-top:10px}.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;border:2px solid;vertical-align:-2px;margin-right:6px}.grid2d{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:6px;max-width:640px;margin:15px 0}.grid2d .hdr{font-size:15px;color:#51657b;text-align:center;align-self:center;font-weight:600}.grid2d button{border:2px solid #b7cce0;border-radius:7px;background:#fff;padding:10px 4px;font:700 20px Consolas,monospace;color:#092b58}.grid2d button.rowsel{background:#eef5ff}.grid2d button.colsel{background:#f3f8ee}.grid2d button.hit{background:#e2f4ee;border-color:#087f83}.ragged>div{margin:4px 0;font-size:18px}.clock{display:grid;gap:10px}.clock div{font:19px/1.5 Consolas,monospace;background:#102943;color:#e4f2ff;padding:12px 16px;border-radius:8px;overflow-wrap:anywhere}.clock b{color:#efbd44;font:600 15px "Segoe UI",Arial,sans-serif;display:block}input[type=text]{color:#092b58;background:#fff;border:2px solid #829fbc;border-radius:8px;font:700 22px/1.4 Consolas,monospace;padding:12px;width:100%;display:block;margin:12px 0}textarea.inputbox{width:100%;min-height:130px;font:700 21px/1.5 Consolas,monospace;color:#092b58;border:2px solid #829fbc;border-radius:8px;padding:12px;background:#fff;margin:12px 0}.controls>div{min-width:0}select{max-width:100%!important}
+@media(max-width:760px){.arr span{min-width:44px;font-size:18px}.passes{grid-template-columns:1fr}.passes .arr span{min-width:38px;font-size:16px}.grid2d button{font-size:16px;padding:8px 2px}input[type=text],textarea.inputbox{font-size:18px}}
+@media print{.arr span{font-size:12px;min-width:28px;padding:2px}.arr span small{font-size:9px}.passes .arr span{font-size:12px;min-width:28px}.grid2d button{font-size:12px;padding:3px}.clock div{font-size:11px;background:#f0f4f9;color:#162c43}input[type=text],textarea.inputbox{font-size:13px;min-height:0}.legend{font-size:11px}}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.parts span{background:#fff;border:2px solid #b7cce0;border-radius:9px;padding:10px 12px;font-weight:600;color:#092b58;font-size:16px}.parts b{display:inline-block;width:26px;height:26px;border-radius:50%;background:#087f83;color:#fff;text-align:center;line-height:26px;margin-right:8px;font-size:14px}
+.memory{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}.memref{display:flex;gap:8px;align-items:center;font:700 20px Consolas,monospace;color:#092b58;padding-top:10px}.memrows>div{display:flex;gap:10px;align-items:center;margin:4px 0}.memrows>div>span{color:#51657b}.memrows .arr{margin:4px 0}.memory figcaption{flex-basis:100%}
+table.mini{font-size:15px}table.mini td,table.mini th{padding:8px 10px}
+.grid2d>span:not(.hdr){border:2px solid #b7cce0;border-radius:7px;background:#fff;padding:8px 4px;font:700 20px Consolas,monospace;color:#092b58;text-align:center}.grid2d>span small{display:block;font:600 13px "Segoe UI",Arial,sans-serif;color:#51657b}.grid2d>span.rowsel{background:#eef5ff}.grid2d>span.hit{background:#e2f4ee;border-color:#087f83}.grid2d.tot{grid-template-columns:auto repeat(3,minmax(0,1fr));max-width:560px}.grid2d.four{grid-template-columns:auto repeat(4,minmax(0,1fr));max-width:520px}.grid2d button.hdrbtn{font:600 14px "Segoe UI",Arial,sans-serif;padding:8px 6px;background:#edf3fa}.grid2d button.hdrbtn.on{background:#fff1d0;border-color:#bb870b}
+.passtable td{vertical-align:middle}.passtable .arr{margin:0}
+.bars{display:grid;gap:8px;margin-top:16px}.bars div{display:grid;grid-template-columns:minmax(120px,240px) 1fr auto;gap:10px;align-items:center;font-size:14px}.bars i{display:block;height:16px;background:#175db0;border-radius:4px}.bars b{font:600 14px Consolas,monospace}
+.rangebar{position:relative;height:22px;background:#e4ebf3;border-radius:11px;margin:18px 0 6px;overflow:hidden}.rangebar.slim{height:10px;margin:4px 0 12px}#gRange,#bvRange{position:absolute;top:0;bottom:0;background:#087f83;opacity:.75;transition:left .35s,width .35s}#gMark{position:absolute;top:-2px;bottom:-2px;width:4px;background:#bb870b}
+tr.hitrow td{background:#e2f4ee;font-weight:700}tr.cmprow td{background:#fff9e8}
+.stepgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}.stepgrid>div{min-width:0}
+pre.codelines{padding:14px 0;font-size:14px;line-height:1.55;white-space:pre}pre.codelines .line{display:block;padding:1px 16px;border-left:4px solid transparent}pre.codelines .line.now{background:#2d4a6b;border-left-color:#efbd44;color:#fff}
+.vars{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.vars span{background:#fff;border:1px solid #b7cce0;border-radius:7px;padding:5px 10px;font:700 17px Consolas,monospace;color:#092b58}.vars small{display:block;font:600 12px "Segoe UI",Arial,sans-serif;color:#51657b}
+.holdbox{display:inline-block;border:2px dashed #c0562a;border-radius:8px;padding:6px 12px;font:600 15px "Segoe UI",Arial,sans-serif;color:#8c431c;background:#fff}.holdbox span{font:700 20px Consolas,monospace;margin-left:6px}
+.say{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid #087f83;background:#e2f4ee;font-size:19px;line-height:1.5;color:#123}
+.ask{border:1px solid #eed58e;background:#fff9e8;border-radius:10px;padding:14px 18px;margin:14px 0}.ask>b{display:block;margin-bottom:10px;color:#5d4612}
+.qline{font-size:19px;font-weight:600;color:#092b58}.emptyrow{font-size:14px;color:#51657b;margin:4px 0}.result.bad{color:#8c431c}
+.arr.ptrs span small{white-space:nowrap}
+@media(max-width:900px){.stepgrid{grid-template-columns:1fr}}
+@media(max-width:760px){.parts{grid-template-columns:1fr}.grid2d>span:not(.hdr){font-size:16px;padding:6px 2px}.bars div{grid-template-columns:1fr;gap:4px}.say{font-size:16px}.vars span{font-size:15px}pre.codelines{font-size:12px}}
+@media print{.grid2d>span:not(.hdr){font-size:12px;padding:3px}.vars span{font-size:11px}.say{font-size:12px}pre.codelines{font-size:10px}.ask,.controls button{display:none}}
+/* Week 7 · methods visuals */
+.anat{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.anat button{font:700 22px/1.3 Consolas,"Courier New",monospace;border:2px solid #b7cce0;border-radius:8px;background:#fff;color:#092b58;padding:8px 12px}.anat button[aria-pressed=true]{background:#fff1d0;border-color:#bb870b}
+.frames{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}.frame{border:2px solid #b7cce0;border-radius:10px;background:#fff;padding:8px 12px}.frame>b{font:700 17px Consolas,monospace;color:#175db0}.frame.top{border-color:#087f83;box-shadow:0 0 0 3px #e2f4ee}.frame .vars{margin-top:6px}.vars span.chg{background:#e2f4ee;border-color:#087f83}.frame .fnote{display:block;font-size:14px;color:#51657b;margin-top:4px}
+.heap{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}.hobj{border:2px dashed #175db0;border-radius:10px;background:#fff;padding:8px 12px}.hobj>b{display:block;font:700 15px Consolas,monospace;color:#175db0}.hobj.gone{opacity:.45;border-color:#9fb3c9}.hobj .arr{margin:6px 0 0}.hobj .vars{margin-top:6px}.hobj .str{font:700 19px Consolas,monospace;color:#092b58;margin-top:4px;padding:2px 6px;border-radius:5px}.hobj .str.hit{background:#e2f4ee}
+pre.console{background:#102943;color:#e4f2ff;font:16px/1.6 Consolas,"Courier New",monospace;border-radius:8px;padding:10px 14px;min-height:46px;white-space:pre-wrap;margin:6px 0}
+.argmap{display:grid;gap:10px}.argmap code{font-size:21px;display:inline-block;padding:8px 12px;background:#fff;border:1px solid #cfdeee;overflow-wrap:anywhere}.argmap i{font-style:normal;padding:1px 5px;border-radius:5px}.argmap i.a1{background:#fff1d0;outline:2px solid #bb870b}.argmap i.a2{background:#e2f4ee;outline:2px solid #087f83}.argarrow{color:#51657b;font-weight:700;font-size:18px}
+.memline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}.cellbox,.objbox{display:inline-block;border:2px solid #175db0;border-radius:9px;background:#fff;padding:6px 14px;font:700 22px Consolas,monospace;color:#092b58;text-align:center}.cellbox small,.objbox small{display:block;font:600 14px "Segoe UI",Arial,sans-serif;color:#51657b}.objbox{border-style:dashed}.memline .arrow{font-size:28px;color:#087f83;font-weight:700}
+.chart{display:grid;gap:14px;justify-items:center}.chart .node{border:2px solid #175db0;border-radius:10px;background:#fff;padding:8px 14px;font:700 17px Consolas,monospace;color:#092b58;text-align:center}.chart .node small{display:block;font:500 14px "Segoe UI",Arial,sans-serif;color:#51657b}.chart .root{background:#092b58;color:#fff;border-color:#092b58}.chart .root small{color:#d6e4f3}.chart .kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;width:100%;border-top:3px solid #9fb3c9;padding-top:14px}.chart .leaf{margin-top:10px;border-style:dashed}
+.srline{font:600 17px Consolas,"Courier New",monospace;white-space:pre}.say.bad{border-left-color:#b5432a;background:#fde6e1}
+.callcheck .quizitem{padding:12px 0}.callcheck .quizitem pre{margin:6px 0 10px}.callcheck .answers{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.callcheck .answers{grid-template-columns:1fr}}
+@media(max-width:760px){.chart .kids{grid-template-columns:1fr}.chart .node{overflow-wrap:anywhere}.anat button{font-size:17px;padding:6px 9px}.argmap code{font-size:16px}.cellbox,.objbox{font-size:18px}.srline{font-size:13px}pre.console{font-size:14px}}
+@media print{.frame>b,.hobj>b{font-size:11px}.anat button{font-size:12px;padding:2px 5px}.argmap code,.cellbox,.objbox{font-size:12px}.chart .node{font-size:11px}.chart .node small{font-size:9px}pre.console{font-size:10px;background:#f0f4f9;color:#162c43}.srline{font-size:10px}.stepper .controls,.ask{display:none}}
+/* Week 11 · inheritance visuals */
+.objrow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:start;margin-top:12px}.objrow>div{min-width:0}
+.tree{display:grid;gap:12px;justify-items:center;margin:8px 0}.tree .node{border:2px solid #175db0;border-radius:10px;background:#fff;padding:8px 14px;font:700 18px Consolas,monospace;color:#092b58;text-align:center;cursor:pointer}.tree .node small{display:block;font:500 14px "Segoe UI",Arial,sans-serif;color:#51657b}.tree .node.root{background:#eef2f6;border-color:#9fb3c9;color:#51657b}.tree .node.sel{background:#fff1d0;border-color:#bb870b}.tree .kids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;border-top:3px solid #9fb3c9;padding-top:12px}.tree .arrowup{color:#51657b;font:600 15px "Segoe UI",Arial,sans-serif}
+table.members td{font-family:Consolas,monospace}table.members td.own{color:#087f83;font-weight:700}table.members td.inh{color:#175db0}table.members td.ovr{color:#8c431c;font-weight:700}table.members td.hid{color:#8b9eb3}
+.cmpgrid td.yes{color:#076d50;font-weight:700}.cmpgrid td.no{color:#8c431c;font-weight:700}.cmpgrid td{font-family:Consolas,monospace}
+.verdict{display:block;margin-top:12px;padding:12px 16px;border-radius:8px;font:600 18px/1.5 "Segoe UI",Arial,sans-serif}.verdict.ok{background:#e2f4ee;border-left:4px solid #087f83;color:#123}.verdict.err{background:#fde6e1;border-left:4px solid #b5432a;color:#5a2414}
+.oplist{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.oplist button{font:700 16px Consolas,"Courier New",monospace}
+.access td{text-align:center;font-family:Consolas,monospace}.access td:first-child{text-align:left}.access td.y{color:#076d50;font-weight:700}.access td.n{color:#8c431c}
+.quizitem h3,.say,.verdict,.answers button{overflow-wrap:anywhere}
+@media(max-width:900px){.objrow{grid-template-columns:1fr}}
+@media(max-width:760px){.tree .node{font-size:15px;padding:6px 8px}.tree .kids{grid-template-columns:1fr}.oplist button{font-size:14px;padding:6px 8px}.verdict{font-size:16px}}
+@media print{.oplist{display:none}.tree .node{font-size:11px}.verdict{font-size:11px}}
+.addtag{display:inline-block;vertical-align:middle;margin-left:10px;padding:2px 10px;border-radius:999px;background:#fff1d6;color:#80601a;font:700 13px/1.6 "Segoe UI",Arial,sans-serif;letter-spacing:.02em}.lead .addtag,.eyebrow .addtag{display:none}
+</style></head><body><header><div class="brand"><img src="https://portal.um.edu.my/frontpage-umportal/assets/images/img-logo-UM-new.webp" alt="Universiti Malaya logo"><small>WIX1002<br>Fundamentals of Programming</small></div><div class="tools"><button class="secondary" id="menuButton">Contents</button><button class="secondary" id="teachButton" aria-pressed="false">Teach mode</button><button class="secondary" id="fullscreenButton" aria-pressed="false">Fullscreen</button><button class="secondary" id="printButton">Print / PDF</button></div></header><div id="screenStatus" role="status" aria-live="polite"></div><div class="progress"></div><div class="layout"><aside><h3>Week 12 · Polymorphism</h3><nav><a href="#s1"><span>01</span>Exception Handling &amp; Vibe Coding</a><a href="#s2"><span>02</span>Learning outcomes and lesson route</a><a href="#s3"><span>03</span>Part A · What is an exception?</a><a href="#s4"><span>04</span>The exception hierarchy</a><a href="#s5"><span>05</span>Checked and unchecked: the slide examples</a><a href="#s6"><span>06</span>Part B · try, catch and finally</a><a href="#s7"><span>07</span>Step through try / catch / finally</a><a href="#s8"><span>08</span>Does finally always run?</a><a href="#s9"><span>09</span>Part C · Multiple catch blocks</a><a href="#s10"><span>10</span>Which catch catches it?</a><a href="#s11"><span>11</span>Nested try blocks</a><a href="#s12"><span>12</span>Part D · throws: exceptions in methods</a><a href="#s13"><span>13</span>Step through exception propagation</a><a href="#s14"><span>14</span>Defining your own exception class</a><a href="#s15"><span>15</span>Part E · try-with-resources</a><a href="#s16"><span>16</span>Practice: predict the output</a><a href="#s17"><span>17</span>Common exception errors</a><a href="#s18"><span>18</span>Vibe coding: review AI exception handling</a><a href="#s19"><span>19</span>Self-check and exit ticket</a><a href="#s20"><span>20</span>Key takeaways and practice</a><a href="#s21"><span>21</span>Source notes, corrections and references</a></nav></aside><main><a class="coursehome" href="../">← All weekly lectures</a><section id="s1" class="lesson"><div class="eyebrow">WEEK 13 <span>/ 01</span></div><h2>Exception Handling &amp; Vibe Coding</h2><p class="lead">Week 13 · WIX1002 Fundamentals of Programming · JDK 27</p><div class="hero"><div><p class="facultyname">Faculty Of Computer Science and Information Technology<br><strong>Universiti Malaya</strong></p><p class="instructor">Ts. Dr. Mohamad Hazim Md Hanif</p><p>Year 1 · Semester 1 · Bachelor of Computer Science</p><p class="bigidea">You are driving and a pothole suddenly appears ahead. Without a plan, you crash. With a plan, you steer around it and keep driving. Exception handling is that plan: when something goes wrong while the program runs, the program catches the problem, deals with it, and carries on.</p><a class="button" href="#s2">Start the lecture</a></div><div class="heroart"><div class="orbit dark">try { int r = 10 / 0; } catch (ArithmeticException e) { … }</div><div class="linkline"></div><div class="parts"><span><b>A</b>Exceptions and their hierarchy</span><span><b>B</b>try, catch and finally</span><span><b>C</b>Multiple and nested catch</span><span><b>D</b>throws and custom exceptions</span><span><b>E</b>try-with-resources</span></div><p>Expect the pothole; plan the swerve.</p></div></div></section><section id="s2" class="lesson"><div class="eyebrow">WEEK 13 <span>/ 02</span></div><h2>Learning outcomes and lesson route</h2><p class="lead">From “the program crashed” to “the program noticed, recovered and carried on”.</p><ol><li>Explain what an exception is, what happens when one is thrown and not caught, and read a stack trace.</li><li>Place exception classes in the <code>Throwable</code> hierarchy and tell checked exceptions from unchecked ones.</li><li>Write <code>try</code>, <code>catch</code> and <code>finally</code> blocks and trace the order in which they run, including the cases where <code>finally</code> does not run.</li><li>Order multiple catch blocks correctly, combine types with multi-catch <code>|</code>, and trace nested try blocks.</li><li>Declare exceptions with <code>throws</code>, raise them with <code>throw</code>, and trace how an exception travels up the call stack.</li><li>Define a custom checked exception class with two constructors.</li><li>Close resources automatically with try-with-resources.</li><li>Review AI-generated input-validation code for exception-handling bugs.</li></ol><div class="callout">Route: Week 12 recap → <b>A</b> what an exception is, the hierarchy, checked and unchecked → <b>B</b> try, catch, finally, a flow stepper, when finally does not run → <b>C</b> multiple catch, a “which catch catches it?” checker, nested try → <b>D</b> <code>throws</code>, a propagation stepper, custom exceptions → <b>E</b> try-with-resources → practice, errors → vibe coding review → self-check.</div><div class="activity"><b>Try it first · Week 12 recap</b><p>Week 12 recap. <code>Animal a = new Cat();</code> then <code>Dog d = (Dog) a;</code> Does it compile? What happens when it runs?</p></div><details><summary>Reveal answer</summary><div><p>It compiles, because an <code>Animal</code> variable might refer to a Dog. At run time the object is a Cat, so the JVM throws a <code>ClassCastException</code> and, with nothing to catch it, the program stops. That is an <strong>exception</strong>. Week 12 avoided it with <code>instanceof</code>; this week shows what an exception is and how to catch and handle one.</p></div></details><p class="note">This week's <a href="../../tutorials/week13/">Tutorial 10</a> and <a href="../../labs/week13/">Lab 10</a> practise the Week 12 lecture, Polymorphism.</p></section><section id="s3" class="lesson"><div class="eyebrow">WEEK 13 <span>/ 03</span></div><h2>Part A · What is an exception?</h2><p class="lead">An error condition that happens while the program runs.</p><div class="split"><div><figure class="newvisual"><span class="visualkicker">THE POTHOLE</span><div class="tree"><div class="node root">The program is running<small>a statement meets a problem: 10 / 0, a missing file, a bad index</small></div><span class="arrowup">↓ an exception is thrown</span><div class="kids"><div class="node">No handling<small>crash: the program stops and prints a stack trace</small></div><div class="node">With handling<small>swerve: a catch block deals with it and the program continues</small></div></div></div><figcaption>The same pothole; the outcome depends on whether the program planned for it.</figcaption></figure></div><div><ul><li>Exception handling is a very important part of writing <strong>robust</strong> software: programs that keep working when something goes wrong.</li><li>An <strong>exception</strong> represents an error condition that can occur during the normal course of program execution.</li><li>When the error occurs, an exception is <strong>thrown</strong>: Java creates an exception object that describes the problem and stops the normal flow.</li><li>With exception handling, the exception is <strong>caught</strong> and processed. The <code>try</code>-<code>catch</code> statement does this.</li></ul></div></div><h3>No handling: the crash</h3><pre><code>public class Crash {
+    public static void main(String[] args) {
+        System.out.println("Before the division");
+        int result = 10 / 0;
+        System.out.println("After: " + result);
+    }
+}</code></pre><button class="secondary download" data-name="Crash.java">Download Crash.java</button><h3>Output</h3><pre class="console">Before the division
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+	at Crash.main(Crash.java:4)</pre><p>Read the <strong>stack trace</strong> from the top: the first line names the exception class and its message (<code>/ by zero</code>); each <code>at</code> line gives the method, file and line number where it happened (<code>Crash.java:4</code>). “After:” is never printed: the program stopped at line 4.</p><h3>With handling: the slide's first example</h3><pre><code>public class ThrowDemo {
+    public static void main(String[] args) {
+        try {
+            throw new Exception("Exception Description");
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}</code></pre><button class="secondary download" data-name="ThrowDemo.java">Download ThrowDemo.java</button><h3>Output</h3><pre class="console">Exception Description</pre><ul><li><code>throw new Exception("Exception Description");</code> creates an exception object and throws it.</li><li>The <code>catch</code> block receives a reference to that object in its parameter <code>e</code>. <code>e.getMessage()</code> returns the description given to the constructor.</li></ul></section><section id="s4" class="lesson"><div class="eyebrow">WEEK 13 <span>/ 04</span></div><h2>The exception hierarchy <span class="addtag">Beyond the slides</span></h2><p class="lead">Every exception is an object, and every exception class has a place in one family tree.</p><figure class="newvisual"><span class="visualkicker">java.lang.Throwable AND ITS DESCENDANTS</span><div class="tree"><div class="node root">Throwable<small>anything that can be thrown: getMessage(), printStackTrace()</small></div><span class="arrowup">↑ extends</span><div class="kids"><div class="node">Error<small>serious JVM problems: OutOfMemoryError, StackOverflowError. Do not catch.</small></div><div class="node">Exception<small>checked: IOException, FileNotFoundException, NoSuchMethodException, your own exceptions</small></div><div class="node">RuntimeException (extends Exception)<small>unchecked: ArithmeticException, ArrayIndexOutOfBoundsException, NumberFormatException, NullPointerException, ClassCastException</small></div></div></div><figcaption>RuntimeException is itself a subclass of Exception; it is drawn beside it to show the two families.</figcaption></figure><div class="tablewrap"><table><thead><tr><th>Kind</th><th>Classes</th><th>Does javac force you to handle it?</th><th>Usually means</th></tr></thead><tbody><tr><td><strong>Checked</strong></td><td><code>Exception</code> and its subclasses, except RuntimeException and its subclasses</td><td>Yes: catch it, or declare it with <code>throws</code></td><td>Something outside your control: a missing file, a lost connection</td></tr><tr><td><strong>Unchecked</strong></td><td><code>RuntimeException</code> and its subclasses</td><td>No</td><td>A bug to fix in the code: dividing by zero, a bad index, a null reference</td></tr><tr><td><strong>Error</strong></td><td><code>Error</code> and its subclasses (also unchecked)</td><td>No</td><td>The JVM itself is in trouble; a program cannot sensibly recover</td></tr></tbody></table></div><p>This program walks up each class's superclasses to show where it sits:</p><pre><code>import java.io.FileNotFoundException;
+
+public class HierarchyChain {
+    public static void main(String[] args) {
+        Class&lt;?&gt;[] types = { ArithmeticException.class, ArrayIndexOutOfBoundsException.class,
+                NumberFormatException.class, NullPointerException.class,
+                FileNotFoundException.class, NoSuchMethodException.class, OutOfMemoryError.class };
+        for (Class&lt;?&gt; c : types) {
+            StringBuilder chain = new StringBuilder(c.getSimpleName());
+            for (Class&lt;?&gt; p = c.getSuperclass(); p != Object.class; p = p.getSuperclass()) {
+                chain.append(" -&gt; ").append(p.getSimpleName());
+            }
+            System.out.println(chain);
+        }
+    }
+}</code></pre><button class="secondary download" data-name="HierarchyChain.java">Download HierarchyChain.java</button><h3>Output</h3><pre class="console">ArithmeticException -&gt; RuntimeException -&gt; Exception -&gt; Throwable
+ArrayIndexOutOfBoundsException -&gt; IndexOutOfBoundsException -&gt; RuntimeException -&gt; Exception -&gt; Throwable
+NumberFormatException -&gt; IllegalArgumentException -&gt; RuntimeException -&gt; Exception -&gt; Throwable
+NullPointerException -&gt; RuntimeException -&gt; Exception -&gt; Throwable
+FileNotFoundException -&gt; IOException -&gt; Exception -&gt; Throwable
+NoSuchMethodException -&gt; ReflectiveOperationException -&gt; Exception -&gt; Throwable
+OutOfMemoryError -&gt; VirtualMachineError -&gt; Error -&gt; Throwable</pre><div class="callout"><b>Read the chain.</b> A <code>catch (RuntimeException e)</code> catches anything whose chain contains RuntimeException: ArithmeticException, ArrayIndexOutOfBoundsException, NumberFormatException and NullPointerException, but not FileNotFoundException. A <code>catch (Exception e)</code> catches every exception in this list, but not <code>OutOfMemoryError</code>.</div></section><section id="s5" class="lesson"><div class="eyebrow">WEEK 13 <span>/ 05</span></div><h2>Checked and unchecked: the slide examples</h2><p class="lead">javac insists on a plan for a missing file; it trusts you with array indexes.</p><p>The slides list some predefined exception classes. Their real places in the hierarchy:</p><div class="tablewrap"><table><thead><tr><th>Slide's class</th><th>Package</th><th>Kind</th><th>Thrown when</th></tr></thead><tbody><tr><td><code>IOException</code></td><td>java.io</td><td>Checked</td><td>An input or output operation fails</td></tr><tr><td><code>FileNotFoundException</code></td><td>java.io</td><td>Checked (extends IOException)</td><td>A file to read cannot be opened</td></tr><tr><td><code>NoSuchMethodException</code></td><td>java.lang</td><td>Checked</td><td>Reflection looks up a method that does not exist (rare in this course)</td></tr><tr><td><code>NumberFormatException</code></td><td>java.lang</td><td>Unchecked</td><td><code>Integer.parseInt("8O")</code>: the text is not a number</td></tr><tr><td><code>ArrayIndexOutOfBoundsException</code></td><td>java.lang</td><td>Unchecked</td><td>An index below 0 or at least the array's length</td></tr><tr><td><s><code>DivisionByZeroException</code></s></td><td>—</td><td><strong>Not a Java class</strong></td><td>Integer division by zero throws <code>ArithmeticException</code>; see the correction below</td></tr></tbody></table></div><h3>Checked: file not found (slide example 2)</h3><pre><code>import java.io.*;
+
+public class FileNotFound {
+    public static void main(String[] args) {
+        try {
+            FileReader file = new FileReader("test.txt");   // file may not exist
+            file.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("Error: File not found!");
+        } catch (IOException e) {
+            System.out.println("Error: could not close the file.");
+        }
+    }
+}</code></pre><button class="secondary download" data-name="FileNotFound.java">Download FileNotFound.java</button><h3>Output when test.txt does not exist</h3><pre class="console">Error: File not found!</pre><p>If <code>test.txt</code> exists, nothing is printed. Remove the try-catch and javac refuses the program, because <code>FileReader</code>'s constructor declares <code>throws FileNotFoundException</code>, a checked exception:</p><pre><code>import java.io.FileReader;
+
+public class Unreported {
+    public static void main(String[] args) {
+        FileReader file = new FileReader("test.txt");
+    }
+}</code></pre><button class="secondary download" data-name="Unreported.java">Download Unreported.java</button><h3>javac output</h3><pre class="console">Unreported.java:5: error: unreported exception FileNotFoundException; must be caught or declared to be thrown
+        FileReader file = new FileReader("test.txt");
+                          ^
+1 error</pre><p>The fix is the <strong>catch-or-declare rule</strong>: either catch it (as above), or add <code>throws FileNotFoundException</code> to the method header and let the caller deal with it (Part D).</p><h3>Unchecked: array out of bounds (slide example 3)</h3><pre><code>public class ArrayBounds {
+    public static void main(String[] args) {
+        try {
+            int[] arr = new int[3];   // array size is 3
+            arr[10] = 5;              // index 10 does not exist
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Error: Index out of bounds!");
+            System.out.println(e.getMessage());
+        }
+    }
+}</code></pre><button class="secondary download" data-name="ArrayBounds.java">Download ArrayBounds.java</button><h3>Output</h3><pre class="console">Error: Index out of bounds!
+Index 10 out of bounds for length 3</pre><p>Here javac does not insist on the try-catch. Without it, the program would compile and then crash with a stack trace. Better still: check <code>i &lt; arr.length</code> first, so the exception never happens.</p><div class="callout"><b>Correction to the slides.</b> <code>DivisionByZeroException</code> does not exist in Java; javac reports <code>error: cannot find symbol … class DivisionByZeroException</code>. Integer division by zero throws <code>ArithmeticException</code> with the message <code>/ by zero</code>. Floating-point division does not throw at all: <code>10.0 / 0</code> is <code>Infinity</code> and <code>0.0 / 0</code> is <code>NaN</code>.</div><details><summary>Check it: DoubleZero.java</summary><div><pre><code>public class DoubleZero {
+    public static void main(String[] args) {
+        System.out.println(10.0 / 0);
+        System.out.println(0.0 / 0);
+        System.out.println(10 / 0);
+    }
+}</code></pre><button class="secondary download" data-name="DoubleZero.java">Download DoubleZero.java</button><h3>Output</h3><pre class="console">Infinity
+NaN
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+	at DoubleZero.main(DoubleZero.java:5)</pre></div></details><div class="newvisual"><h3>Checked or unchecked?</h3><div id="kQuiz"></div><output id="kScore" class="result" aria-live="polite"></output></div></section><section id="s6" class="lesson"><div class="eyebrow">WEEK 13 <span>/ 06</span></div><h2>Part B · try, catch and finally</h2><p class="lead">Try the risky work, catch what goes wrong, and always tidy up.</p><div class="split"><div><pre><code>try {
+   // code that might throw an exception
+} catch (ExceptionOne e) {
+   // runs only if an ExceptionOne was thrown
+} finally {
+   // runs whether or not an exception was thrown
+}</code></pre></div><div><ul><li>The <strong>try block</strong> holds the statements that might throw.</li><li>When a statement throws, the <strong>rest of the try block is skipped</strong>.</li><li>Java checks the catch blocks <strong>in order</strong> and runs the first one whose type matches: the thrown class itself or one of its superclasses.</li><li>The <strong>finally block</strong> contains code to run whether or not an exception is thrown, and whether or not it was caught: closing files, printing a summary.</li><li>If the exception was caught, the program continues after the whole statement. If not, it continues travelling outward (Part D).</li></ul></div></div><figure class="newvisual"><span class="visualkicker">THE THREE PATHS</span><div class="tree"><div class="node root">try block<small>runs statement by statement</small></div><div class="kids"><div class="node">No exception<small>try finishes → finally → next statement</small></div><div class="node">Exception, a catch matches<small>rest of try skipped → that catch → finally → next statement</small></div><div class="node">Exception, no catch matches<small>rest of try skipped → finally → the exception leaves this method</small></div></div></div></figure><h3>Slide example: divide by zero</h3><pre><code>public class DivideByZero {
+    public static void main(String[] args) {
+        try {
+            int result = 10 / 0;   // divide by zero
+            System.out.println(result);
+        } catch (ArithmeticException e) {
+            System.out.println("Error: Cannot divide by zero!");
+        } finally {
+            System.out.println("This always runs!");
+        }
+    }
+}</code></pre><button class="secondary download" data-name="DivideByZero.java">Download DivideByZero.java</button><h3>Output</h3><pre class="console">Error: Cannot divide by zero!
+This always runs!</pre><p><code>10 / 0</code> throws, so <code>System.out.println(result)</code> is skipped. The ArithmeticException catch matches, then finally runs.</p></section><section id="s7" class="lesson"><div class="eyebrow">WEEK 13 <span>/ 07</span></div><h2>Step through try / catch / finally</h2><p class="lead">Pick a scenario, predict each line, then watch where control jumps.</p><div class="newvisual stepper"><h3>Divide.java: three scenarios</h3><div class="controls"><div><label for="ffCase">Scenario</label><select id="ffCase"><option value="ok">d = 2, i = 1: no exception</option><option value="zero">d = 0, i = 1: ArithmeticException, caught</option><option value="index">d = 2, i = 7: ArrayIndexOutOfBoundsException, not caught</option></select></div></div><div class="controls"><button class="button" id="ffNext" type="button">Next step</button><button class="secondary" id="ffBack" type="button">Back</button><button class="secondary" id="ffPlay" type="button" aria-pressed="false">Play</button><button class="secondary" id="ffReset" type="button">Reset</button></div><label style="margin-top:12px"><input id="ffPredict" type="checkbox">Predict mode: I type each output line, and where control goes, before it is shown</label><div id="ffAsk" class="ask" hidden><b id="ffQ"></b><div class="controls"><input id="ffAns" type="text" autocomplete="off" aria-labelledby="ffQ"><button class="button" id="ffCheck" type="button">Check</button><button class="secondary" id="ffShow" type="button">Show me</button></div><div id="ffFeedback" class="feedback" aria-live="polite"></div></div><div class="stepgrid"><pre class="codelines" aria-label="Divide program with the current line highlighted"><code id="ffCode"></code></pre><div><span class="visualkicker">CALL STACK (TOP FRAME FIRST)</span><div id="ffStack" class="frames" aria-live="polite"></div><span class="visualkicker" style="margin-top:14px">HEAP (OBJECTS)</span><div id="ffHeap" class="heap"></div><span class="visualkicker" style="margin-top:14px">CONSOLE OUTPUT</span><pre class="console" id="ffOut"></pre></div></div><output id="ffSay" class="say" aria-live="polite"></output><p id="ffCount" class="note"></p></div><p>In all three scenarios “finally runs” is printed. Only the uncaught scenario skips “end of main”: the exception leaves <code>main</code>, so the JVM prints the stack trace and stops.</p><details><summary>Full program and the three real outputs</summary><div><pre><code>public class Divide {
+    public static void main(String[] args) {
+        int[] box = { 10, 5 };
+        int d = 2;
+        int i = 1;
+        try {
+            System.out.println("start");
+            int r = box[i] / d;
+            System.out.println("result = " + r);
+        } catch (ArithmeticException e) {
+            System.out.println("cannot divide: " + e.getMessage());
+        } finally {
+            System.out.println("finally runs");
+        }
+        System.out.println("end of main");
+    }
+}</code></pre><button class="secondary download" data-name="Divide.java">Download Divide.java</button><h3>Output: d = 2, i = 1</h3><pre class="console">start
+result = 2
+finally runs
+end of main</pre><h3>Output: d = 0, i = 1</h3><pre class="console">start
+cannot divide: / by zero
+finally runs
+end of main</pre><h3>Output: d = 2, i = 7</h3><pre class="console">start
+finally runs
+Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 7 out of bounds for length 2
+	at DivideIndex.main(DivideIndex.java:8)</pre><p class="note">The class name in the last stack trace is the test copy's name; yours will say <code>Divide.main(Divide.java:8)</code>.</p></div></details></section><section id="s8" class="lesson"><div class="eyebrow">WEEK 13 <span>/ 08</span></div><h2>Does finally always run?</h2><p class="lead">Almost always. Know the exceptions to the rule.</p><p>The slides say “the finally always execute[s]”. It runs when the try block finishes normally, when a catch handles an exception, when no catch matches, and even when the try or catch block executes <code>return</code>:</p><pre><code>public class FinallyReturn {
+    static String check(int mark) {
+        try {
+            if (mark &lt; 0) {
+                throw new IllegalArgumentException("negative mark");
+            }
+            return "ok " + mark;
+        } catch (IllegalArgumentException e) {
+            return "rejected: " + e.getMessage();
+        } finally {
+            System.out.println("finally for " + mark);
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(check(80));
+        System.out.println(check(-5));
+    }
+}</code></pre><button class="secondary download" data-name="FinallyReturn.java">Download FinallyReturn.java</button><h3>Output</h3><pre class="console">finally for 80
+ok 80
+finally for -5
+rejected: negative mark</pre><p>Each call prints its “finally” line <strong>before</strong> main prints the returned value: the return value is ready, but finally runs before the method actually leaves.</p><h3>When finally does not run</h3><pre><code>public class FinallyExit {
+    public static void main(String[] args) {
+        try {
+            System.out.println("in try");
+            System.exit(0);           // the JVM stops here
+        } finally {
+            System.out.println("in finally");
+        }
+    }
+}</code></pre><button class="secondary download" data-name="FinallyExit.java">Download FinallyExit.java</button><h3>Output</h3><pre class="console">in try</pre><ul><li><code>System.exit(…)</code> stops the JVM at once, so “in finally” never appears.</li><li>The JVM crashes or the computer loses power.</li><li>The try block never ends: an infinite loop, or a thread that waits forever.</li><li>If the finally block itself throws an exception, its remaining statements are skipped.</li></ul><div class="callout"><b>Correction to the slides.</b> “The finally always execute in the try block” should read “the finally block always executes after the try block”, with the exceptions listed above. Avoid <code>return</code> inside finally: it silently discards any exception that was on its way out.</div></section><section id="s9" class="lesson"><div class="eyebrow">WEEK 13 <span>/ 09</span></div><h2>Part C · Multiple catch blocks</h2><p class="lead">One try, several catches: the first match wins, so put the most specific first.</p><pre><code>try {
+   // try block
+} catch (ExceptionOne e) {
+   // catch block
+} catch (ExceptionTwo e) {
+   // catch block
+}</code></pre><h3>Slide example 4, corrected</h3><pre><code>public class MultipleCatch {
+    public static void main(String[] args) {
+        try {
+            int result = 10 / 0;      // triggers ArithmeticException
+            int[] arr = new int[3];
+            arr[10] = 5;              // never reached
+        } catch (ArithmeticException e) {
+            System.out.println("Error: Math problem!");
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Error: Array index problem!");
+        } catch (Exception e) {
+            System.out.println("Error: General problem!");
+        } finally {
+            System.out.println("This always runs! ✅");
+        }
+    }
+}</code></pre><button class="secondary download" data-name="MultipleCatch.java">Download MultipleCatch.java</button><h3>Output</h3><pre class="console">Error: Math problem!
+This always runs! ✅</pre><ul><li><code>10 / 0</code> throws first, so the array lines never run, and only the first catch runs.</li><li>Java checks the catches top to bottom; <code>Exception</code> would also match an ArithmeticException, but it is never reached.</li><li>The <code>finally</code> block prints the ✅ that the slide's output omitted. On a console that cannot show emoji it may appear as <code>?</code>.</li></ul><h3>Rule: subclass before superclass <span class="addtag">Beyond the slides</span></h3><p>If a superclass is caught first, a later catch for its subclass could never run. javac rejects that:</p><pre><code>public class CatchOrder {
+    public static void main(String[] args) {
+        try {
+            int result = 10 / 0;
+        } catch (Exception e) {
+            System.out.println("Error: General problem!");
+        } catch (ArithmeticException e) {
+            System.out.println("Error: Math problem!");
+        }
+    }
+}</code></pre><button class="secondary download" data-name="CatchOrder.java">Download CatchOrder.java</button><h3>javac output</h3><pre class="console">CatchOrder.java:7: error: exception ArithmeticException has already been caught
+        } catch (ArithmeticException e) {
+          ^
+1 error</pre><p>So <code>catch (Exception e)</code>, if you use it at all, must come <strong>last</strong>.</p><h3>Multi-catch with | <span class="addtag">Beyond the slides</span></h3><p>When two exceptions need the same handling, one catch can list them, separated by <code>|</code>:</p><pre><code>public class MultiCatchPipe {
+    static void risky(int p) {
+        int[] arr = new int[3];
+        if (p == 1) {
+            System.out.println(10 / 0);
+        }
+        if (p == 2) {
+            arr[10] = 5;
+        }
+        System.out.println("case " + p + ": no problem");
+    }
+
+    public static void main(String[] args) {
+        for (int p = 0; p &lt;= 2; p++) {
+            try {
+                risky(p);
+            } catch (ArithmeticException | ArrayIndexOutOfBoundsException e) {
+                System.out.println("case " + p + ": " + e.getClass().getSimpleName());
+            }
+        }
+    }
+}</code></pre><button class="secondary download" data-name="MultiCatchPipe.java">Download MultiCatchPipe.java</button><h3>Output</h3><pre class="console">case 0: no problem
+case 1: ArithmeticException
+case 2: ArrayIndexOutOfBoundsException</pre><p>The alternatives must not be related by inheritance: listing a class and its own superclass is redundant, and javac says so:</p><pre><code>import java.io.*;
+
+public class MultiCatchRelated {
+    public static void main(String[] args) {
+        try {
+            FileReader file = new FileReader("test.txt");
+            file.close();
+        } catch (FileNotFoundException | IOException e) {
+            System.out.println("File problem");
+        }
+    }
+}</code></pre><button class="secondary download" data-name="MultiCatchRelated.java">Download MultiCatchRelated.java</button><h3>javac output</h3><pre class="console">MultiCatchRelated.java:8: error: Alternatives in a multi-catch statement cannot be related by subclassing
+        } catch (FileNotFoundException | IOException e) {
+                                         ^
+  Alternative FileNotFoundException is a subclass of alternative IOException
+1 error</pre></section><section id="s10" class="lesson"><div class="eyebrow">WEEK 13 <span>/ 10</span></div><h2>Which catch catches it?</h2><p class="lead">Choose what the try block throws and which catches follow. javac and the JVM decide.</p><div class="newvisual"><h3>Catch checker</h3><div class="controls"><div style="flex:1 1 330px"><label for="ccThrow">The try block…</label><select id="ccThrow"><option value="0">throws nothing: 10 / 2</option><option value="1">throws ArithmeticException: 10 / 0</option><option value="2">throws ArrayIndexOutOfBoundsException: a[10]</option><option value="3">throws NumberFormatException: parseInt("8O")</option><option value="4">throws NullPointerException: s.length() with s null</option><option value="5">may throw FileNotFoundException (checked): new FileReader(…)</option></select></div><div><label for="ccA">First catch</label><select id="ccA"></select></div><div><label for="ccB">Second catch</label><select id="ccB"></select></div><div><label for="ccC">Third catch</label><select id="ccC"></select></div><div><label for="ccFin"><input id="ccFin" type="checkbox" checked> finally block</label></div></div><div class="split"><div><span class="visualkicker">CatchCheck.java</span><pre class="codelines" aria-label="CatchCheck program"><code id="ccCode"></code></pre></div><div><span class="visualkicker" id="ccOutLabel">OUTPUT</span><pre class="console" id="ccOut"></pre><output id="ccVerdict" class="verdict" aria-live="polite"></output></div></div></div><p class="note">The checker's verdicts and messages were compared with javac 27 and the JVM for all 7,020 combinations of these choices: every compiler message, warning and output line matched. For an uncaught exception the JVM also prints an <code>at CatchCheck.main(…)</code> line, not shown here.</p><div class="activity"><b>Try these</b><ol><li>Throw ArithmeticException; catches: <code>RuntimeException</code>, then <code>ArithmeticException</code>.</li><li>Throw nothing; first catch <code>IOException</code>.</li><li>Throw FileNotFoundException with only <code>catch (RuntimeException e)</code>.</li><li>Throw NumberFormatException; catch <code>IllegalArgumentException</code> only.</li><li>Throw NullPointerException; catch <code>ArithmeticException</code>; keep finally.</li></ol></div><details><summary>Reveal the five verdicts</summary><div><ol><li>Does not compile: <code>exception ArithmeticException has already been caught</code>. Swap the two catches.</li><li>Does not compile: <code>exception IOException is never thrown in body of corresponding try statement</code>. javac rejects a catch for a <em>checked</em> exception the try block cannot throw. (A catch for an unchecked exception is always allowed.)</li><li>Does not compile: <code>unreported exception FileNotFoundException; must be caught or declared to be thrown</code>. RuntimeException is not a superclass of FileNotFoundException.</li><li>Caught: NumberFormatException extends IllegalArgumentException.</li><li>Not caught: “finally runs” is printed, then the JVM prints the NullPointerException and stops; “after try” is never printed.</li></ol></div></details></section><section id="s11" class="lesson"><div class="eyebrow">WEEK 13 <span>/ 11</span></div><h2>Nested try blocks</h2><p class="lead">An inner try handles what it can; the outer try catches what escapes.</p><div class="split"><div><p>The slide's pattern:</p><pre><code>try {
+   // try block
+   try {
+      // try block
+   } catch (ExceptionOne e) {
+      // catch block
+   }
+} catch (ExceptionOne e) {
+   // catch block
+}</code></pre></div><div><ul><li>An exception thrown inside the inner try is first matched against the <strong>inner</strong> catches.</li><li>If none matches, it escapes to the outer try and is matched against the <strong>outer</strong> catches.</li><li>An exception thrown in the outer try, outside the inner one, goes straight to the outer catches.</li></ul></div></div><details><summary>Check it: both catches on the same type (SlideNested.java)</summary><div><pre><code>public class SlideNested {
+    public static void main(String[] args) {
+        try {
+            try {
+                int x = 10 / 0;
+            } catch (ArithmeticException e) {
+                System.out.println("inner catch");
+            }
+            int y = 5 / 0;
+        } catch (ArithmeticException e) {
+            System.out.println("outer catch");
+        }
+    }
+}</code></pre><button class="secondary download" data-name="SlideNested.java">Download SlideNested.java</button><h3>Output</h3><pre class="console">inner catch
+outer catch</pre><p>The inner catch handles the first division; the outer catch only sees the second division, which is outside the inner try.</p></div></details><h3>A clearer example: different jobs at each level</h3><pre><code>public class NestedTry {
+    public static void main(String[] args) {
+        String[] inputs = { "4", "4x", "0" };
+        for (String text : inputs) {
+            try {                                       // outer try
+                int n;
+                try {                                   // inner try
+                    n = Integer.parseInt(text);
+                } catch (NumberFormatException e) {     // inner catch
+                    System.out.println("inner catch: \"" + text + "\" is not a number, using 1");
+                    n = 1;
+                }
+                System.out.println("100 / " + n + " = " + (100 / n));
+            } catch (ArithmeticException e) {           // outer catch
+                System.out.println("outer catch: " + e.getMessage());
+            }
+        }
+    }
+}</code></pre><button class="secondary download" data-name="NestedTry.java">Download NestedTry.java</button><h3>Output</h3><pre class="console">100 / 4 = 25
+inner catch: "4x" is not a number, using 1
+100 / 1 = 100
+outer catch: / by zero</pre><p>The inner try repairs bad text (it substitutes 1); the outer try deals with a zero that the inner level cannot fix. “4x” is caught inside; “0” parses fine but fails at <code>100 / n</code>, which is outside the inner try.</p><div class="callout"><b>Note on the slides.</b> The slide's inner and outer catches both catch <code>ExceptionOne</code>. That is legal, but the outer catch then only sees an ExceptionOne thrown outside the inner try, so the pattern looks as if the outer catch were useless. Nested try blocks are clearer when each level handles a different problem, as above.</div></section><section id="s12" class="lesson"><div class="eyebrow">WEEK 13 <span>/ 12</span></div><h2>Part D · throws: exceptions in methods</h2><p class="lead">A method may pass an exception to its caller instead of catching it.</p><ul><li>Sometimes an exception is thrown in a method that does not catch it. The method <strong>stops</strong> at that point, and the exception travels to the statement that called the method.</li><li>A method that may pass on a <strong>checked</strong> exception must say so in its header with <code>throws</code>:<pre><code>public returnType methodName(parameterType parameterName, …) throws ExceptionName, …</code></pre></li><li>The caller then either catches it or declares it with <code>throws</code> as well: the catch-or-declare rule. Unchecked exceptions may also be listed, but javac does not require it.</li><li><code>throw</code> (no s) is a statement that throws one exception object: <code>throw new InvalidMarkException("…");</code>. <code>throws</code> (with s) is part of a method header that warns callers.</li></ul><pre><code>try {
+   methodName();          // may throw ExceptionName
+} catch (ExceptionName e) {
+   // handled here, in the caller
+}</code></pre><h3>Example: a mark report</h3><pre><code>class InvalidMarkException extends Exception {
+    public InvalidMarkException(String message) {
+        super(message);
+    }
+}
+
+public class MarkReport {
+    static int checkMark(int mark) throws InvalidMarkException {
+        if (mark &lt; 0 || mark &gt; 100) {
+            throw new InvalidMarkException("Mark out of range: " + mark);
+        }
+        return mark;
+    }
+
+    static int total(int[] marks) throws InvalidMarkException {
+        int sum = 0;
+        for (int m : marks) {
+            sum += checkMark(m);
+            System.out.println("added " + m);
+        }
+        return sum;
+    }
+
+    public static void main(String[] args) {
+        int[] marks = { 70, 105, 90 };
+        try {
+            System.out.println("Total: " + total(marks));
+        } catch (InvalidMarkException e) {
+            System.out.println("Caught in main: " + e.getMessage());
+        } finally {
+            System.out.println("Report finished");
+        }
+    }
+}</code></pre><button class="secondary download" data-name="MarkReport.java">Download MarkReport.java</button><h3>Output</h3><pre class="console">added 70
+Caught in main: Mark out of range: 105
+Report finished</pre><p><code>checkMark</code> throws; neither <code>checkMark</code> nor <code>total</code> catches, and both declare <code>throws</code>. The exception travels up to <code>main</code>, which catches it. Step through it on the next page.</p></section><section id="s13" class="lesson"><div class="eyebrow">WEEK 13 <span>/ 13</span></div><h2>Step through exception propagation</h2><p class="lead">Watch the exception leave checkMark, then total, until main catches it.</p><div class="newvisual stepper"><h3>MarkReport.java</h3><div class="controls"><div><label for="ppCase">Marks</label><select id="ppCase"><option value="bad">{ 70, 105, 90 }: 105 is invalid</option><option value="ok">{ 70, 85, 90 }: all valid</option></select></div></div><div class="controls"><button class="button" id="ppNext" type="button">Next step</button><button class="secondary" id="ppBack" type="button">Back</button><button class="secondary" id="ppPlay" type="button" aria-pressed="false">Play</button><button class="secondary" id="ppReset" type="button">Reset</button></div><label style="margin-top:12px"><input id="ppPredict" type="checkbox">Predict mode: I type each output line, and who catches the exception, before it is shown</label><div id="ppAsk" class="ask" hidden><b id="ppQ"></b><div class="controls"><input id="ppAns" type="text" autocomplete="off" aria-labelledby="ppQ"><button class="button" id="ppCheck" type="button">Check</button><button class="secondary" id="ppShow" type="button">Show me</button></div><div id="ppFeedback" class="feedback" aria-live="polite"></div></div><div class="stepgrid"><pre class="codelines" aria-label="MarkReport program with the current line highlighted"><code id="ppCode"></code></pre><div><span class="visualkicker">CALL STACK (TOP FRAME FIRST)</span><div id="ppStack" class="frames" aria-live="polite"></div><span class="visualkicker" style="margin-top:14px">HEAP (OBJECTS)</span><div id="ppHeap" class="heap"></div><span class="visualkicker" style="margin-top:14px">CONSOLE OUTPUT</span><pre class="console" id="ppOut"></pre></div></div><output id="ppSay" class="say" aria-live="polite"></output><p id="ppCount" class="note"></p></div><details><summary>Real output for the valid marks</summary><div><h3>Output</h3><pre class="console">added 70
+added 85
+added 90
+Total: 245
+Report finished</pre></div></details><h3>What if total forgets throws?</h3><p>Delete <code>throws InvalidMarkException</code> from <code>total</code>'s header and javac reports two errors: total neither catches nor declares the exception, and main's catch now looks impossible:</p><h3>javac output</h3><pre class="console">MarkReport.java:18: error: unreported exception InvalidMarkException; must be caught or declared to be thrown
+            sum += checkMark(m);
+                            ^
+MarkReport.java:28: error: exception InvalidMarkException is never thrown in body of corresponding try statement
+        } catch (InvalidMarkException e) {
+          ^
+2 errors</pre><p class="note">Compiled from a copy named MarkReportNoThrows; the class name in the messages is shown as MarkReport.</p></section><section id="s14" class="lesson"><div class="eyebrow">WEEK 13 <span>/ 14</span></div><h2>Defining your own exception class</h2><p class="lead">Name the problem in your own program's words.</p><ul><li>A new exception class can be defined. It extends an existing exception class: extend <code>Exception</code> for a <strong>checked</strong> exception (callers must handle it), or <code>RuntimeException</code> for an <strong>unchecked</strong> one.</li><li>Give it two constructors: one with a default message, and one that takes a message and passes it to the superclass with <code>super(s)</code>, so <code>getMessage()</code> returns it.</li><li>By convention the class name starts with a capital letter and ends with <code>Exception</code>.</li></ul><h3>The slide's template, corrected</h3><pre><code>public class InvalidMarkException extends Exception {
+    public InvalidMarkException() {
+        super("Invalid mark");
+    }
+
+    public InvalidMarkException(String s) {
+        super(s);
+    }
+}</code></pre><h3>Using both constructors</h3><pre><code>class InvalidMarkException extends Exception {
+    public InvalidMarkException() {
+        super("Invalid mark");
+    }
+
+    public InvalidMarkException(String s) {
+        super(s);
+    }
+}
+
+public class CustomException {
+    static void record(int mark) throws InvalidMarkException {
+        if (mark &lt; 0) {
+            throw new InvalidMarkException();
+        }
+        if (mark &gt; 100) {
+            throw new InvalidMarkException("Mark above 100: " + mark);
+        }
+        System.out.println("Recorded " + mark);
+    }
+
+    public static void main(String[] args) {
+        int[] marks = { 75, -3, 120 };
+        for (int m : marks) {
+            try {
+                record(m);
+            } catch (InvalidMarkException e) {
+                System.out.println(e.getClass().getSimpleName() + ": " + e.getMessage());
+            }
+        }
+    }
+}</code></pre><button class="secondary download" data-name="CustomException.java">Download CustomException.java</button><h3>Output</h3><pre class="console">Recorded 75
+InvalidMarkException: Invalid mark
+InvalidMarkException: Mark above 100: 120</pre><div class="callout"><b>Corrections to the slides.</b> The slide writes <code>super(S);</code> but the parameter is <code>s</code>. Java is case-sensitive, so javac stops:</div><h3>javac output (class renamed BadSuper for the test)</h3><pre class="console">BadSuper.java:7: error: cannot find symbol
+        super(S);
+              ^
+  symbol:   variable S
+  location: class BadSuper
+1 error</pre><p>The slide's class name <code>exceptionClassName</code> compiles, but breaks the convention that class names start with a capital letter; a descriptive name such as <code>InvalidMarkException</code> is better still.</p></section><section id="s15" class="lesson"><div class="eyebrow">WEEK 13 <span>/ 15</span></div><h2>Part E · try-with-resources <span class="addtag">Beyond the slides</span></h2><p class="lead">Open it in the try header and Java closes it for you.</p><ul><li>Files, scanners and network connections are <strong>resources</strong>: they must be closed when you finish, even if an exception happens part-way.</li><li>Declare them in parentheses after <code>try</code>. When the block ends, normally or by an exception, Java calls each resource's <code>close()</code> method, in <strong>reverse</strong> order of opening, before any catch or finally runs.</li><li>Any class that implements <code>AutoCloseable</code> can be used this way.</li></ul><pre><code>class Tap implements AutoCloseable {
+    private final String name;
+
+    Tap(String name) {
+        this.name = name;
+        System.out.println("open " + name);
+    }
+
+    void use(boolean fail) {
+        System.out.println("use " + name);
+        if (fail) {
+            throw new IllegalStateException(name + " failed");
+        }
+    }
+
+    @Override
+    public void close() {
+        System.out.println("close " + name);
+    }
+}
+
+public class ResourceOrder {
+    public static void main(String[] args) {
+        try (Tap a = new Tap("A"); Tap b = new Tap("B")) {
+            a.use(false);
+            b.use(true);
+            System.out.println("not reached");
+        } catch (IllegalStateException e) {
+            System.out.println("caught: " + e.getMessage());
+        } finally {
+            System.out.println("finally");
+        }
+    }
+}</code></pre><button class="secondary download" data-name="ResourceOrder.java">Download ResourceOrder.java</button><h3>Output</h3><pre class="console">open A
+open B
+use A
+use B
+close B
+close A
+caught: B failed
+finally</pre><h3>Slide example 2, with the file closed automatically</h3><pre><code>import java.io.*;
+
+public class ReadFirstLine {
+    public static void main(String[] args) {
+        try (BufferedReader in = new BufferedReader(new FileReader("test.txt"))) {
+            System.out.println("First line: " + in.readLine());
+        } catch (FileNotFoundException e) {
+            System.out.println("Error: File not found!");
+        } catch (IOException e) {
+            System.out.println("Error: could not read the file.");
+        }
+    }
+}</code></pre><button class="secondary download" data-name="ReadFirstLine.java">Download ReadFirstLine.java</button><h3>Output when test.txt does not exist</h3><pre class="console">Error: File not found!</pre><h3>Output when test.txt starts with “Hello from test.txt”</h3><pre class="console">First line: Hello from test.txt</pre><p>The catch order matters here too: <code>FileNotFoundException</code> is a subclass of <code>IOException</code>, so it comes first. The slide's version never closed its <code>FileReader</code>; this one cannot forget.</p></section><section id="s16" class="lesson"><div class="eyebrow">WEEK 13 <span>/ 16</span></div><h2>Practice: predict the output</h2><p class="lead">Trace the jumps, then choose.</p><div id="prQuiz"></div><output id="prScore" class="result" aria-live="polite"></output></section><section id="s17" class="lesson"><div class="eyebrow">WEEK 13 <span>/ 17</span></div><h2>Common exception errors</h2><p class="lead">Read the javac message, then pick the cause.</p><div id="errQuiz"></div><output id="errScore" class="result" aria-live="polite"></output><p class="note">Every message here is javac 27's first error line for the code shown.</p></section><section id="s18" class="lesson"><div class="eyebrow">WEEK 13 <span>/ 18</span></div><h2>Vibe coding: review AI exception handling</h2><p class="lead">Specify the handling you want, then test the bad inputs yourself.</p><div class="prompt"><span class="visualkicker">A PROMPT WITH EXPLICIT CONSTRAINTS</span><p>Write a Java 27 program. Define a <strong>checked</strong> exception <code>AgeOutOfRangeException</code> (extends Exception) with a message constructor. Write <code>static int checkAge(int age) throws AgeOutOfRangeException</code> that throws it unless 0 ≤ age ≤ 150. Write <code>static int readAge(Scanner in)</code> that prints <code>Age: </code>, reads a whole line with <code>nextLine()</code>, converts it with <code>Integer.parseInt</code>, and keeps asking until <code>checkAge</code> accepts it. Catch <code>NumberFormatException</code> and <code>AgeOutOfRangeException</code> separately and print a helpful message for each; never use an empty catch block or <code>catch (Exception e)</code>. Test it with <code>new Scanner("abc\n-5\n19\n")</code> and print <code>Age accepted: 19</code>.</p></div><h3>Review: three bugs an AI assistant might produce</h3><div class="cards three"><article><h3>1 · nextInt in a retry loop</h3><pre><code>try {
+    return checkAge(in.nextInt());
+} catch (InputMismatchException e) {
+    System.out.println("Not a whole number");
+}</code></pre><p>The real output:</p><pre class="console">Age: Not a whole number
+Age: Not a whole number
+Age: Not a whole number
+Age: Not a whole number
+… (forever)</pre><p>A failed <code>nextInt()</code> does not consume “abc”, so every retry reads it again.</p></article><article><h3>2 · A general catch first</h3><pre><code>} catch (Exception e) {
+    System.out.println("Something went wrong");
+} catch (NumberFormatException e) {
+    System.out.println("Not a whole number: " + line);
+}</code></pre><pre class="console">AgeBug2.java:25: error: exception NumberFormatException has already been caught</pre><p>It also hides which problem happened.</p></article><article><h3>3 · An unchecked “checked” exception</h3><pre><code>class AgeOutOfRangeException
+        extends RuntimeException { … }
+
+// readAge catches only NumberFormatException</code></pre><pre class="console">Age: Not a whole number: abc
+Age: Exception in thread "main" AgeOutOfRangeException: Age out of range: -5</pre><p>javac no longer insists that readAge handle it, so -5 crashes the program.</p></article></div><details><summary>Reveal the corrections</summary><div><pre><code>// 1: read the whole line, then convert: bad text is consumed with the line
+String line = in.nextLine().trim();
+return checkAge(Integer.parseInt(line));
+
+// 2: specific catches only, one per problem
+} catch (NumberFormatException e) {
+    System.out.println("Not a whole number: " + line);
+} catch (AgeOutOfRangeException e) {
+    System.out.println(e.getMessage());
+}
+
+// 3: checked, as the prompt said, so javac checks that callers handle it
+class AgeOutOfRangeException extends Exception { … }</code></pre></div></details><details><summary>Corrected program: AgeReader.java</summary><div><pre><code>import java.util.Scanner;
+
+class AgeOutOfRangeException extends Exception {
+    public AgeOutOfRangeException(String message) {
+        super(message);
+    }
+}
+
+public class AgeReader {
+    static int checkAge(int age) throws AgeOutOfRangeException {
+        if (age &lt; 0 || age &gt; 150) {
+            throw new AgeOutOfRangeException("Age out of range: " + age);
+        }
+        return age;
+    }
+
+    static int readAge(Scanner in) {
+        while (true) {
+            System.out.print("Age: ");
+            String line = in.nextLine().trim();
+            try {
+                return checkAge(Integer.parseInt(line));
+            } catch (NumberFormatException e) {
+                System.out.println("Not a whole number: " + line);
+            } catch (AgeOutOfRangeException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner in = new Scanner("abc\n-5\n19\n");
+        System.out.println("Age accepted: " + readAge(in));
+    }
+}</code></pre><button class="secondary download" data-name="AgeReader.java">Download AgeReader.java</button><h3>Output</h3><pre class="console">Age: Not a whole number: abc
+Age: Age out of range: -5
+Age: Age accepted: 19</pre><p>The input is not echoed because it comes from a String, so each answer appears straight after its <code>Age:</code> prompt.</p></div></details><div class="callout"><b>Review checklist for AI exception code.</b> Does every catch do something useful (no empty catch)? Are catches specific and ordered subclass first? Is the exception checked when callers must handle it? Does a retry loop consume the bad input? Are resources closed with try-with-resources? Did you run it with bad input, not just good input?</div></section><section id="s19" class="lesson"><div class="eyebrow">WEEK 13 <span>/ 19</span></div><h2>Self-check and exit ticket</h2><p class="lead">Predict first, then reveal.</p><div class="activity"><b>Try it first</b><p>1. What is the difference between <code>throw</code> and <code>throws</code>?</p></div><details><summary>Reveal answer</summary><div><p><code>throw</code> is a statement that throws one exception object now: <code>throw new InvalidMarkException("…");</code>. <code>throws</code> is part of a method header that declares the exceptions the method may pass to its caller.</p></div></details><div class="activity"><b>Try it first</b><p>2. Why must <code>catch (Exception e)</code> come after <code>catch (ArithmeticException e)</code>?</p></div><details><summary>Reveal answer</summary><div><p>Catches are tried in order and the first match wins. Exception matches every ArithmeticException, so a later ArithmeticException catch could never run; javac reports <code>exception ArithmeticException has already been caught</code>.</p></div></details><div class="activity"><b>Try it first</b><p>3. Is <code>NumberFormatException</code> checked? How can you tell?</p></div><details><summary>Reveal answer</summary><div><p>No. Its chain is NumberFormatException → IllegalArgumentException → RuntimeException → Exception. Anything under RuntimeException is unchecked.</p></div></details><div class="activity"><b>Try it first</b><p>4. Name two situations in which a finally block does not run.</p></div><details><summary>Reveal answer</summary><div><p><code>System.exit</code> is called in the try or catch; the JVM crashes; the try block never ends (an infinite loop).</p></div></details><div class="activity"><b>Try it first</b><p>5. In MarkReport with marks { 70, 105, 90 }, why is “Total:” never printed, and why is 90 never added?</p></div><details><summary>Reveal answer</summary><div><p>checkMark(105) throws, which stops checkMark, then total (mid-loop), before total could return a value. The string <code>"Total: " + total(marks)</code> is never completed, and control jumps to main's catch.</p></div></details><div class="activity"><b>Exit ticket · 3 minutes</b><ol><li>Draw the Throwable hierarchy with one checked and one unchecked example, and say which one javac forces you to handle.</li><li>Write a try-catch-finally that converts a String to an int and prints a message for bad input; say what prints for <code>"12"</code> and for <code>"x"</code>.</li><li>Explain in one sentence why try-with-resources is safer than closing a file at the end of the try block.</li></ol></div></section><section id="s20" class="lesson"><div class="eyebrow">WEEK 13 <span>/ 20</span></div><h2>Key takeaways and practice</h2><p class="lead">Expect the pothole; plan the swerve.</p><div class="cards"><article><h3>Exceptions and the hierarchy</h3><p>An exception is an object thrown when an error condition occurs at run time. Throwable → Error / Exception → RuntimeException. Checked exceptions must be caught or declared; unchecked ones (RuntimeException, Error) need not be.</p></article><article><h3>try, catch, finally</h3><p>A throw skips the rest of the try block; the first matching catch runs; finally runs whether or not an exception occurred, except after System.exit, a crash, or a try that never ends.</p></article><article><h3>Multiple, multi-catch, nested</h3><p>Order catches from subclass to superclass, so <code>Exception</code> goes last. Use <code>|</code> for unrelated types that share handling. An exception the inner try cannot handle goes to the outer try.</p></article><article><h3>throws, custom, resources</h3><p><code>throw</code> raises an exception; <code>throws</code> declares it and lets it travel up the call stack. A custom checked exception extends Exception and calls <code>super(s)</code>. try-with-resources closes what it opens.</p></article></div><h3>Practice before the next tutorial and lab</h3><ol><li>Write <code>readInt(Scanner in, int low, int high)</code> that keeps asking until the user types a whole number in range, using <code>nextLine</code>, <code>Integer.parseInt</code> and a NumberFormatException catch.</li><li>Define a checked <code>InsufficientFundsException</code> and a <code>BankAccount</code> whose <code>withdraw</code> declares and throws it; catch it in main and print the message.</li><li>Rewrite slide example 4 so that each of its three catches can be reached, by choosing the failing statement from an int variable (see MultiCatchPipe).</li><li>Read the first three lines of a text file with try-with-resources, printing a different message for a missing file and for another IOException.</li><li>Take your Week 12 <code>Shape</code> hierarchy and make the constructors throw <code>IllegalArgumentException</code> for a negative size; test it with a try-catch.</li></ol></section><section id="s21" class="lesson"><div class="eyebrow">WEEK 13 <span>/ 21</span></div><h2>Source notes, corrections and references</h2><p class="lead">What came from the slides, what was added, and what was fixed.</p><h3>Source notes</h3><ul><li>Course material: Lecture-1002-11New.ppt, Chapter 11: Exception Handling. All supplied topics are covered: the pothole analogy, what an exception is, try-catch, multiple catch blocks, nested try blocks, predefined exception classes, defining an exception class, exceptions in methods (<code>throws</code>), the four examples (divide by zero, file not found, array out of bounds, multiple catch blocks) and finally.</li><li>Additions beyond the slides, marked “Beyond the slides”: the Throwable / Error / Exception / RuntimeException hierarchy, checked and unchecked exceptions and the catch-or-declare rule, the catch-ordering compile error, multi-catch <code>|</code>, when finally does not run, a custom checked exception with two constructors, and try-with-resources. Interactive additions: a try/catch/finally stepper, a catch checker, a propagation stepper, quizzes, error activities and an AI review.</li><li>Every Java program on this page was compiled and run with JDK 27; outputs and compiler messages are copied from those runs. The slides' four examples, run as written (with “jpublic” fixed), print the outputs shown on the slides, except for the ✅ noted below.</li></ul><h3>Corrections to the slides</h3><ol><li><code>DivisionByZeroException</code> is not a Java class (javac: <code>cannot find symbol … class DivisionByZeroException</code>). Integer division by zero throws <code>ArithmeticException</code>; floating-point division gives Infinity or NaN.</li><li>In the exception-class template, <code>super(S)</code> should be <code>super(s)</code>: the parameter is the lowercase <code>s</code> (javac: <code>cannot find symbol … variable S</code>).</li><li>The template's class name <code>exceptionClassName</code> breaks the convention that class names start with a capital letter; the page uses <code>InvalidMarkException</code>.</li><li>Example 4 begins with the typo <code>jpublic class Main</code>, which javac rejects: <code>class, interface, annotation type, enum, record, method or field expected</code>.</li><li>Example 4's code prints “This always runs! ✅”, but the slide's output shows “This always runs!” without the ✅.</li><li>“The finally always execute in the try block”: the finally block runs after the try block (and any catch), and it does not run after <code>System.exit</code>, a JVM crash, or a try block that never ends.</li><li>The slides do not state the catch-ordering rule: a subclass catch after its superclass's catch is a compile error (<code>exception … has already been caught</code>), so <code>catch (Exception e)</code> must come last. Example 4's order is correct.</li><li>The nested-try slide catches <code>ExceptionOne</code> in both the inner and the outer catch. That compiles, but the outer catch then only sees exceptions thrown outside the inner try; the page uses different types at each level.</li><li>The slide master carries a leftover footer, “WMET2105 Web Programming” and “2001/2002”, from another course.</li><li>Other issues: the slides call every example class <code>Main</code>, so the page renames them to be saved side by side; example 2 never closes its FileReader (fixed with <code>close()</code> and with try-with-resources); in example 4 the array lines can never run, because <code>10 / 0</code> throws first, so the page adds MultiCatchPipe to reach each catch; the slides' messages end with a stray space inside the quotes (for example <code>"Error: Cannot divide by zero! "</code>), which the page removes; the word “java” above each example is a leftover code-block label.</li></ol><h3>References</h3><ul><li><a href="../week12/">Week 12 lecture: Polymorphism &amp; Vibe Coding</a></li><li><a href="../week14/">Week 14 lecture</a> (when released)</li><li><a href="https://docs.oracle.com/javase/tutorial/essential/exceptions/">The Java Tutorials: exceptions</a></li><li><a href="https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html">The Java Tutorials: the try-with-resources statement</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Throwable.html">Java SE 27 API: Throwable</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/RuntimeException.html">Java SE 27 API: RuntimeException</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/AutoCloseable.html">Java SE 27 API: AutoCloseable</a></li></ul><p class="note">Prepared December 2026 for JDK 27. Examples use established language features with no preview flags and keep the conventional class/main structure. Browser models use JavaScript; run downloaded Java programs with the course JDK. Tutorial 10 and Lab 10 this week practise the Week 12 lecture, Polymorphism.</p></section></main></div><div class="bottomnav"><button class="secondary" id="prev">← Previous</button><span id="pageCount"></span><button class="button" id="next">Next →</button></div><footer>Universiti Malaya · Ts. Dr. Mohamad Hazim Md Hanif · WIX1002 · Week 13 · JDK 27</footer><script>
+const lessons=[...document.querySelectorAll('.lesson')];let current=0,teach=false;
+const links=[...document.querySelectorAll('nav a')];
+function go(n){current=Math.max(0,Math.min(lessons.length-1,n));lessons.forEach((s,i)=>s.classList.toggle('current',i===current));links.forEach((a,i)=>a.classList.toggle('active',i===current));document.querySelector('#pageCount').textContent=`${current+1} / ${lessons.length}`;document.querySelector('#prev').disabled=current===0;document.querySelector('#next').disabled=current===lessons.length-1;if(teach){history.replaceState(null,'',`#s${current+1}`);window.scrollTo({top:0,behavior:'instant'});}document.querySelector('.progress').style.width=`${(current+1)/lessons.length*100}%`;}
+links.forEach((a,i)=>a.addEventListener('click',e=>{document.body.classList.remove('menu-open');if(teach){e.preventDefault();go(i)}}));
+document.querySelector('#teachButton').onclick=()=>{teach=!teach;document.body.classList.toggle('teach',teach);document.querySelector('#teachButton').textContent=teach?'Reading mode':'Teach mode';document.querySelector('#teachButton').setAttribute('aria-pressed',String(teach));go(current);if(!teach)lessons[current].scrollIntoView();};
+document.querySelector('#menuButton').onclick=()=>document.body.classList.toggle('menu-open');
+document.querySelector('#printButton').onclick=()=>{const ds=[...document.querySelectorAll('details')];const states=ds.map(d=>d.open);ds.forEach(d=>d.open=true);window.print();ds.forEach((d,i)=>d.open=states[i]);};
+document.querySelector('#prev').onclick=()=>go(current-1);document.querySelector('#next').onclick=()=>go(current+1);
+document.addEventListener('keydown',e=>{if(!teach||/INPUT|TEXTAREA|SELECT|SUMMARY/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(current+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(current-1)}if(e.key==='Escape'&&!document.fullscreenElement)document.querySelector('#teachButton').click();});
+const observer=new IntersectionObserver(entries=>{if(teach)return;const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);if(visible.length)go(lessons.indexOf(visible[0].target));},{rootMargin:'-85px 0px -40% 0px',threshold:[0,.1,.3]});lessons.forEach(s=>observer.observe(s));
+const initial=Number(location.hash.replace('#s',''))-1;go(Number.isFinite(initial)&&initial>=0?initial:0);
+const fullscreenButton=document.querySelector('#fullscreenButton');
+fullscreenButton.addEventListener('click',async()=>{try{document.querySelector('#screenStatus').textContent='';if(document.fullscreenElement){await document.exitFullscreen();}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();}else{throw new Error('unsupported');}}catch(error){document.querySelector('#screenStatus').textContent='Fullscreen is unavailable in this viewer. Open the HTML file in a browser tab, then try again.';}});
+document.addEventListener('fullscreenchange',()=>{const active=!!document.fullscreenElement;fullscreenButton.textContent=active?'Exit fullscreen':'Fullscreen';fullscreenButton.setAttribute('aria-pressed',String(active));});
+document.querySelectorAll('.download').forEach(b=>b.addEventListener('click',()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([b.previousElementSibling.textContent+'\n'],{type:'text/plain'}));a.href=u;a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}));
+document.querySelector('a.button[href="#s2"]').addEventListener('click',e=>{if(teach){e.preventDefault();go(1);}});
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function readInt(e){if(e.value.trim()==='')return null;const n=Number(e.value);return Number.isInteger(n)&&n>=-2147483648&&n<=2147483647?n:null;}
+function trace(target,rows){document.querySelector(target).replaceChildren(...rows.map(([text,state])=>{const d=el('div',text);if(state)d.className=state;return d;}));}
+function codeLines(target,lines,now){document.querySelector(target).replaceChildren(...lines.map((t,k)=>el('span',t===''?' ':t,'line'+(now.includes(k)?' now':''))));}
+function rowsOf(target,rows){document.querySelector(target).replaceChildren(...rows.map(r=>{const tr=document.createElement('tr');r.forEach(c=>{const td=document.createElement('td');if(c instanceof Node)td.appendChild(c);else td.textContent=c;tr.appendChild(td);});return tr;}));}
+const norm=s=>s.replace(/\r\n/g,'\n').trim().replace(/[ \t]+/g,' ').replace(/^"(.*)"$/s,'$1');
+function mcq(target,scoreTarget,items){const box=document.querySelector(target),right=new Set();function score(){document.querySelector(scoreTarget).textContent=`${right.size} / ${items.length} correct`;}items.forEach((it,k)=>{const d=el('div',undefined,'quizitem');if(it.q)d.appendChild(el('h3',`${k+1}. ${it.q}`));if(it.code){const pre=el('pre');pre.appendChild(el('code',it.code));if(!it.q)pre.setAttribute('aria-label',`Item ${k+1}`);d.appendChild(pre);}const ans=el('div',undefined,'answers'),fb=el('p','','feedback');fb.setAttribute('aria-live','polite');it.options.forEach((o,j)=>{const b=el('button',o);b.type='button';b.addEventListener('click',()=>{ans.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');const ok=j===it.answer;fb.className='feedback '+(ok?'correct':'incorrect');fb.textContent=ok?'Correct. '+it.why:'Not quite. '+it.hint;if(ok)right.add(k);else right.delete(k);score();});ans.appendChild(b);});d.append(ans,fb);box.appendChild(d);});score();}
+function makePlayer(p,getLines,build){let steps=[],k=0,timer=null,pending=-1,answered=new Set(),lines=[];const $=s=>document.getElementById(p+s);const predictOn=()=>$('Predict')&&$('Predict').checked;
+function render(){const st=steps[k];codeLines('#'+p+'Code',lines,[].concat(st.line));const fr=st.frames.slice().reverse();$('Stack').replaceChildren(...(fr.length?fr.map((f,i)=>{const d=el('div',undefined,'frame'+(i===0?' top':''));d.appendChild(el('b',f.name));if(f.vars&&f.vars.length){const v=el('div',undefined,'vars');f.vars.forEach(([n,val,c])=>{const s=el('span',undefined,c||'');s.appendChild(el('small',n));s.append(String(val));v.appendChild(s);});d.appendChild(v);}if(f.note)d.appendChild(el('small',f.note,'fnote'));return d;}):[el('p','(empty: the program has ended)','emptyrow')]));if($('Heap')){const h=st.heap||[];$('Heap').replaceChildren(...(h.length?h.map(o=>{const d=el('div',undefined,'hobj'+(o.gone?' gone':''));d.appendChild(el('b',`${o.id} · ${o.type}`+(o.gone?' · no references':'')));if(o.cells){const a=el('div',undefined,'arr small');o.cells.forEach((v,j)=>{const s=el('span',String(v),(o.hit||[]).includes(j)?'hit':'');s.appendChild(el('small',`[${j}]`));a.appendChild(s);});d.appendChild(a);}if(o.fields){const v=el('div',undefined,'vars');o.fields.forEach(([n,val,c])=>{const s=el('span',undefined,c||'');s.appendChild(el('small',n));s.append(String(val));v.appendChild(s);});d.appendChild(v);}if(o.text!==undefined)d.appendChild(el('div',o.text,'str'+(o.hitText?' hit':'')));return d;}):[el('p','(nothing on the heap yet)','emptyrow')]));}$('Out').textContent=st.out||'';$('Say').textContent=st.say;$('Count').textContent=`Step ${k+1} of ${steps.length}`;$('Back').disabled=k===0;$('Next').disabled=k>=steps.length-1||pending>=0;}
+function stop(){if(timer){clearInterval(timer);timer=null;}$('Play').textContent='Play';$('Play').setAttribute('aria-pressed','false');}
+function hideAsk(){pending=-1;if($('Ask'))$('Ask').hidden=true;}
+function next(){if(pending>=0||k>=steps.length-1){stop();return;}const nx=steps[k+1];if(nx.ask&&predictOn()&&!answered.has(k+1)){stop();pending=k+1;$('Q').textContent=nx.ask.q;$('Ans').value='';$('Feedback').textContent='';$('Feedback').className='feedback';$('Ask').hidden=false;$('Next').disabled=true;$('Ans').focus();return;}if($('Ask'))$('Ask').hidden=true;k++;render();if(k>=steps.length-1)stop();}
+function advanceAfterAsk(msg,ok){const f=$('Feedback');f.className='feedback '+(ok?'correct':'incorrect');f.textContent=msg;answered.add(pending);const target=pending;pending=-1;k=target;render();$('Ask').hidden=false;}
+function reset(){stop();hideAsk();answered=new Set();lines=getLines();steps=build();k=0;render();}
+$('Next').addEventListener('click',next);$('Back').addEventListener('click',()=>{stop();hideAsk();if(k>0){k--;render();}});$('Reset').addEventListener('click',reset);
+$('Play').addEventListener('click',()=>{if(timer){stop();return;}if(k>=steps.length-1)reset();$('Play').textContent='Pause';$('Play').setAttribute('aria-pressed','true');next();timer=setInterval(next,1300);});
+if($('Check')){const check=()=>{if(pending<0)return;const a=steps[pending].ask,raw=$('Ans').value;if(raw.trim()===''){$('Feedback').className='feedback incorrect';$('Feedback').textContent='Type your prediction first.';return;}if(norm(raw)===norm(a.a))advanceAfterAsk(`Correct: ${a.a}. ${a.why||''}`,true);else{$('Feedback').className='feedback incorrect';$('Feedback').textContent=`Not ${raw.trim()}. ${a.hint||'Trace the copies in each frame, then try again or choose Show me.'}`;}};$('Check').addEventListener('click',check);$('Ans').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check();}});$('Show').addEventListener('click',()=>{if(pending<0)return;const a=steps[pending].ask;advanceAfterAsk(`The answer is ${a.a}. ${a.why||''}`,false);});$('Predict').addEventListener('change',()=>{if(!predictOn()){hideAsk();render();}});}
+return {reset};}
+const q=s=>document.querySelector(s);
+
+const DIV={"ok": ["public class Divide {", "    public static void main(String[] args) {", "        int[] box = { 10, 5 };", "        int d = 2;", "        int i = 1;", "        try {", "            System.out.println(\"start\");", "            int r = box[i] / d;", "            System.out.println(\"result = \" + r);", "        } catch (ArithmeticException e) {", "            System.out.println(\"cannot divide: \" + e.getMessage());", "        } finally {", "            System.out.println(\"finally runs\");", "        }", "        System.out.println(\"end of main\");", "    }", "}"], "zero": ["public class Divide {", "    public static void main(String[] args) {", "        int[] box = { 10, 5 };", "        int d = 0;", "        int i = 1;", "        try {", "            System.out.println(\"start\");", "            int r = box[i] / d;", "            System.out.println(\"result = \" + r);", "        } catch (ArithmeticException e) {", "            System.out.println(\"cannot divide: \" + e.getMessage());", "        } finally {", "            System.out.println(\"finally runs\");", "        }", "        System.out.println(\"end of main\");", "    }", "}"], "index": ["public class Divide {", "    public static void main(String[] args) {", "        int[] box = { 10, 5 };", "        int d = 2;", "        int i = 7;", "        try {", "            System.out.println(\"start\");", "            int r = box[i] / d;", "            System.out.println(\"result = \" + r);", "        } catch (ArithmeticException e) {", "            System.out.println(\"cannot divide: \" + e.getMessage());", "        } finally {", "            System.out.println(\"finally runs\");", "        }", "        System.out.println(\"end of main\");", "    }", "}"]};
+const DIV_OUT={"ok": "start\nresult = 2\nfinally runs\nend of main", "zero": "start\ncannot divide: / by zero\nfinally runs\nend of main", "index": "start\nfinally runs\nException in thread \"main\" java.lang.ArrayIndexOutOfBoundsException: Index 7 out of bounds for length 2\n\tat Divide.main(Divide.java:8)"};
+const MR={"bad": ["class InvalidMarkException extends Exception {", "    public InvalidMarkException(String message) {", "        super(message);", "    }", "}", "", "public class MarkReport {", "    static int checkMark(int mark) throws InvalidMarkException {", "        if (mark < 0 || mark > 100) {", "            throw new InvalidMarkException(\"Mark out of range: \" + mark);", "        }", "        return mark;", "    }", "", "    static int total(int[] marks) throws InvalidMarkException {", "        int sum = 0;", "        for (int m : marks) {", "            sum += checkMark(m);", "            System.out.println(\"added \" + m);", "        }", "        return sum;", "    }", "", "    public static void main(String[] args) {", "        int[] marks = { 70, 105, 90 };", "        try {", "            System.out.println(\"Total: \" + total(marks));", "        } catch (InvalidMarkException e) {", "            System.out.println(\"Caught in main: \" + e.getMessage());", "        } finally {", "            System.out.println(\"Report finished\");", "        }", "    }", "}"], "ok": ["class InvalidMarkException extends Exception {", "    public InvalidMarkException(String message) {", "        super(message);", "    }", "}", "", "public class MarkReport {", "    static int checkMark(int mark) throws InvalidMarkException {", "        if (mark < 0 || mark > 100) {", "            throw new InvalidMarkException(\"Mark out of range: \" + mark);", "        }", "        return mark;", "    }", "", "    static int total(int[] marks) throws InvalidMarkException {", "        int sum = 0;", "        for (int m : marks) {", "            sum += checkMark(m);", "            System.out.println(\"added \" + m);", "        }", "        return sum;", "    }", "", "    public static void main(String[] args) {", "        int[] marks = { 70, 85, 90 };", "        try {", "            System.out.println(\"Total: \" + total(marks));", "        } catch (InvalidMarkException e) {", "            System.out.println(\"Caught in main: \" + e.getMessage());", "        } finally {", "            System.out.println(\"Report finished\");", "        }", "    }", "}"]};
+const MR_OUT={"bad": "added 70\nCaught in main: Mark out of range: 105\nReport finished", "ok": "added 70\nadded 85\nadded 90\nTotal: 245\nReport finished"};
+
+// ---- s7 try/catch/finally stepper
+const ffPlayer=makePlayer('ff',()=>DIV[q('#ffCase').value],()=>{const sc=q('#ffCase').value,Ls=DIV[sc],L=t=>Ls.findIndex(s=>s.includes(t));
+const d=sc==='zero'?0:2,i=sc==='index'?7:1;const box={id:'#1',type:'int[]',cells:[10,5]};
+const V=(extra)=>[['args','empty String[]'],['box','→ #1'],['d',d],['i',i]].concat(extra||[]);
+const F=(extra,note)=>[{name:'main',vars:V(extra),note}];
+let out='';const st=[];const P=t=>{out+=t+'\n';};
+st.push({line:L('public static void main'),frames:[{name:'main',vars:[['args','empty String[]']]}],heap:[],say:'main starts.'});
+st.push({line:L('int[] box'),frames:[{name:'main',vars:[['args','empty String[]'],['box','→ #1']]}],heap:[box],say:'An array of two ints is created on the heap: box[0] is 10, box[1] is 5.'});
+st.push({line:L('int d ='),frames:[{name:'main',vars:[['args','empty String[]'],['box','→ #1'],['d',d]]}],heap:[box],say:`d is ${d}.`});
+st.push({line:L('int i ='),frames:F(),heap:[box],say:`i is ${i}.`+(i>=2?' The array has only indexes 0 and 1.':'')});
+st.push({line:L('try {'),frames:F(),heap:[box],say:'Enter the try block. From here, an exception jumps to the catch blocks.'});
+P('start');st.push({line:L('"start"'),frames:F(),heap:[box],out,say:'The first statement in the try block prints.',ask:{q:'What does this line print?',a:'start',why:'',hint:'Read the string literal.'}});
+if(sc==='ok'){
+st.push({line:L('int r ='),frames:F([['r',2]]),heap:[Object.assign({},box,{hit:[1]})],out,say:'box[1] / d is 5 / 2. Both are ints, so the result is 2 (integer division). No exception.',ask:{q:'5 / 2 with ints: what is r?',a:'2',why:'Integer division drops the fraction.',hint:'int / int gives an int.'}});
+P('result = 2');st.push({line:L('"result = "'),frames:F([['r',2]]),heap:[box],out,say:'The try block finishes normally.',ask:{q:'What does this line print?',a:'result = 2',why:'',hint:'"result = " + r'}});
+st.push({line:L('} catch'),frames:F(),heap:[box],out,say:'No exception was thrown, so the catch block is skipped entirely.',ask:{q:'No exception was thrown. Which block runs next: catch or finally?',a:'finally',why:'A catch runs only for a matching exception.',hint:'Was anything thrown?'}});
+}else{const exc=sc==='zero'?{id:'#2',type:'ArithmeticException',fields:[['message','"/ by zero"']]}:{id:'#2',type:'ArrayIndexOutOfBoundsException',fields:[['message','"Index 7 out of bounds for length 2"']]};
+st.push({line:L('int r ='),frames:F([],'an exception is being thrown'),heap:[Object.assign({},box,{hit:sc==='zero'?[1]:[]}),exc],out,say:sc==='zero'?'box[1] is 5, and 5 / 0 is integer division by zero: the JVM creates an ArithmeticException object (#2) and throws it. r is never assigned.':'box[7] does not exist (the length is 2): the JVM creates an ArrayIndexOutOfBoundsException (#2) and throws it before any division happens.'});
+st.push({line:L('"result = "'),frames:F([],'skipped'),heap:[box,exc],out,say:'The rest of the try block is skipped: this line does not run.'});
+if(sc==='zero'){
+st.push({line:L('} catch'),frames:F([['e','→ #2']]),heap:[box,exc],out,say:'Java checks the catch: an ArithmeticException is an ArithmeticException, so it matches. e refers to the exception object.',ask:{q:'An ArithmeticException was thrown. Which block runs next: catch or finally?',a:'catch',why:'The catch type matches the thrown class.',hint:'Compare the catch type with the thrown class.'}});
+P('cannot divide: / by zero');st.push({line:L('"cannot divide: "'),frames:F([['e','→ #2']]),heap:[box,exc],out,say:'e.getMessage() returns the message stored in the exception object.',ask:{q:'What does this line print?',a:'cannot divide: / by zero',why:'The message of an integer division by zero is "/ by zero".',hint:'Look at the message field of #2.'}});
+}else{
+st.push({line:L('} catch'),frames:F([],'looking for a matching catch'),heap:[box,exc],out,say:'Java checks the catch: an ArrayIndexOutOfBoundsException is not an ArithmeticException, so this catch does not match and is skipped.',ask:{q:'The catch is for ArithmeticException. Which block runs next: catch or finally?',a:'finally',why:'No catch matches, but finally still runs.',hint:'Is an ArrayIndexOutOfBoundsException an ArithmeticException?'}});
+}}
+const excHeap=sc==='index'?[box,{id:'#2',type:'ArrayIndexOutOfBoundsException',fields:[['message','"Index 7 out of bounds for length 2"']]}]:[box];
+P('finally runs');st.push({line:L('"finally runs"'),frames:F(),heap:excHeap,out,say:sc==='index'?'finally runs even though the exception was not caught. The exception is still on its way out.':'finally runs, whatever happened in the try block.',ask:{q:'What does this line print?',a:'finally runs',why:'',hint:'Read the string literal.'}});
+if(sc==='index'){out=DIV_OUT.index+'\n';
+st.push({line:L('"end of main"'),frames:[],heap:excHeap,out,say:'No catch in main matched, so the exception leaves main. “end of main” never prints; the JVM prints the stack trace and the program stops.'});
+}else{P('end of main');st.push({line:L('"end of main"'),frames:F(),heap:[box],out,say:'The try statement is finished, so the program continues normally.',ask:{q:'What does this line print?',a:'end of main',why:'',hint:'Read the string literal.'}});
+st.push({line:Ls.length-2,frames:[],heap:[box],out,say:'main ends. The output matches the real run.'});}
+return st;});
+q('#ffCase').addEventListener('change',()=>ffPlayer.reset());ffPlayer.reset();
+
+// ---- s10 catch checker
+const CC_THROWN=['none','ArithmeticException','ArrayIndexOutOfBoundsException','NumberFormatException','NullPointerException','FileNotFoundException'];
+const CC_STMT=[['int r = 10 / 2;'],['int r = 10 / 0;'],['int[] a = new int[3];','a[10] = 5;'],['int n = Integer.parseInt("8O");'],['String s = null;','int n = s.length();'],['FileReader f = new FileReader("missing.txt");']];
+const CC_CATCH=['','ArithmeticException','ArrayIndexOutOfBoundsException','NumberFormatException','IllegalArgumentException','RuntimeException','FileNotFoundException','IOException','Exception'];
+const CC_PARENT={ArithmeticException:'RuntimeException',ArrayIndexOutOfBoundsException:'IndexOutOfBoundsException',IndexOutOfBoundsException:'RuntimeException',NumberFormatException:'IllegalArgumentException',IllegalArgumentException:'RuntimeException',NullPointerException:'RuntimeException',RuntimeException:'Exception',FileNotFoundException:'IOException',IOException:'Exception',Exception:'Throwable'};
+const CC_MSG={ArithmeticException:'java.lang.ArithmeticException: / by zero',ArrayIndexOutOfBoundsException:'java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 3',NumberFormatException:'java.lang.NumberFormatException: For input string: "8O"',NullPointerException:'java.lang.NullPointerException: Cannot invoke "String.length()" because "<local1>" is null'};
+function ccIsA(t,c){for(let x=t;x;x=CC_PARENT[x])if(x===c)return true;return false;}
+function ccChecked(c){return !ccIsA(c,'RuntimeException')&&ccIsA(c,'Exception')&&c!=='Exception';}
+// Build the program and predict javac's diagnostics and the program's output.
+function ccModel(t,slots,fin){const cs=slots.filter(Boolean),stmt=CC_STMT[t],thrown=CC_THROWN[t];
+const L=['import java.io.*;','','public class CatchCheck {','    public static void main(String[] args) {','        try {','            System.out.println("try starts");'];
+const stmtLine=L.length+1;stmt.forEach(s=>L.push('            '+s));L.push('            System.out.println("try ends");');
+const catchLine=[];cs.forEach(c=>{catchLine.push(L.length+1);L.push(`        } catch (${c} e) {`);L.push(`            System.out.println("catch (${c}): " + e.getClass().getSimpleName());`);});
+if(fin){L.push('        } finally {');L.push('            System.out.println("finally runs");');}
+L.push('        }');L.push('        System.out.println("after try");');L.push('    }');L.push('}');
+const code=L.join('\n'),diags=[];let errors=0,warnings=0;
+const diag=(line,kind,msg,col,extra)=>{diags.push(`CatchCheck.java:${line}: ${kind}: ${msg}\n${L[line-1]}\n${' '.repeat(col)}^`+(extra?'\n'+extra:''));if(kind==='error')errors++;else warnings++;};
+if(!cs.length&&!fin){diag(5,'error',"'try' without 'catch', 'finally' or resource declarations",8);}
+else{const throwsChecked=ccChecked(thrown);
+cs.forEach((c,j)=>{const line=catchLine[j];const earlier=cs.slice(0,j);
+if(earlier.some(e=>ccIsA(c,e))){diag(line,'error',`exception ${c} has already been caught`,10);return;}
+if(ccChecked(c)&&!(throwsChecked&&(ccIsA(thrown,c)||ccIsA(c,thrown)))){diag(line,'error',`exception ${c} is never thrown in body of corresponding try statement`,10);return;}
+if(throwsChecked&&ccChecked(c)&&earlier.some(e=>ccIsA(thrown,e))){diag(line,'warning','unreachable catch clause',10,`  thrown type ${thrown} has already been caught`);}});
+if(throwsChecked&&!cs.some(c=>ccIsA(thrown,c))){const s=L[stmtLine-1];diag(stmtLine,'error',`unreported exception ${thrown}; must be caught or declared to be thrown`,s.indexOf('new'));}}
+let javac=diags.join('\n');if(errors)javac+=`\n${errors} error${errors>1?'s':''}`;if(warnings)javac+=`\n${warnings} warning${warnings>1?'s':''}`;
+if(errors)return {code,ok:false,javac:javac+'\n',out:'',caughtBy:-1};
+const out=['try starts'];let caughtBy=-1,uncaught=false;
+if(thrown==='none')out.push('try ends');else{caughtBy=cs.findIndex(c=>ccIsA(thrown,c));if(caughtBy>=0)out.push(`catch (${cs[caughtBy]}): ${thrown}`);else uncaught=true;}
+if(fin)out.push('finally runs');
+if(uncaught)out.push(`Exception in thread "main" ${CC_MSG[thrown]}`);else out.push('after try');
+return {code,ok:true,javac:javac?javac+'\n':'',out:out.join('\n')+'\n',caughtBy,uncaught,stmtLine};}
+['#ccA','#ccB','#ccC'].forEach(s=>{const sel=q(s);CC_CATCH.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c?`catch (${c} e)`:'(none)';sel.appendChild(o);});});
+q('#ccA').value='1';q('#ccB').value='5';q('#ccC').value='8';
+function cc(){const t=Number(q('#ccThrow').value),slots=['#ccA','#ccB','#ccC'].map(s=>CC_CATCH[Number(q(s).value)]),fin=q('#ccFin').checked,m=ccModel(t,slots,fin),v=q('#ccVerdict');
+const lines=m.code.split('\n'),hi=[];if(m.ok&&t>0){hi.push(m.stmtLine-2+CC_STMT[t].length);if(m.caughtBy>=0){const cs=slots.filter(Boolean);const ln=lines.findIndex(l=>l.includes(`catch (${cs[m.caughtBy]} e)`));hi.push(ln);}}
+if(!m.ok){m.javac.split('\n').forEach(l=>{const g=/^CatchCheck\.java:(\d+): error/.exec(l);if(g)hi.push(Number(g[1])-1);});}
+codeLines('#ccCode',lines,hi);
+const cs=slots.filter(Boolean),thrown=CC_THROWN[t];
+if(!m.ok){q('#ccOutLabel').textContent='JAVAC OUTPUT';q('#ccOut').textContent=m.javac;v.className='verdict err';v.textContent='Does not compile. '+(cs.length===0&&!fin?'A try block needs a catch or a finally.':m.javac.includes('already been caught')?'A catch for a superclass comes before a catch for its subclass (or the same class twice): put the most specific catch first.':m.javac.includes('never thrown')?'A catch for a checked exception that the try block can never throw is rejected.':'A checked exception must be caught or declared to be thrown.');return;}
+q('#ccOutLabel').textContent=m.javac?'JAVAC WARNING, THEN PROGRAM OUTPUT':'PROGRAM OUTPUT';q('#ccOut').textContent=(m.javac?m.javac+'\n':'')+m.out;
+if(t===0){v.className='verdict ok';v.textContent='Compiles and runs. Nothing is thrown, so every catch is skipped'+(fin?'; finally still runs.':'.');}
+else if(m.caughtBy>=0){const c=cs[m.caughtBy];v.className='verdict ok';v.textContent=`Caught by catch number ${m.caughtBy+1}, catch (${c} e)`+(c===thrown?'':`, because ${thrown} is a subclass of ${c}`)+'. The program then continues after the try statement.';}
+else{v.className='verdict err';v.textContent=`Not caught: no catch is ${thrown} or one of its superclasses.`+(fin?' finally still runs,':'')+' then the exception leaves main and the program stops.';}}
+['#ccThrow','#ccA','#ccB','#ccC','#ccFin'].forEach(s=>q(s).addEventListener('change',cc));cc();
+
+// ---- s13 propagation stepper
+const ppPlayer=makePlayer('pp',()=>MR[q('#ppCase').value],()=>{const sc=q('#ppCase').value,Ls=MR[sc],L=t=>Ls.findIndex(s=>s.includes(t));
+const marks=sc==='bad'?[70,105,90]:[70,85,90];const arr=hit=>({id:'#1',type:'int[]',cells:marks,hit:hit<0?[]:[hit]});
+const M=(note)=>({name:'main',vars:[['args','empty String[]'],['marks','→ #1']],note});
+const Tt=(sum,m,note)=>({name:'total(marks)',vars:[['marks','→ #1'],['sum',sum]].concat(m===undefined?[]:[['m',m]]),note});
+const C=(m,note)=>({name:'checkMark(mark)',vars:[['mark',m]],note});
+let out='';const st=[];
+st.push({line:L('public static void main'),frames:[{name:'main',vars:[['args','empty String[]']]}],heap:[],say:'main starts.'});
+st.push({line:L('int[] marks ='),frames:[M()],heap:[arr(-1)],say:'The marks array is created.'});
+st.push({line:L('try {'),frames:[M()],heap:[arr(-1)],say:'main enters its try block. Its catch handles InvalidMarkException.'});
+st.push({line:L('"Total: "'),frames:[M('waiting for total(marks)'),Tt('–')],heap:[arr(-1)],say:'To build "Total: " + total(marks), Java must call total first. A new frame is pushed.'});
+st.push({line:L('int sum = 0'),frames:[M('waiting'),Tt(0)],heap:[arr(-1)],say:'sum starts at 0.'});
+let sum=0;for(let k=0;k<marks.length;k++){const m=marks[k];
+st.push({line:L('for (int m'),frames:[M('waiting'),Tt(sum,m)],heap:[arr(k)],out,say:`m is ${m}.`});
+st.push({line:L('if (mark < 0'),frames:[M('waiting'),Tt(sum,m,'waiting for checkMark'),C(m)],heap:[arr(k)],out,say:`checkMark(${m}) is called and tests the range.`+(m>100?' 105 > 100, so the test is true.':' The test is false.')});
+if(m>=0&&m<=100){st.push({line:L('return mark;'),frames:[M('waiting'),Tt(sum,m,'waiting'),C(m)],heap:[arr(k)],out,say:`checkMark returns ${m}; its frame is popped.`});
+sum+=m;out+=`added ${m}\n`;st.push({line:L('"added "'),frames:[M('waiting'),Tt(sum,m)],heap:[arr(k)],out,say:`sum is now ${sum}.`,ask:{q:'What does this line print?',a:`added ${m}`,why:'',hint:'"added " + m'}});}
+else{const exc={id:'#2',type:'InvalidMarkException',fields:[['message',`"Mark out of range: ${m}"`]]};
+st.push({line:L('throw new'),frames:[M('waiting'),Tt(sum,m,'waiting'),C(m,'throwing: no try here')],heap:[arr(k),exc],out,say:'throw creates an InvalidMarkException (#2) and throws it. checkMark has no try-catch, so it stops at once; its throws clause allowed this.'});
+st.push({line:L('sum += checkMark'),frames:[M('waiting'),Tt(sum,m,'exception arrives: no try here')],heap:[arr(k),exc],out,say:'The exception arrives in total at the call. total has no try-catch either, so it stops too: sum is not updated, "added 105" is not printed, and 90 is never reached.',ask:{q:'checkMark and total have no catch. Which method catches the exception?',a:'main',why:'It travels up the call stack until a matching catch is found.',hint:'Look for a try-catch further down the stack.'}});
+st.push({line:L('"Total: "'),frames:[M('exception arrives inside its try')],heap:[arr(-1),exc],out,say:'Back in main, inside the try. "Total: " is never printed, because total never returned a value. Java looks for a matching catch.'});
+st.push({line:L('} catch (InvalidMarkException'),frames:[{name:'main',vars:[['args','empty String[]'],['marks','→ #1'],['e','→ #2']]}],heap:[arr(-1),exc],out,say:'The catch type matches, so e refers to the exception object.'});
+out+=`Caught in main: Mark out of range: ${m}\n`;st.push({line:L('"Caught in main: "'),frames:[{name:'main',vars:[['args','empty String[]'],['marks','→ #1'],['e','→ #2']]}],heap:[arr(-1),exc],out,say:'getMessage() returns the message passed to the constructor.',ask:{q:'What does this line print?',a:`Caught in main: Mark out of range: ${m}`,why:'',hint:'"Caught in main: " + the message in #2'}});
+break;}}
+if(sc==='ok'){st.push({line:L('return sum;'),frames:[M('waiting'),Tt(sum)],heap:[arr(-1)],out,say:`The loop ends and total returns ${sum}.`});
+out+=`Total: ${sum}\n`;st.push({line:L('"Total: "'),frames:[M()],heap:[arr(-1)],out,say:'No exception: the try block finishes normally, and the catch is skipped.',ask:{q:'What does this line print?',a:`Total: ${sum}`,why:'70 + 85 + 90.',hint:'Add the marks.'}});}
+out+='Report finished\n';st.push({line:L('"Report finished"'),frames:[M()],heap:[arr(-1)],out,say:'finally runs in both cases.',ask:{q:'What does this line print?',a:'Report finished',why:'',hint:'Read the string literal.'}});
+st.push({line:Ls.length-2,frames:[],heap:[arr(-1)],out,say:'main ends. The output matches the real run.'});
+if(out.trim()!==MR_OUT[sc].trim())console.error('pp output mismatch');return st;});
+q('#ppCase').addEventListener('change',()=>ppPlayer.reset());ppPlayer.reset();
+
+// ---- quizzes
+mcq('#kQuiz','#kScore',[{"q": "IOException", "options": ["Checked", "Unchecked (RuntimeException)", "Error"], "answer": 0, "why": "It extends Exception directly, not RuntimeException.", "hint": "Follow its superclasses: does the chain pass through RuntimeException or Error?"}, {"q": "FileNotFoundException", "options": ["Checked", "Unchecked (RuntimeException)", "Error"], "answer": 0, "why": "FileNotFoundException → IOException → Exception.", "hint": "Follow its superclasses: does the chain pass through RuntimeException or Error?"}, {"q": "ArithmeticException", "options": ["Checked", "Unchecked (RuntimeException)", "Error"], "answer": 1, "why": "ArithmeticException → RuntimeException.", "hint": "Follow its superclasses: does the chain pass through RuntimeException or Error?"}, {"q": "NumberFormatException", "options": ["Checked", "Unchecked (RuntimeException)", "Error"], "answer": 1, "why": "NumberFormatException → IllegalArgumentException → RuntimeException.", "hint": "Follow its superclasses: does the chain pass through RuntimeException or Error?"}, {"q": "ArrayIndexOutOfBoundsException", "options": ["Checked", "Unchecked (RuntimeException)", "Error"], "answer": 1, "why": "It → IndexOutOfBoundsException → RuntimeException.", "hint": "Follow its superclasses: does the chain pass through RuntimeException or Error?"}, {"q": "NoSuchMethodException", "options": ["Checked", "Unchecked (RuntimeException)", "Error"], "answer": 0, "why": "NoSuchMethodException → ReflectiveOperationException → Exception.", "hint": "Follow its superclasses: does the chain pass through RuntimeException or Error?"}, {"q": "class InvalidMarkException extends Exception", "options": ["Checked", "Unchecked (RuntimeException)", "Error"], "answer": 0, "why": "It extends Exception but not RuntimeException, so it is checked.", "hint": "Follow its superclasses: does the chain pass through RuntimeException or Error?"}, {"q": "OutOfMemoryError", "options": ["Checked", "Unchecked (RuntimeException)", "Error"], "answer": 2, "why": "OutOfMemoryError → VirtualMachineError → Error. Errors are unchecked and should not be caught.", "hint": "Follow its superclasses: does the chain pass through RuntimeException or Error?"}]);
+mcq('#prQuiz','#prScore',[{"code": "try {\n    System.out.print(\"A \");\n    int x = 5 / 0;\n    System.out.print(\"B \");\n} catch (ArithmeticException e) {\n    System.out.print(\"C \");\n} finally {\n    System.out.print(\"D \");\n}\nSystem.out.println(\"E\");", "options": ["A B C D E", "A C D E", "A C E", "A D E"], "answer": 1, "why": "5 / 0 throws, so \"B \" is skipped; the catch prints C, finally prints D, then E.", "hint": "What happens to the rest of the try block after the throw?"}, {"code": "try {\n    System.out.print(\"A \");\n    int x = 5 / 1;\n    System.out.print(\"B \");\n} catch (ArithmeticException e) {\n    System.out.print(\"C \");\n} finally {\n    System.out.print(\"D \");\n}\nSystem.out.println(\"E\");", "options": ["A B D E", "A B C D E", "A B E", "A B C E"], "answer": 0, "why": "No exception: the catch is skipped, but finally still runs.", "hint": "Does a catch run when nothing is thrown? Does finally?"}, {"code": "int[] a = { 1, 2, 3 };\ntry {\n    a[3] = 4;\n    System.out.println(\"stored\");\n} catch (ArithmeticException e) {\n    System.out.println(\"math\");\n} catch (RuntimeException e) {\n    System.out.println(\"runtime: \" + e.getMessage());\n}", "options": ["stored", "math", "runtime: Index 3 out of bounds for length 3", "The program crashes"], "answer": 2, "why": "ArrayIndexOutOfBoundsException is not an ArithmeticException, but it is a RuntimeException.", "hint": "Try each catch in order against the thrown class."}, {"code": "try {\n    int n = Integer.parseInt(\"12a\");\n    System.out.println(n);\n} catch (IllegalArgumentException e) {\n    System.out.println(e.getClass().getSimpleName());\n    System.out.println(e.getMessage());\n}", "options": ["12", "NumberFormatException\nFor input string: \"12a\"", "IllegalArgumentException\nFor input string: \"12a\"", "It does not compile"], "answer": 1, "why": "The catch type is the superclass, but getClass() reports the object's real class.", "hint": "Which class is the exception object, whatever the catch parameter's type?"}, {"code": "static int f() {\n    try {\n        return 1;\n    } finally {\n        System.out.println(\"bye\");\n    }\n}\n// in main:\nSystem.out.println(f());", "options": ["1", "1\nbye", "bye\n1", "bye"], "answer": 2, "why": "finally runs before f() actually returns, so \"bye\" comes first, then main prints 1.", "hint": "Does finally run when the try block returns?"}, {"code": "try {\n    try {\n        String s = null;\n        System.out.println(s.length());\n    } finally {\n        System.out.println(\"inner finally\");\n    }\n} catch (NullPointerException e) {\n    System.out.println(\"outer catch\");\n}\nSystem.out.println(\"done\");", "options": ["outer catch\ndone", "inner finally\nouter catch\ndone", "inner finally\ndone", "outer catch\ninner finally\ndone"], "answer": 1, "why": "The inner try has no catch, so its finally runs first; then the outer catch handles the NullPointerException.", "hint": "The exception must leave the inner try before the outer catch sees it."}, {"code": "try {\n    System.out.println(10 / 0);\n} catch (RuntimeException e) {\n    System.out.println(\"runtime\");\n} catch (ArithmeticException e) {\n    System.out.println(\"math\");\n}", "options": ["runtime", "math", "runtime\nmath", "It does not compile"], "answer": 3, "why": "javac: exception ArithmeticException has already been caught. RuntimeException is its superclass, so the second catch is unreachable.", "hint": "Can the second catch ever run?"}]);
+mcq('#errQuiz','#errScore',[{"q": "javac: error: unreported exception FileNotFoundException; must be caught or declared to be thrown", "code": "FileReader file = new FileReader(\"test.txt\");", "options": ["FileReader needs import java.util.*", "FileNotFoundException is checked: catch it, or add throws FileNotFoundException to the method header", "test.txt must exist before compiling"], "answer": 1, "why": "The catch-or-declare rule applies to every checked exception.", "hint": "Is FileNotFoundException checked?"}, {"q": "javac: error: exception ArithmeticException has already been caught", "code": "try {\n    int result = 10 / 0;\n} catch (Exception e) {\n    System.out.println(\"General\");\n} catch (ArithmeticException e) {\n    System.out.println(\"Math\");\n}", "options": ["Two catches cannot follow one try", "Exception already catches every ArithmeticException: put the subclass catch first", "ArithmeticException must be imported"], "answer": 1, "why": "Order catches from the most specific to the most general.", "hint": "Which catch would an ArithmeticException reach first?"}, {"q": "javac: error: exception IOException is never thrown in body of corresponding try statement", "code": "try {\n    int x = 10 / 2;\n} catch (IOException e) {\n    System.out.println(\"file problem\");\n}", "options": ["IOException is checked and nothing in the try block can throw it, so the catch is impossible", "The division must be in its own method", "IOException must be caught after Exception"], "answer": 0, "why": "javac only allows a checked-exception catch when the try block can throw it. Unchecked catches are always allowed.", "hint": "Can 10 / 2 cause an input/output error?"}, {"q": "javac: error: Alternatives in a multi-catch statement cannot be related by subclassing", "code": "} catch (FileNotFoundException | IOException e) {", "options": ["Multi-catch needs || not |", "FileNotFoundException is a subclass of IOException, so listing both is redundant: catch IOException alone", "Multi-catch only works with unchecked exceptions"], "answer": 1, "why": "Multi-catch alternatives must be unrelated classes.", "hint": "What is FileNotFoundException's superclass?"}, {"q": "javac: error: cannot find symbol (symbol: variable S)", "code": "public InvalidMarkException(String s) {\n    super(S);\n}", "options": ["super must be the last statement", "Java is case-sensitive: the parameter is s, not S", "An exception constructor cannot take a String"], "answer": 1, "why": "Write super(s);", "hint": "Compare the parameter name with the argument."}, {"q": "javac: error: cannot find symbol (symbol: class DivisionByZeroException)", "code": "} catch (DivisionByZeroException e) {", "options": ["It needs import java.math.*", "No such class exists: integer division by zero throws ArithmeticException", "It must be caught before ArithmeticException"], "answer": 1, "why": "Catch ArithmeticException.", "hint": "Look the class up in the Java API."}, {"q": "javac: error: incompatible types: String cannot be converted to Throwable", "code": "if (mark > 100) {\n    throw \"Bad mark\";\n}", "options": ["Only Throwable objects can be thrown: throw new IllegalArgumentException(\"Bad mark\");", "Strings must use single quotes", "throw needs parentheses"], "answer": 0, "why": "throw needs an exception object, not a message.", "hint": "What type must follow throw?"}, {"q": "javac: error: cannot find symbol (symbol: method IllegalArgumentException(String))", "code": "throw IllegalArgumentException(\"Bad mark\");", "options": ["IllegalArgumentException must be imported", "new is missing, so javac looks for a method with that name", "The message must be a char"], "answer": 1, "why": "throw new IllegalArgumentException(\"Bad mark\");", "hint": "How do you create an object?"}, {"q": "javac: error: 'try' without 'catch', 'finally' or resource declarations", "code": "try {\n    int x = 10 / 0;\n}\nSystem.out.println(\"done\");", "options": ["A try block needs at least one catch or a finally (or resources)", "Division by zero is detected by javac", "The println must be inside the try"], "answer": 0, "why": "A try on its own is a syntax error.", "hint": "What must follow a try block?"}]);
+</script></body></html>

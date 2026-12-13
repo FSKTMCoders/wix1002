@@ -1,1 +1,1006 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="WIX1002 Week 13 labs materials."><title>Week 13 Labs · WIX1002</title><link rel="stylesheet" href="../../assets/course.css"></head><body><header><div class="topbar"><a href="../../" aria-label="WIX1002 course home"><img class="logo" src="https://portal.um.edu.my/frontpage-umportal/assets/images/img-logo-UM-new.webp" alt="Universiti Malaya"></a><span class="courselabel">WIX1002 · LABS</span><nav class="topnav" aria-label="Course navigation"><a href="../../lectures/">Lectures</a><a href="../../labs/" aria-current="page">Labs</a><a href="../../tutorials/">Tutorials</a></nav></div></header><main><div class="placeholder"><div class="eyebrow">WIX1002 · LABS · WEEK 13</div><h1>Lab materials<br><span>coming soon</span></h1><p>Week 13 labs materials have not been released yet.</p><div class="actions"><a class="open" href="../">All weekly labs</a><a class="secondary" href="../../">Course home</a></div></div></main><footer><span>Faculty Of Computer Science and Information Technology<br>Universiti Malaya</span><span>WIX1002 · Fundamentals of Programming</span></footer></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 13 · Lab 10 · Polymorphism · WIX1002</title>
+<meta name="description" content="WIX1002 Week 13 Lab 10 for JDK 27: polymorphism with an abstract Employee class and three kinds of staff, a MessageEncoder interface with a substitution cipher and a shuffle cipher that read and write text files, and a Searchable appointment diary that checks for clashes before saving, with interactives and Java models.">
+<style>
+:root{--ink:#18304b;--navy:#092b58;--blue:#175db0;--teal:#087f83;--gold:#efbd44;--paper:#f5f8fc;--line:#d7e3ee;--muted:#51657b}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;font:18px/1.65 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}a{color:var(--blue)}button,input{font:inherit}button,a.button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ecad27;outline-offset:4px}header{height:82px;background:white;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 30px;border-bottom:1px solid var(--line);gap:20px}.brand{display:flex;align-items:center;gap:20px}.brand img{width:188px;height:55px;object-fit:contain}.brand small{font-size:13px;line-height:1.45;color:var(--muted);border-left:1px solid var(--line);padding-left:20px}.tools{display:flex;gap:8px;align-items:center}.secondary{background:white;border:1px solid #b7cce0;color:var(--navy);border-radius:8px;padding:8px 15px;font-size:14px}.button{background:var(--navy);color:white;border:0;border-radius:8px;padding:11px 20px;display:inline-block;text-decoration:none;font-size:16px}.progress{height:3px;background:var(--gold);position:fixed;top:81px;left:0;z-index:30;width:0}.layout{display:grid;grid-template-columns:275px minmax(0,1fr);max-width:1600px;margin:auto}aside{position:sticky;top:85px;height:calc(100vh - 85px);overflow:auto;padding:26px 20px 40px;border-right:1px solid var(--line)}aside h3{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin:0 12px 16px}nav a{display:flex;gap:12px;padding:10px 12px;font-size:13px;line-height:1.4;color:var(--muted);text-decoration:none;border-radius:7px}nav a span{font-weight:700;color:#899aaf}nav a:hover,nav a.active{background:#e5eef9;color:var(--navy)}main{min-width:0;padding:34px 45px 80px}.lesson{background:white;border:1px solid var(--line);border-radius:16px;padding:44px;margin-bottom:32px;box-shadow:0 4px 14px #15375504;scroll-margin-top:100px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:3px;color:var(--teal)}.eyebrow span{color:#8b9eb3}h2{font-size:clamp(30px,3vw,46px);line-height:1.2;letter-spacing:-1.2px;color:var(--navy);margin:14px 0 18px}h3{font-size:21px;line-height:1.35;color:var(--navy);margin:16px 0 10px}p{margin:12px 0}.lead{font-size:21px;line-height:1.55;color:var(--muted);margin-bottom:28px}.accent{color:var(--teal)}.instructor{font-size:22px;font-weight:650}.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}.bigidea{font-size:26px;line-height:1.4;margin:28px 0}.heroart{padding:35px;background:#edf5fb;border-radius:20px;text-align:center}.orbit{border:1px solid #b8cce0;border-radius:10px;background:white;padding:14px;font-size:18px;font-weight:600}.orbit.dark{color:white;background:var(--navy);border:0}.linkline{width:2px;height:25px;background:var(--teal);margin:auto}.heroart p{font-size:14px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}.cards article{border-top:3px solid var(--teal);padding:8px 19px 18px;background:#f4f8fc;border-radius:0 0 9px 9px}.cards p{margin-bottom:0}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin:22px 0}.split>div{min-width:0}.callout{border-left:4px solid var(--teal);background:#eaf7f5;border-radius:0 8px 8px 0;padding:18px 22px;margin:24px 0}.activity{border:1px solid #eed58e;background:#fff9e8;padding:20px 24px;border-radius:10px;margin:24px 0}.activity>b{color:#80601a}.note,.source{font-size:14px;color:var(--muted);margin:20px 0}.note{padding-top:15px;border-top:1px solid var(--line)}pre{background:#102943;color:#e4f2ff;border-radius:10px;padding:22px;overflow:auto;font:15px/1.8 Consolas,"Courier New",monospace;tab-size:4;margin:15px 0}code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:#eaf0f7;padding:2px 5px;border-radius:4px;color:#164880}pre code{background:none;padding:0;color:inherit;font-size:inherit}.tablewrap{overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:16px;text-align:left}th{background:#edf3fa;color:var(--navy);font-size:13px;letter-spacing:.3px}th,td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600}details{border:1px solid var(--line);border-radius:8px;margin:15px 0;background:#fbfdff}summary{cursor:pointer;font-weight:600;padding:15px 19px;color:var(--navy)}details>div,details>p,details>pre{margin:0;padding:0 20px 20px}details>pre{margin:10px 20px 20px;padding:16px}ul,ol{padding-left:24px}li{padding-left:5px;margin:8px 0}.steps{list-style:none;counter-reset:step;padding:0}.steps li{counter-increment:step;position:relative;border-bottom:1px solid var(--line);padding:16px 0 16px 58px;margin:0}.steps li::before{content:counter(step);position:absolute;left:0;top:18px;width:34px;height:34px;border-radius:50%;background:#e7f1fb;color:var(--blue);font-weight:700;text-align:center;line-height:34px}.steps p{margin:5px 0}.ipo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.ipo article{background:#edf4fb;padding:22px;border-radius:12px}.ipo article:nth-child(2){background:#e9f7f4}.ipo article:nth-child(3){background:#fff6da}.ipo span{font-size:12px;letter-spacing:2px;font-weight:700}.ipo label{display:block;font-size:14px}.ipo input{width:100%;border:1px solid #b9cddd;border-radius:6px;padding:10px;background:white}.result{font-size:23px;font-weight:700;color:var(--navy);display:block;margin-top:20px;overflow-wrap:anywhere}.symbols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;text-align:center;font-size:14px}.symbols svg{width:100%;height:90px;fill:#edf4fb;stroke:#175db0;stroke-width:2}.symbols p{margin:5px 0}.flowchart{width:100%;max-height:650px;background:#f7faff;border-radius:12px;padding:10px}.flowchart rect,.flowchart g path{fill:#e4f1fa;stroke:#244f80;stroke-width:2}.flowchart g:has(path) path{fill:#edf8f1}.flowchart text{font:17px "Segoe UI",sans-serif;fill:#18304b}.flowchart .arrow{fill:none;stroke:#244f80;stroke-width:2}.tint{background:#eef4fa;padding:20px;border-radius:10px}.quizitem{padding:24px 0;border-bottom:1px solid var(--line)}.quizitem h3{font-size:19px}.answers{display:grid;gap:8px}.answers button{text-align:left;background:white;border:1px solid #bfd2e4;border-radius:7px;padding:12px 16px;color:var(--ink);font-size:16px}.answers button.selected{border:2px solid var(--blue);background:#eef5ff}.feedback{font-size:16px;padding:12px 0}.correct{color:#076d50}.incorrect{color:#8c431c}.bottomnav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);padding:10px 30px;display:none;align-items:center;justify-content:center;gap:22px;z-index:30}.bottomnav span{font-size:14px;color:var(--muted)}body.teach .layout{display:block;max-width:1250px}body.teach aside{display:none}body.teach main{padding:26px 35px 95px}body.teach .lesson{display:none;margin:0;min-height:calc(100vh - 215px)}body.teach .lesson.current{display:block}body.teach .bottomnav{display:flex}body.teach h2{font-size:42px}footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 50px}#menuButton{display:none}
+@media(max-width:1100px){.layout{grid-template-columns:230px minmax(0,1fr)}main{padding:25px}.lesson{padding:30px}.three,.ipo{grid-template-columns:1fr}.three pre{font-size:14px}.hero{grid-template-columns:1fr}.heroart{display:none}.symbols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){body{font-size:17px}header{padding:10px 15px;height:76px}.brand img{width:145px;height:48px}.brand small{display:none}.tools{gap:5px}.secondary{padding:7px 9px;font-size:12px}.progress{top:75px}#menuButton{display:block}.layout{display:block}aside{display:none;position:fixed;top:76px;left:0;background:white;z-index:19;width:min(340px,90vw);height:calc(100vh - 76px)}body.menu-open aside{display:block}main{padding:18px 12px 50px}.lesson{padding:24px 19px;border-radius:10px}.cards,.split{grid-template-columns:1fr;gap:16px}h2,body.teach h2{font-size:31px}.lead{font-size:19px}.symbols{grid-template-columns:repeat(2,1fr)}body.teach main{padding:18px 12px 90px}.bottomnav{padding:10px}pre{font-size:13px;padding:16px}th,td{padding:12px;font-size:14px}.instructor{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,aside,.tools,.progress,.bottomnav,footer,.button,.secondary{display:none!important}.layout{display:block}main{padding:0}.lesson,body.teach .lesson{display:block!important;min-height:0;border:0;box-shadow:none;padding:16px 0;margin:0 0 30px;break-inside:auto}h2{font-size:27px}.lead{font-size:17px}body{background:white;font-size:13px}pre{white-space:pre-wrap;background:#f0f4f9;color:#162c43;font-size:11px}h2,h3,summary{break-after:avoid}tr,pre,.cards article,.activity{break-inside:avoid}.flowchart{max-height:430px}details>div,details>p{display:block}.heroart{display:none}table{font-size:12px}.quizitem{break-inside:avoid}}
+
+/* Larger lecture typography and explicit form contrast. */
+:root{color-scheme:light}body{font-size:22px;line-height:1.65}.layout{max-width:1800px;grid-template-columns:270px minmax(0,1fr)}main{padding:32px}.lesson{padding:40px}h2,body.teach h2{font-size:clamp(38px,3.5vw,54px)}h3{font-size:26px}.lead{font-size:26px}.instructor{font-size:27px}.bigidea{font-size:31px}.eyebrow{font-size:15px}nav a{font-size:16px}nav a span{font-size:14px}.note,.source{font-size:18px}.brand small{font-size:15px}.secondary{font-size:16px}.button{font-size:20px}.bottomnav span{font-size:18px}pre{font-size:19px;line-height:1.8}table{font-size:20px}th{font-size:17px}.symbols{font-size:19px}.symbols svg{height:110px}.result{font-size:30px}.ipo label{font-size:19px}.ipo span{font-size:16px}.quizitem h3{font-size:24px}.answers button,.feedback{font-size:21px}.orbit{font-size:23px}.heroart p{font-size:18px}.flowchart text{font-size:20px}body.teach .layout{max-width:1600px}.three{grid-template-columns:1fr}.three article{display:grid;grid-template-columns:1fr 1.5fr;column-gap:25px}.three article h3{grid-column:1;grid-row:1}.three article p{grid-column:1;grid-row:2}.three article pre{grid-column:2;grid-row:1 / span 3;font-size:19px;white-space:pre-wrap}.ipo input,.circlelab input{color:#092b58!important;-webkit-text-fill-color:#092b58!important;caret-color:#092b58;opacity:1;color-scheme:light;background:#fff!important;border:2px solid #829fbc;border-radius:8px;font:700 27px/1.4 "Segoe UI",Arial,sans-serif;width:100%;min-height:64px;padding:12px 16px}.ipo input::selection,.circlelab input::selection{background:#cfe5ff;color:#092b58}input:focus-visible{outline:3px solid #e4af29;outline-offset:3px}#screenStatus:not(:empty){position:fixed;top:90px;right:25px;max-width:420px;background:#fff7df;border:1px solid #e3c471;padding:15px;z-index:100;font-size:18px;border-radius:8px}.newvisual{background:#f3f8fe;border:1px solid #cbdced;border-radius:15px;padding:26px;margin:28px 0 34px}.newvisual>svg{display:block;width:100%;height:auto}.newvisual figcaption{font-size:18px;color:#4d647c;margin-top:20px;line-height:1.6}.vtitle{font:700 23px "Segoe UI",Arial,sans-serif;fill:#092b58}.vsub{font:20px "Segoe UI",Arial,sans-serif;fill:#3d5872}.visualkicker,.languagevisual span,.javajourney span,.aiworkflow span,.formularesult span{font-size:15px;color:#087f83;letter-spacing:1.3px;font-weight:700;display:block;margin-bottom:10px}.languagevisual,.javajourney,.aiworkflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.languagevisual>div,.javajourney>div,.aiworkflow>div{padding:20px;background:#fff;border:1px solid #cfdeee;border-radius:10px;min-width:0}.languagevisual strong,.javajourney strong,.aiworkflow strong{display:block;font-size:25px;color:#092b58;margin-bottom:15px}.languagevisual code,.javajourney code{display:block;overflow-wrap:anywhere;font-size:18px;margin-bottom:15px}.languagevisual p,.aiworkflow p{font-size:20px}.languagevisual figcaption{grid-column:1 / -1}.binary{font:23px Consolas,monospace;letter-spacing:2px;color:#175db0;padding:8px;background:#eef5fd}.javajourney small{font-size:19px;display:block;color:#4d647c}.javajourney small code{display:inline;font-size:inherit}.platforms{margin:20px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px;font-size:20px}.platforms span{padding:8px 20px;border:1px solid #aac6e1;border-radius:6px;background:#fff}.selectionlab,.circlelab{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.selectionlab figcaption,.circlelab figcaption{grid-column:1 / -1}.selectionlab label,.circlelab label{font-size:22px;font-weight:600;display:block}.selectionlab input{width:100%;margin:22px 0 4px;accent-color:#175db0;min-height:25px}.rangelabels{display:flex;justify-content:space-between;font-size:18px}.decisionoutput{border-left:4px solid #087f83;padding:20px;background:#e2f5ee;border-radius:0 12px 12px 0}.decisionoutput strong{display:block;font-size:27px;margin:15px 0}.decisionoutput p{font-size:20px}.classframe{padding:22px;border:3px solid #175db0;border-radius:12px;color:#175db0}.methodframe{padding:20px;border:3px solid #087f83;border-radius:10px;margin-top:18px;color:#087f83}.statementframe{padding:18px;border-left:5px solid #bb870b;background:#fff6d9;color:#18304b;margin-top:18px}.statementframe code{font-size:22px;overflow-wrap:anywhere}.statementframe p{font-size:20px}.feedbackstrip{background:#e1f2ed;border-left:5px solid #087f83;padding:18px;margin-top:20px;font-size:21px}.circlelab svg{width:100%;height:auto}.formularesult{padding:18px;background:white;border-radius:9px;margin-top:18px;border:1px solid #cbdced}.formularesult output{font-size:28px;font-weight:700;color:#092b58}#circleFeedback{font-size:19px}.heroart{display:block}
+@media(max-width:1200px){.languagevisual,.javajourney,.aiworkflow{grid-template-columns:1fr}.languagevisual figcaption{grid-column:1}.newvisual>svg{min-width:650px}.newvisual:has(>svg){overflow-x:auto}.ipo{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.heroart{padding:20px}.newvisual .vsub{font-size:21px}.symbols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){body{font-size:20px}header{height:auto;min-height:112px;flex-wrap:wrap;padding:10px 14px;gap:9px}.brand{width:100%}.brand img{width:165px;height:45px}.tools{width:100%;justify-content:space-between}.secondary{font-size:13px;padding:7px 9px}.progress{top:111px}aside{top:112px;height:calc(100vh - 112px)}html{scroll-padding-top:128px}.lesson{scroll-margin-top:128px;padding:25px 20px}main{padding:16px 12px}.lead{font-size:23px}h2,body.teach h2{font-size:36px}h3{font-size:25px}.instructor{font-size:23px}.bigidea{font-size:26px}pre{font-size:17px}.note,.source{font-size:17px}th,td{font-size:18px;padding:12px}.selectionlab,.circlelab{grid-template-columns:1fr}.selectionlab figcaption,.circlelab figcaption{grid-column:1}.three article{display:block}.three article pre{font-size:17px}.newvisual{padding:18px;margin:25px 0}.statementframe code{font-size:17px}.classframe,.methodframe{padding:15px}.heroart p{font-size:18px}.symbols{font-size:17px;grid-template-columns:repeat(2,1fr)}.button{font-size:18px}body.teach main{padding-bottom:100px}.bottomnav span{font-size:16px}}
+@media print{.newvisual{break-inside:avoid;padding:15px;margin:16px 0}.newvisual>svg{min-width:0;max-height:240px}.newvisual figcaption{font-size:11px}.languagevisual,.javajourney,.aiworkflow{grid-template-columns:repeat(3,1fr)}.languagevisual strong,.javajourney strong,.aiworkflow strong{font-size:16px}.newvisual p,.newvisual small{font-size:12px}.newvisual span,.languagevisual code,.javajourney code{font-size:10px}body{font-size:13px}h2,body.teach h2{font-size:27px}h3{font-size:18px}.lead{font-size:17px}table,th,td{font-size:12px}pre,.three article pre{font-size:11px}.note{font-size:11px}.circlelab{grid-template-columns:1fr 1fr}.formularesult output{font-size:18px}.ipo input,.circlelab input{font-size:18px;min-height:40px}#screenStatus{display:none}}
+.facultyname{font-size:25px;line-height:1.55;color:var(--navy);margin:0 0 25px}.facultyname strong{font-weight:700;display:inline-block;margin-top:8px}@media(max-width:760px){.facultyname{font-size:22px}}@media print{.facultyname{font-size:17px}}.coursehome{display:inline-block;color:#087f83;font-size:20px;font-weight:650;text-decoration:none;margin:0 0 22px;padding:8px 0}body.teach .coursehome{font-size:18px;margin-bottom:8px}@media print{.coursehome{display:none}}
+input[type=number],select{color:#092b58;background:#fff;border:2px solid #829fbc;border-radius:8px;font:700 25px/1.4 Arial;padding:12px;width:100%;max-width:340px;display:block;margin:12px 0}input[type=checkbox]{width:23px;height:23px;accent-color:#087f83;vertical-align:middle;margin-right:8px}label{font-size:22px;display:block}.controls{display:flex;flex-wrap:wrap;gap:25px}.trace{display:grid;gap:10px;margin:20px 0}.trace div{padding:12px 16px;border-left:4px solid #9fb3c9;background:#e9f0f7;font-size:21px}.trace div.taken{border-color:#087f83;background:#e2f4ee}.trace div.skipped{opacity:.65}.prompt{border:1px solid #cbdced;background:#f0f6fd;border-radius:12px;padding:25px}.download{margin-bottom:15px}pre{tab-size:4}.heroart .cards{font-size:20px}body.teach .lesson{height:auto} @media print{details{break-inside:auto}.download{display:none}.trace{display:block}}@media(max-width:760px){header{height:125px;display:grid;grid-template-columns:1fr;gap:4px;padding:8px 15px}.brand img{height:45px}.tools{display:flex;justify-content:flex-start;gap:5px}.tools .secondary{font-size:12px;padding:7px 8px}.progress{top:124px}aside{top:125px;height:calc(100vh - 125px)}.lesson{scroll-margin-top:140px}html{scroll-padding-top:140px}.controls{display:block}.controls label{margin:10px 0}.trace div{font-size:18px}label{font-size:20px}}
+@media print{body{font-size:13px}.lead{font-size:17px}h2,body.teach h2{font-size:27px}h3{font-size:18px}pre{font-size:11px}th,td{font-size:12px}.eyebrow,.note,.source{font-size:11px}.newvisual{padding:12px}.result{font-size:17px}.trace div{font-size:13px}.facultyname,.instructor{font-size:17px}input[type=number],select{font-size:15px}.cards{display:block}.cards article{margin-bottom:12px}}
+
+textarea{display:block;width:100%;border:2px solid #829fbc;border-radius:8px;background:#fff;color:#092b58;font:19px/1.6 Consolas,monospace;padding:15px;resize:vertical;margin:12px 0}input[type=number]{color:#092b58;background:white}.complete{padding:15px;background:#eaf7f5;border-radius:8px;margin-top:25px;font-size:19px}.feedback{min-height:40px}.typefeedback{font-size:17px;display:block;margin-top:10px}.flow svg{display:block;max-width:650px;margin:auto}.lesson>label{margin-top:25px}.tools a{color:#092b58;text-decoration:none}.resourcebar{display:flex;gap:12px;flex-wrap:wrap}.resourcebar .secondary{display:inline-block;text-decoration:none}.storage-note{font-size:17px;color:#51657b}#saveStatus:not(:empty){padding:12px;color:#8c431c}.counter{font-size:25px;font-weight:700}.note-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.note-grid{grid-template-columns:1fr}.tools a{font-size:12px}.tools{flex-wrap:wrap}header{height:140px}aside{top:140px;height:calc(100vh - 140px)}.progress{top:139px}.lesson{scroll-margin-top:150px}th,td{font-size:16px}select{font-size:17px;max-width:200px}}@media print{textarea,.complete,.storage-note,.resourcebar,button{display:none}.flow{break-inside:avoid}header{display:none!important}}
+input[type=text]{color:#092b58;background:#fff;border:2px solid #829fbc;border-radius:8px;font:700 25px/1.4 Arial;padding:12px;width:100%;max-width:340px;display:block;margin:12px 0}.controls input[type=number]{max-width:200px}.controls select{max-width:200px}#q3Explorer pre{min-height:60px}#q3Explorer h3{margin-top:0}.numbertiles div.picked{background:#e2f4ee;border-color:#087f83}.dice div{font-size:44px;line-height:1.1;text-align:center}.dice div:last-child{font-size:30px}#commissionRows tr.band td{background:#e2f4ee}#circlePlot{max-width:420px;margin:auto}.split .newvisual>svg{min-width:0}@media(max-width:760px){input[type=text]{font-size:19px}.dice div{font-size:34px}}@media print{input[type=text]{font-size:15px}}
+
+.trace div{overflow-wrap:anywhere}.source-note{font-size:18px;color:#51657b}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0}.tiles span{min-width:52px;text-align:center;border:2px solid #b7cce0;border-radius:7px;background:#fff;padding:5px 5px 3px;font:700 20px/1.3 Consolas,"Courier New",monospace;color:#092b58}.tiles span small{display:block;font:600 13px/1.3 "Segoe UI",Arial,sans-serif;color:#51657b;white-space:nowrap}.tiles span.hit{background:#e2f4ee;border-color:#087f83}.tiles span.min,.tiles span.cmp{background:#fff1d0;border-color:#bb870b}.tiles span.rej{background:#fde6e1;border-color:#b5432a;text-decoration:line-through}.tiles span.miss{opacity:.45}.tiles span.out{opacity:.38}table.numeric td{text-align:right;font-family:Consolas,monospace}table.numeric td:first-child{text-align:left}table.numeric td.total{font-weight:700;color:#092b58}p code,li code,td code,.callout code{overflow-wrap:anywhere}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:17px;color:var(--muted);margin-top:10px}.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;border:2px solid;vertical-align:-2px;margin-right:6px}.say{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid #087f83;background:#e2f4ee;font-size:19px;line-height:1.5;color:#123}.say:empty{display:none}
+/* Week 8 · Lab 6 methods visuals */
+.dots{margin:14px 0 6px;color:#087f83;font:18px/1.15 Consolas,"Courier New",monospace;letter-spacing:3px}.emptyrow{font-size:16px;color:#51657b}
+.tiles span.over{background:#fde6e1;border-color:#b5432a}
+pre.console{background:#102943;color:#e4f2ff;font:18px/1.5 Consolas,"Courier New",monospace;border-radius:8px;padding:12px 16px;min-height:48px;white-space:pre;overflow:auto;margin:14px 0}
+table.mini{font-size:17px}table.mini th,table.mini td{padding:8px 12px}table.mini td{font-family:Consolas,"Courier New",monospace}tr.hitrow td{background:#e2f4ee}
+.newvisual .controls{margin:10px 0;align-items:flex-end}.newvisual h3{margin-top:22px}
+@media(max-width:760px){.dots{font-size:14px;letter-spacing:2px}pre.console{font-size:15px}table.mini{font-size:14px}table.mini th,table.mini td{padding:6px 8px}}
+@media print{pre.console{font-size:11px;background:#f0f4f9;color:#162c43;white-space:pre-wrap}.dots{font-size:10px}table.mini{font-size:11px}.tiles span.over{background:#fde6e1}}
+/* Week 11 · object views */
+.stepgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}.stepgrid>div{min-width:0}
+pre.codelines{padding:14px 0;font-size:14px;line-height:1.55;white-space:pre}pre.codelines .line{display:block;padding:1px 16px;border-left:4px solid transparent}pre.codelines .line.now{background:#2d4a6b;border-left-color:#efbd44;color:#fff}
+.vars{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.vars span{background:#fff;border:1px solid #b7cce0;border-radius:7px;padding:5px 10px;font:700 17px Consolas,monospace;color:#092b58}.vars small{display:block;font:600 12px "Segoe UI",Arial,sans-serif;color:#51657b}.vars span.chg{background:#e2f4ee;border-color:#087f83}
+.frames{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}.frame{border:2px solid #b7cce0;border-radius:10px;background:#fff;padding:8px 12px}.frame>b{font:700 17px Consolas,monospace;color:#175db0}.frame.top{border-color:#087f83;box-shadow:0 0 0 3px #e2f4ee}.frame .vars{margin-top:6px}.frame .fnote{display:block;font-size:14px;color:#51657b;margin-top:4px}
+.heap{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}.hobj{border:2px dashed #175db0;border-radius:10px;background:#fff;padding:8px 12px}.hobj>b{display:block;font:700 15px Consolas,monospace;color:#175db0}.hobj.gone{opacity:.5;border-color:#9fb3c9}.hobj.shared{border-style:solid;border-color:#087f83;background:#e2f4ee}.hobj .vars{margin-top:6px}.hobj button{margin-top:8px;font:700 14px Consolas,monospace}.emptyrow{font-size:16px;color:#51657b}
+.tiles span.sq{background:#e5eef9;border-color:#175db0}.choicebar button{text-align:left}.trace div{overflow-wrap:anywhere}#q3Plot{max-width:360px;display:block;margin:auto;background:#fff;border:1px solid #cfdeee;border-radius:10px}
+@media(max-width:900px){.stepgrid{grid-template-columns:1fr}}@media(max-width:760px){pre.codelines{font-size:12px}.vars span{font-size:15px}}@media print{pre.codelines{font-size:10px}.vars span{font-size:11px}.hobj button{display:none}}
+
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:12px 0}
+.tree>div{border:2px solid #175db0;border-radius:12px;background:#fff;padding:12px 14px}
+.tree b{display:block;font:700 17px Consolas,monospace;color:#175db0}
+.tree .kids{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding-top:8px;border-top:2px dashed #b7cce0}
+.tree .kids span{font:700 14px Consolas,monospace;background:#e2f4ee;border:1px solid #087f83;border-radius:7px;padding:4px 8px;color:#063}
+.tree small{display:block;color:#51657b;font-size:13px;margin-top:6px}
+.shapes svg{max-width:100%;height:auto;background:#f6f9fc;border-radius:10px}
+.inputbox{width:100%;font:15px/1.45 Consolas,monospace;padding:10px;border:1px solid #b7cce0;border-radius:8px}
+pre.console.long{max-height:420px;overflow:auto}
+
+.tree b i{font-style:normal;font:600 12px system-ui,sans-serif;color:#7a4b00;background:#fff3d6;border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.formrow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+pre.console.map{white-space:pre;overflow:auto}
+</style></head>
+<body>
+<header><div class="brand"><a href="../../" aria-label="Course home"><img src="https://portal.um.edu.my/frontpage-umportal/assets/images/img-logo-UM-new.webp" alt="Universiti Malaya"></a><small>WIX1002 · WEEK 13<br>Lab 10 · JDK 27</small></div>
+<div class="tools"><button class="secondary" id="menuButton">Contents</button><button class="secondary" id="teachButton" aria-pressed="false">Teach mode</button><button class="secondary" id="fullscreenButton">Fullscreen</button><button class="secondary" id="printButton">Print / PDF</button></div></header>
+<div id="screenStatus" role="status"></div><div class="progress"></div>
+<div class="layout"><aside><h3>Week 13 · Lab 10</h3><nav>
+<a href="#s1"><span>00</span>Overview and downloads</a>
+<a href="#q1"><span>01</span>Employee salaries</a>
+<a href="#q2"><span>02</span>MessageEncoder and SubstitutionCipher</a>
+<a href="#q3"><span>03</span>ShuffleCipher</a>
+<a href="#q4"><span>04</span>Searchable appointments</a>
+<a href="#finish"><span>05</span>Run, test, and explain</a>
+</nav></aside>
+<main>
+<section class="lesson" id="s1">
+<div class="eyebrow">WEEK 13 · LAB 10</div>
+<h2>Polymorphism</h2>
+<p class="lead">One call, many behaviours. An array of <code>Employee</code> holds three kinds of staff and each works out its own salary; two ciphers share one <code>MessageEncoder</code> interface; and an appointment diary implements <code>Searchable</code> to refuse a booking that clashes.</p>
+<p class="facultyname">Faculty Of Computer Science and Information Technology<br><strong>Universiti Malaya</strong></p>
+<p class="instructor">Ts. Dr. Mohamad Hazim Md Hanif</p>
+<div class="resourcebar"><a class="button" href="#q1">Start Question 1</a><a class="secondary" download="L-1002-10.pdf" href="L-1002-10.pdf">Download original Lab 10 PDF</a><a class="secondary" href="../../lectures/week12/">Review Week 12 lecture</a><a class="secondary" href="../../tutorials/week13/">Tutorial 10</a></div>
+<div class="callout">Week 13 uses Lab 10. Lab 10 practises the Week 12 lecture, Polymorphism: abstract classes, interfaces and dynamic binding. Write each class and interface in its own file, all in the same folder. This lab has no data files from the worksheet: <code>message.txt</code> in the models ZIP is our own sample text, and <code>AppointmentTester</code> creates <code>appointments.txt</code> itself.</div>
+<figure class="newvisual"><div class="vtitle">The three families in this lab</div>
+<div class="tree">
+<div><b>Employee<i>abstract class</i></b><small>name · abstract getType(), computeSalary() · display()</small><div class="kids"><span>PermanentEmployee</span><span>ContractEmployee</span><span>TemporaryEmployee</span></div><small>Question 1: each <code>extends</code> Employee and overrides both abstract methods</small></div>
+<div><b>MessageEncoder<i>interface</i></b><small>encode(plainText) · decode(cipherText)</small><div class="kids"><span>SubstitutionCipher</span><span>ShuffleCipher</span></div><small>Questions 2 and 3: each <code>implements</code> MessageEncoder and reads and writes text files</small></div>
+<div><b>Searchable<i>interface</i></b><small>search(startTime, endTime)</small><div class="kids"><span>Appointment</span></div><small>Question 4: search() checks appointments.txt before save() adds a line</small></div>
+</div><figcaption>A variable of the base class or interface type can refer to any object of a class below it. Which method runs is decided at run time by the object, not by the variable's type: that is dynamic binding.</figcaption></figure>
+<p class="counter" id="completionCount" aria-live="polite">0 / 4 tasks completed</p>
+<p class="storage-note">Notes and completion ticks are saved in this browser when storage is available. They are not submitted or graded. Export your notes before changing devices.</p>
+<div class="resourcebar"><button class="secondary" id="exportNotes">Export my lab notes</button><button class="secondary" id="resetProgress">Clear my notes and progress</button><a class="secondary" id="downloadAll" download="Lab10-JDK27-Models.zip" href="Lab10-JDK27-Models.zip">Download all Java models (ZIP)</a></div>
+<p id="saveStatus" role="status"></p>
+</section>
+
+<section class="lesson" id="q1">
+<div class="eyebrow">LAB 10 · QUESTION 01</div>
+<h2>Employee salaries</h2>
+<p class="lead">Write a program for an employee salary system that displays the name, the employee type and the total monthly salary. Permanent staff are paid by category: A 4000, B 3000, C 2000. Contract staff are paid a fixed 500 plus a 50% commission of their total sales. Temporary staff are paid 15 per hour. Use one abstract base class and three derived classes, and create a Tester class to test the program.</p>
+<div class="newvisual">
+<div class="controls formrow">
+<div><label for="q1Name">name</label><input type="text" id="q1Name" value="Hana" maxlength="14" autocomplete="off"></div>
+<div><label for="q1Type">type</label><select id="q1Type"><option value="P">PermanentEmployee</option><option value="C">ContractEmployee</option><option value="T">TemporaryEmployee</option></select></div>
+<div><label for="q1Val" id="q1ValLabel">category (A, B or C)</label><input type="text" id="q1Val" value="A" maxlength="12" autocomplete="off"></div>
+</div>
+<output id="q1Say" class="say" aria-live="polite"></output>
+<div class="resourcebar"><button class="button" type="button" id="q1Add">Add to the Employee[] array</button><button class="secondary" type="button" id="q1Reset">Back to the tester's 7 staff</button></div>
+<div class="tablewrap"><table class="mini"><thead><tr><th>name</th><th>class of the object</th><th>its computeSalary()</th><th>salary</th><th></th></tr></thead><tbody id="q1Rows"></tbody></table></div>
+<pre class="console" id="q1Out"></pre>
+</div>
+<div class="quizitem"><h3>Which line does not compile?</h3><div class="answers" id="q1Quiz"></div><p class="feedback" aria-live="polite"></p></div>
+<details><summary>Model design</summary><div><p><code>Employee</code> is abstract and declares two abstract methods, <code>getType()</code> and <code>computeSalary()</code>. Its <code>display()</code> is written once and calls them; at run time Java runs the versions of the actual object. The tester keeps all staff in one <code>Employee[]</code> and never asks which kind each one is.</p><ul><li>Permanent: the category is stored as an upper-case letter; anything other than A, B or C is rejected with an <code>IllegalArgumentException</code> when the object is made.</li><li>Contract: 500 + 0.50 × total sales for the month. Negative sales are rejected.</li><li>Temporary: 15 × hours worked in the month. Negative hours are rejected.</li></ul><p>The worksheet gives no currency; the models print RM, with two decimal places and grouping commas.</p></div></details>
+<details><summary>Reveal complete JDK 27 classes</summary><div>
+<pre><code>// The base class for every kind of staff. It is abstract: there is no plain
+// "Employee", only permanent, contract and temporary staff.
+public abstract class Employee {
+    private String name;
+
+    public Employee(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    // Each derived class says what kind of staff it is ...
+    public abstract String getType();
+
+    // ... and how its total monthly salary is worked out.
+    public abstract double computeSalary();
+
+    // Written once here; Java calls the right getType() and computeSalary()
+    // for the actual object at run time (dynamic binding).
+    public void display() {
+        System.out.printf("%-14s %-24s RM %,10.2f%n", name, getType(), computeSalary());
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="Employee.java">Download Employee.java</button>
+<pre><code>// Permanent staff are paid by category: A 4000, B 3000, C 2000 a month.
+public class PermanentEmployee extends Employee {
+    private char category;
+
+    public PermanentEmployee(String name, char category) {
+        super(name);
+        category = Character.toUpperCase(category);
+        if (category != 'A' &amp;&amp; category != 'B' &amp;&amp; category != 'C') {
+            throw new IllegalArgumentException("Category must be A, B or C, not " + category);
+        }
+        this.category = category;
+    }
+
+    @Override
+    public String getType() {
+        return "Permanent (category " + category + ")";
+    }
+
+    @Override
+    public double computeSalary() {
+        return switch (category) {
+            case 'A' -&gt; 4000;
+            case 'B' -&gt; 3000;
+            default -&gt; 2000;     // 'C': the constructor allows nothing else
+        };
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="PermanentEmployee.java">Download PermanentEmployee.java</button>
+<pre><code>// Contract staff get a fixed 500 plus a 50% commission of their total sales
+// for the month.
+public class ContractEmployee extends Employee {
+    private static final double FIXED = 500;
+    private static final double COMMISSION_RATE = 0.50;
+    private double totalSales;
+
+    public ContractEmployee(String name, double totalSales) {
+        super(name);
+        if (totalSales &lt; 0) {
+            throw new IllegalArgumentException("Total sales cannot be negative");
+        }
+        this.totalSales = totalSales;
+    }
+
+    @Override
+    public String getType() {
+        return "Contract";
+    }
+
+    @Override
+    public double computeSalary() {
+        return FIXED + COMMISSION_RATE * totalSales;
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="ContractEmployee.java">Download ContractEmployee.java</button>
+<pre><code>// Temporary staff are paid 15 for every hour they work in the month.
+public class TemporaryEmployee extends Employee {
+    private static final double RATE_PER_HOUR = 15;
+    private double hours;
+
+    public TemporaryEmployee(String name, double hours) {
+        super(name);
+        if (hours &lt; 0) {
+            throw new IllegalArgumentException("Hours cannot be negative");
+        }
+        this.hours = hours;
+    }
+
+    @Override
+    public String getType() {
+        return "Temporary";
+    }
+
+    @Override
+    public double computeSalary() {
+        return RATE_PER_HOUR * hours;
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="TemporaryEmployee.java">Download TemporaryEmployee.java</button>
+<pre><code>// One array of Employee holds all three kinds of staff. The loop calls the
+// same display() on each; every object computes its own salary.
+public class EmployeeTester {
+    public static void main(String[] args) {
+        Employee[] staff = {
+            new PermanentEmployee("Aina", 'A'),
+            new PermanentEmployee("Ben", 'B'),
+            new PermanentEmployee("Chong", 'c'),
+            new ContractEmployee("Devi", 7300),
+            new ContractEmployee("Eric", 0),
+            new TemporaryEmployee("Farah", 86),
+            new TemporaryEmployee("Gopal", 12.5)
+        };
+
+        System.out.printf("%-14s %-24s %13s%n", "Name", "Type", "Monthly salary");
+        double total = 0;
+        for (Employee e : staff) {
+            e.display();
+            total += e.computeSalary();
+        }
+        System.out.printf("%-39s RM %,10.2f%n", "Total for " + staff.length + " staff", total);
+
+        // A category that does not exist is rejected when the object is made.
+        try {
+            new PermanentEmployee("Hana", 'D');
+        } catch (IllegalArgumentException ex) {
+            System.out.println("Not created: " + ex.getMessage());
+        }
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="EmployeeTester.java">Download EmployeeTester.java</button>
+<h3>Output of EmployeeTester</h3>
+<pre class="console">Name           Type                     Monthly salary
+Aina           Permanent (category A)   RM   4,000.00
+Ben            Permanent (category B)   RM   3,000.00
+Chong          Permanent (category C)   RM   2,000.00
+Devi           Contract                 RM   4,150.00
+Eric           Contract                 RM     500.00
+Farah          Temporary                RM   1,290.00
+Gopal          Temporary                RM     187.50
+Total for 7 staff                       RM  15,127.50
+Not created: Category must be A, B or C, not D</pre>
+<p>By hand: Devi sold 7300, so 500 + 0.50 × 7300 = 4150; Farah worked 86 hours, so 15 × 86 = 1290; Gopal worked 12.5 hours, so 187.50. The lower-case <code>'c'</code> for Chong is accepted as category C.</p>
+</div></details>
+<label for="notes1">Your code, predicted results, and test notes</label>
+<textarea id="notes1" data-save="notes1" rows="5" placeholder="Write your plan, code attempt, or evidence from running the Java program."></textarea>
+<label class="complete"><input type="checkbox" class="done" data-save="done1"> I ran my program, checked its result, and can explain it</label>
+</section>
+
+<section class="lesson" id="q2">
+<div class="eyebrow">LAB 10 · QUESTION 02</div>
+<h2>MessageEncoder and SubstitutionCipher</h2>
+<p class="lead">Define an interface <code>MessageEncoder</code> with a method <code>encode(plainText)</code> that returns the cipher text and a method <code>decode(cipherText)</code> that returns the plain text. Write a class <code>SubstitutionCipher</code> that implements it, with a constructor that takes the input file name, the output file name and the shift. Encode shifts each letter by the shift and decode shifts it back. The program reads the plain text from the input file and writes the cipher text to the output file, and can also read a cipher text and write the plain text. Create a Tester class to test the program.</p>
+<div class="newvisual">
+<div class="controls formrow">
+<div><label for="q2Mode">the file holds</label><select id="q2Mode"><option value="e">plain text: encodeFile()</option><option value="d">cipher text: decodeFile()</option></select></div>
+<div><label for="q2Shift">shift</label><input type="number" id="q2Shift" value="3" step="1"></div>
+</div>
+<label for="q2In">input file (our sample message.txt; edit it)</label>
+<textarea id="q2In" class="inputbox" spellcheck="false" maxlength="2000" rows="4">Meet me at the library at 3pm.
+Bring the WIX1002 notes, Lab 10!
+</textarea>
+<div class="resourcebar"><button class="secondary" type="button" id="q2Restore">Restore message.txt and shift 3</button></div>
+<pre class="console map" id="q2Map"></pre>
+<pre class="console" id="q2Out"></pre>
+</div>
+<details><summary>Model design</summary><div><p>Only the letters A–Z and a–z move; capitals stay capitals, and digits, spaces and punctuation are copied unchanged. The alphabet wraps around, so with shift 3, x becomes a. <code>Math.floorMod(shift, 26)</code> turns any whole number into 0 to 25: −1 works like 25 and 29 like 3, so <code>decode</code> is simply a shift by <code>-shift</code>.</p><p><code>encodeFile()</code> and <code>decodeFile()</code> read the input file line by line with a <code>Scanner</code> and write each converted line with a <code>PrintWriter</code>, so line breaks are kept. A missing input file prints a message instead of stopping the program.</p></div></details>
+<details><summary>Reveal complete JDK 27 classes</summary><div>
+<pre><code>// Any class that can turn a plain text into a cipher text and back.
+public interface MessageEncoder {
+    String encode(String plainText);    // returns the cipher text
+
+    String decode(String cipherText);   // returns the plain text
+}</code></pre>
+<button class="secondary downloadJava" data-program="MessageEncoder.java">Download MessageEncoder.java</button>
+<pre><code>import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.PrintWriter;
+import java.util.Scanner;
+
+// Shifts every letter by a fixed amount: with shift 3, A becomes D and z
+// becomes c (the alphabet wraps around). Other characters are not changed.
+public class SubstitutionCipher implements MessageEncoder {
+    private String inputFileName;
+    private String outputFileName;
+    private int shift;
+
+    public SubstitutionCipher(String inputFileName, String outputFileName, int shift) {
+        this.inputFileName = inputFileName;
+        this.outputFileName = outputFileName;
+        this.shift = shift;
+    }
+
+    @Override
+    public String encode(String plainText) {
+        return shiftText(plainText, shift);
+    }
+
+    @Override
+    public String decode(String cipherText) {
+        return shiftText(cipherText, -shift);
+    }
+
+    // Reads the plain text from the input file and writes the cipher text.
+    public void encodeFile() {
+        convertFile(true);
+    }
+
+    // Reads the cipher text from the input file and writes the plain text.
+    public void decodeFile() {
+        convertFile(false);
+    }
+
+    private void convertFile(boolean encoding) {
+        try (Scanner in = new Scanner(new File(inputFileName));
+             PrintWriter out = new PrintWriter(new FileOutputStream(outputFileName))) {
+            while (in.hasNextLine()) {
+                String line = in.nextLine();
+                out.println(encoding ? encode(line) : decode(line));
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("Cannot open " + e.getMessage());
+        }
+    }
+
+    private static String shiftText(String text, int amount) {
+        int k = Math.floorMod(amount, 26);      // any int: -1 is 25, 29 is 3
+        StringBuilder result = new StringBuilder(text.length());
+        for (int i = 0; i &lt; text.length(); i++) {
+            char c = text.charAt(i);
+            if (c &gt;= 'A' &amp;&amp; c &lt;= 'Z') {
+                c = (char) ('A' + (c - 'A' + k) % 26);
+            } else if (c &gt;= 'a' &amp;&amp; c &lt;= 'z') {
+                c = (char) ('a' + (c - 'a' + k) % 26);
+            }
+            result.append(c);
+        }
+        return result.toString();
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="SubstitutionCipher.java">Download SubstitutionCipher.java</button>
+<pre><code>import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
+// Encodes message.txt into cipher.txt, decodes cipher.txt into decoded.txt,
+// and shows all three files.
+public class SubstitutionCipherTester {
+    public static void main(String[] args) {
+        SubstitutionCipher encoder = new SubstitutionCipher("message.txt", "cipher.txt", 3);
+        encoder.encodeFile();
+        SubstitutionCipher decoder = new SubstitutionCipher("cipher.txt", "decoded.txt", 3);
+        decoder.decodeFile();
+
+        show("message.txt");
+        show("cipher.txt");
+        show("decoded.txt");
+
+        // The same object through the interface type, with other shifts.
+        MessageEncoder m = new SubstitutionCipher("", "", 3);
+        System.out.println("encode(\"Hello, World! xyz\") = " + m.encode("Hello, World! xyz"));
+        MessageEncoder back = new SubstitutionCipher("", "", -1);
+        System.out.println("shift -1: encode(\"abc ABC\") = " + back.encode("abc ABC"));
+        MessageEncoder big = new SubstitutionCipher("", "", 29);
+        System.out.println("shift 29: encode(\"abc\") = " + big.encode("abc") + " (29 wraps to 3)");
+        System.out.println("decode(encode(text)) == text: "
+                + m.decode(m.encode("Java 27, WIX1002!")).equals("Java 27, WIX1002!"));
+    }
+
+    private static void show(String fileName) {
+        System.out.println("--- " + fileName + " ---");
+        try (Scanner in = new Scanner(new File(fileName))) {
+            while (in.hasNextLine()) {
+                System.out.println(in.nextLine());
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println(fileName + " was not found");
+        }
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="SubstitutionCipherTester.java">Download SubstitutionCipherTester.java</button>
+<h3>Output of SubstitutionCipherTester</h3>
+<pre class="console">--- message.txt ---
+Meet me at the library at 3pm.
+Bring the WIX1002 notes, Lab 10!
+--- cipher.txt ---
+Phhw ph dw wkh oleudub dw 3sp.
+Eulqj wkh ZLA1002 qrwhv, Ode 10!
+--- decoded.txt ---
+Meet me at the library at 3pm.
+Bring the WIX1002 notes, Lab 10!
+encode("Hello, World! xyz") = Khoor, Zruog! abc
+shift -1: encode("abc ABC") = zab ZAB
+shift 29: encode("abc") = def (29 wraps to 3)
+decode(encode(text)) == text: true</pre>
+</div></details>
+<label for="notes2">Your code, predicted results, and test notes</label>
+<textarea id="notes2" data-save="notes2" rows="5" placeholder="Write your plan, code attempt, or evidence from running the Java program."></textarea>
+<label class="complete"><input type="checkbox" class="done" data-save="done2"> I ran my program, checked its result, and can explain it</label>
+</section>
+
+<section class="lesson" id="q3">
+<div class="eyebrow">LAB 10 · QUESTION 03</div>
+<h2>ShuffleCipher</h2>
+<p class="lead">Write a class <code>ShuffleCipher</code> that implements <code>MessageEncoder</code>, with a constructor that takes the input file name, the output file name and N. Encode shuffles the message N times. One shuffle splits the message in half and combines the characters of the two halves alternately: for example, abcde becomes acbde. Decode reverses the shuffle. Create a Tester class to test the program.</p>
+<div class="newvisual">
+<div class="controls formrow">
+<div style="flex:1 1 260px"><label for="q3Text">message</label><input type="text" id="q3Text" value="programming" maxlength="80" autocomplete="off"></div>
+<div><label for="q3N">N</label><input type="number" id="q3N" value="3" step="1" min="0" max="50"></div>
+</div>
+<div class="resourcebar"><button class="button" type="button" id="q3Next">Next step</button><button class="secondary" type="button" id="q3All">All steps</button><button class="secondary" type="button" id="q3Restart">Start again</button><button class="secondary" type="button" id="q3Example">Worksheet example: abcde, N = 1</button><span id="q3Pos"></span></div>
+<div id="q3Trace" class="trace" aria-live="polite"></div>
+<output id="q3Say" class="say" aria-live="polite"></output>
+<p class="note">Spaces are shown as · so you can count them.</p>
+</div>
+<div class="quizitem"><h3>What does one shuffle of <code>abcde</code> give?</h3><div class="answers" id="q3Quiz"></div><p class="feedback" aria-live="polite"></p></div>
+<details><summary>Model design</summary><div><p>The worksheet's example decides how to split an odd length: only a first half of <code>length / 2</code> characters (rounded down) turns abcde into acbde. The characters the longer second half has left over go at the end.</p><p><code>unshuffle</code> reverses one shuffle exactly: the characters at even positions came from the first half, those at odd positions and the last one from the second half. Decoding runs <code>unshuffle</code> N times. The tester checks this round trip for every length from 0 to 60 with N from 0 to 12. A negative N is rejected. Files are converted line by line, so each line is shuffled on its own.</p></div></details>
+<details><summary>Reveal complete JDK 27 classes</summary><div>
+<pre><code>import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.PrintWriter;
+import java.util.Scanner;
+
+// Shuffles a message N times. One shuffle splits the message in half and
+// takes characters from each half in turn: "abcde" -&gt; "ab" + "cde" -&gt; "acbde".
+// The first half has length / 2 characters (rounded down); the characters
+// the longer second half has left over go at the end.
+public class ShuffleCipher implements MessageEncoder {
+    private String inputFileName;
+    private String outputFileName;
+    private int n;
+
+    public ShuffleCipher(String inputFileName, String outputFileName, int n) {
+        if (n &lt; 0) {
+            throw new IllegalArgumentException("N cannot be negative");
+        }
+        this.inputFileName = inputFileName;
+        this.outputFileName = outputFileName;
+        this.n = n;
+    }
+
+    // One shuffle.
+    public static String shuffle(String s) {
+        int half = s.length() / 2;
+        StringBuilder result = new StringBuilder(s.length());
+        for (int i = 0; i &lt; half; i++) {
+            result.append(s.charAt(i));          // from the first half
+            result.append(s.charAt(half + i));   // from the second half
+        }
+        result.append(s.substring(2 * half));    // left over: 1 char when the length is odd
+        return result.toString();
+    }
+
+    // Undoes one shuffle: even positions came from the first half,
+    // odd positions (and the last character) from the second half.
+    public static String unshuffle(String s) {
+        int half = s.length() / 2;
+        StringBuilder first = new StringBuilder(half);
+        StringBuilder second = new StringBuilder(s.length() - half);
+        for (int i = 0; i &lt; half; i++) {
+            first.append(s.charAt(2 * i));
+            second.append(s.charAt(2 * i + 1));
+        }
+        second.append(s.substring(2 * half));
+        return first.append(second).toString();
+    }
+
+    @Override
+    public String encode(String plainText) {
+        String s = plainText;
+        for (int i = 0; i &lt; n; i++) {
+            s = shuffle(s);
+        }
+        return s;
+    }
+
+    @Override
+    public String decode(String cipherText) {
+        String s = cipherText;
+        for (int i = 0; i &lt; n; i++) {
+            s = unshuffle(s);
+        }
+        return s;
+    }
+
+    public void encodeFile() {
+        convertFile(true);
+    }
+
+    public void decodeFile() {
+        convertFile(false);
+    }
+
+    // Each line is shuffled on its own, so the line breaks stay in place.
+    private void convertFile(boolean encoding) {
+        try (Scanner in = new Scanner(new File(inputFileName));
+             PrintWriter out = new PrintWriter(new FileOutputStream(outputFileName))) {
+            while (in.hasNextLine()) {
+                String line = in.nextLine();
+                out.println(encoding ? encode(line) : decode(line));
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("Cannot open " + e.getMessage());
+        }
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="ShuffleCipher.java">Download ShuffleCipher.java</button>
+<pre><code>import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
+public class ShuffleCipherTester {
+    public static void main(String[] args) {
+        // The worksheet's example: one shuffle of abcde.
+        System.out.println("shuffle(\"abcde\") = " + ShuffleCipher.shuffle("abcde"));
+
+        // Each step of encoding with N = 3, then decoding.
+        String s = "programming";
+        System.out.println("Encode \"" + s + "\" with N = 3:");
+        for (int i = 1; i &lt;= 3; i++) {
+            s = ShuffleCipher.shuffle(s);
+            System.out.println("  shuffle " + i + ": " + s);
+        }
+        System.out.println("Decode:");
+        for (int i = 1; i &lt;= 3; i++) {
+            s = ShuffleCipher.unshuffle(s);
+            System.out.println("  unshuffle " + i + ": " + s);
+        }
+
+        // Files: message.txt -&gt; shuffled.txt -&gt; unshuffled.txt
+        new ShuffleCipher("message.txt", "shuffled.txt", 2).encodeFile();
+        new ShuffleCipher("shuffled.txt", "unshuffled.txt", 2).decodeFile();
+        show("shuffled.txt");
+        show("unshuffled.txt");
+
+        // Round trip for every length 0 to 60 and N 0 to 12.
+        int checked = 0, failed = 0;
+        for (int len = 0; len &lt;= 60; len++) {
+            StringBuilder text = new StringBuilder();
+            for (int i = 0; i &lt; len; i++) {
+                text.append((char) ('!' + i));       // all characters different
+            }
+            for (int n = 0; n &lt;= 12; n++) {
+                MessageEncoder m = new ShuffleCipher("", "", n);
+                checked++;
+                if (!m.decode(m.encode(text.toString())).equals(text.toString())) {
+                    failed++;
+                }
+            }
+        }
+        System.out.println("Round trips checked: " + checked + ", failed: " + failed);
+
+        // Both ciphers through one interface type.
+        MessageEncoder[] encoders = {
+            new SubstitutionCipher("", "", 3),
+            new ShuffleCipher("", "", 1)
+        };
+        for (MessageEncoder m : encoders) {
+            String c = m.encode("Polymorphism");
+            System.out.println(m.getClass().getSimpleName() + ": " + c + " -&gt; " + m.decode(c));
+        }
+    }
+
+    private static void show(String fileName) {
+        System.out.println("--- " + fileName + " ---");
+        try (Scanner in = new Scanner(new File(fileName))) {
+            while (in.hasNextLine()) {
+                System.out.println(in.nextLine());
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println(fileName + " was not found");
+        }
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="ShuffleCipherTester.java">Download ShuffleCipherTester.java</button>
+<h3>Output of ShuffleCipherTester</h3>
+<pre class="console">shuffle("abcde") = acbde
+Encode "programming" with N = 3:
+  shuffle 1: parmomgirng
+  shuffle 2: pmagrimrong
+  shuffle 3: pimmargorng
+Decode:
+  unshuffle 1: pmagrimrong
+  unshuffle 2: parmomgirng
+  unshuffle 3: programming
+--- shuffled.txt ---
+M laeaitetb t rt 3ahmpreemy  .
+Be2 r  LiWnanIobgXt  1e1t0s0h0,!
+--- unshuffled.txt ---
+Meet me at the library at 3pm.
+Bring the WIX1002 notes, Lab 10!
+Round trips checked: 793, failed: 0
+SubstitutionCipher: Srobprusklvp -&gt; Polymorphism
+ShuffleCipher: Proplhyimsom -&gt; Polymorphism</pre>
+<p>The last two lines use one <code>MessageEncoder[]</code> for both ciphers: the same calls, <code>encode</code> and <code>decode</code>, run different code for each object.</p>
+</div></details>
+<label for="notes3">Your code, predicted results, and test notes</label>
+<textarea id="notes3" data-save="notes3" rows="5" placeholder="Write your plan, code attempt, or evidence from running the Java program."></textarea>
+<label class="complete"><input type="checkbox" class="done" data-save="done3"> I ran my program, checked its result, and can explain it</label>
+</section>
+
+<section class="lesson" id="q4">
+<div class="eyebrow">LAB 10 · QUESTION 04</div>
+<h2>Searchable appointments</h2>
+<p class="lead">Define an interface <code>Searchable</code> with a single method <code>search(dateStartTime, dateEndTime)</code> that returns true if the time is available. Write a class <code>Appointment</code> that implements it. An appointment has a day, month, year, start time and end time (in hours), and a method to save the appointment to a text file. Use search to check the availability before adding a new appointment. Create a Tester class to test the program.</p>
+<div class="newvisual">
+<div class="controls formrow">
+<div><label for="q4D">day</label><input type="number" id="q4D" value="15" step="1" min="1" max="31"></div>
+<div><label for="q4M">month</label><input type="number" id="q4M" value="12" step="1" min="1" max="12"></div>
+<div><label for="q4Y">year</label><input type="number" id="q4Y" value="2026" step="1"></div>
+<div><label for="q4S">start hour</label><input type="number" id="q4S" value="10" step="1" min="0" max="24"></div>
+<div><label for="q4E">end hour</label><input type="number" id="q4E" value="12" step="1" min="0" max="24"></div>
+</div>
+<div class="resourcebar"><button class="button" type="button" id="q4Add">save(): add if free</button><button class="secondary" type="button" id="q4Restore">Restore the tester's three appointments</button></div>
+<div id="q4Trace" class="trace" aria-live="polite"></div>
+<output id="q4Say" class="say" aria-live="polite"></output>
+<label for="q4File">appointments.txt (day month year start end, one per line; edit it)</label>
+<textarea id="q4File" class="inputbox" spellcheck="false" maxlength="2000" rows="6">15 12 2026 9 11
+15 12 2026 14 16
+16 12 2026 10 12
+</textarea>
+</div>
+<details><summary>Model design</summary><div><p>Each appointment is one line of <code>appointments.txt</code>: <code>day month year start end</code>, for example <code>15 12 2026 9 11</code>. Times are whole hours from 0 to 24, and the start must be before the end. The date is checked with <code>LocalDate.of</code>, which throws a <code>DateTimeException</code> for 31 April or 29 February 2027; the constructor turns that into an <code>IllegalArgumentException</code>.</p><p><code>search(start, end)</code> looks for the same date in the file and returns false at the first booking that overlaps: two slots overlap when <code>start &lt; otherEnd &amp;&amp; otherStart &lt; end</code>. A slot that only touches another, such as 11–14 after 9–11, is free. <code>save()</code> calls <code>search</code> first and appends the line only when the slot is free. Blank lines and lines that are not five whole numbers are skipped; a missing file means nothing is booked yet.</p><p>The worksheet's <code>search(dateStartTime, dateEndTime)</code> passes two values. The model passes the start and end hours and takes the date from the Appointment object.</p></div></details>
+<details><summary>Reveal complete JDK 27 classes</summary><div>
+<pre><code>// Anything that can say whether a time slot is free.
+public interface Searchable {
+    // Returns true when nothing is booked from startTime to endTime.
+    boolean search(int startTime, int endTime);
+}</code></pre>
+<button class="secondary downloadJava" data-program="Searchable.java">Download Searchable.java</button>
+<pre><code>import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.PrintWriter;
+import java.time.DateTimeException;
+import java.time.LocalDate;
+import java.util.Scanner;
+
+// One appointment on one date, from startTime to endTime (whole hours, 0 to 24).
+// All appointments are kept in a text file, one per line:
+//   day month year startTime endTime      for example   15 12 2026 9 11
+public class Appointment implements Searchable {
+    private int day, month, year, startTime, endTime;
+    private String fileName;
+
+    public Appointment(int day, int month, int year, int startTime, int endTime, String fileName) {
+        try {
+            LocalDate.of(year, month, day);          // rejects 31/4, 29/2/2027, month 13 ...
+        } catch (DateTimeException e) {
+            throw new IllegalArgumentException("Invalid date " + day + "/" + month + "/" + year);
+        }
+        checkTimes(startTime, endTime);
+        this.day = day;
+        this.month = month;
+        this.year = year;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.fileName = fileName;
+    }
+
+    private static void checkTimes(int start, int end) {
+        if (start &lt; 0 || end &gt; 24 || start &gt;= end) {
+            throw new IllegalArgumentException("Invalid time " + start + " to " + end
+                    + ": use whole hours with 0 &lt;= start &lt; end &lt;= 24");
+        }
+    }
+
+    // Is the slot from start to end free on this appointment's date?
+    // Two slots clash when they overlap; 9-11 and 11-12 touch but do not clash.
+    @Override
+    public boolean search(int start, int end) {
+        checkTimes(start, end);
+        try (Scanner in = new Scanner(new File(fileName))) {
+            while (in.hasNextLine()) {
+                String[] f = in.nextLine().trim().split("\\s+");
+                if (f.length != 5) {
+                    continue;                        // skip blank lines and lines without 5 fields
+                }
+                try {
+                    int d = Integer.parseInt(f[0]), m = Integer.parseInt(f[1]), y = Integer.parseInt(f[2]);
+                    int s = Integer.parseInt(f[3]), e = Integer.parseInt(f[4]);
+                    if (d == day &amp;&amp; m == month &amp;&amp; y == year &amp;&amp; start &lt; e &amp;&amp; s &lt; end) {
+                        return false;                // overlaps a booked appointment
+                    }
+                } catch (NumberFormatException ex) {
+                    // a line that is not five whole numbers is skipped
+                }
+            }
+        } catch (FileNotFoundException e) {
+            return true;                             // no file yet: nothing is booked
+        }
+        return true;
+    }
+
+    // Saves this appointment at the end of the file, but only if its slot is free.
+    public boolean save() {
+        if (!search(startTime, endTime)) {
+            return false;
+        }
+        try (PrintWriter out = new PrintWriter(new FileOutputStream(fileName, true))) {
+            out.println(day + " " + month + " " + year + " " + startTime + " " + endTime);
+        } catch (FileNotFoundException e) {
+            System.out.println("Cannot write " + fileName);
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%02d/%02d/%d %02d:00-%02d:00", day, month, year, startTime, endTime);
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="Appointment.java">Download Appointment.java</button>
+<pre><code>import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.util.Scanner;
+
+public class AppointmentTester {
+    public static void main(String[] args) {
+        String file = "appointments.txt";
+
+        // Start each run from the same three appointments, so the output repeats.
+        try (PrintWriter out = new PrintWriter(file)) {
+            out.println("15 12 2026 9 11");
+            out.println("15 12 2026 14 16");
+            out.println("16 12 2026 10 12");
+        } catch (FileNotFoundException e) {
+            System.out.println("Cannot write " + file);
+            return;
+        }
+        show(file);
+
+        int[][] requests = {
+            {15, 12, 2026, 10, 12},   // overlaps 9-11
+            {15, 12, 2026, 11, 14},   // touches 9-11 and 14-16: free
+            {15, 12, 2026, 8, 17},    // covers everything that day
+            {16, 12, 2026, 9, 10},    // ends as 10-12 starts: free
+            {17, 12, 2026, 9, 11},    // another day: free
+            {15, 12, 2026, 12, 13},   // inside 11-14, just booked above
+            {15, 12, 2026, 16, 24},   // until midnight: free
+            {15, 12, 2026, 13, 13},   // empty slot: rejected
+            {31, 4, 2027, 9, 10}      // 31 April does not exist: rejected
+        };
+        for (int[] r : requests) {
+            String asked = r[0] + "/" + r[1] + "/" + r[2] + " " + r[3] + "-" + r[4];
+            try {
+                Appointment a = new Appointment(r[0], r[1], r[2], r[3], r[4], file);
+                Searchable s = a;                       // the interface view
+                boolean free = s.search(r[3], r[4]);
+                System.out.printf("%-17s search: %-5s -&gt; %s%n", asked, free,
+                        free &amp;&amp; a.save() ? "added " + a : "not added (clash)");
+            } catch (IllegalArgumentException e) {
+                System.out.printf("%-17s rejected: %s%n", asked, e.getMessage());
+            }
+        }
+        show(file);
+    }
+
+    private static void show(String fileName) {
+        System.out.println("--- " + fileName + " ---");
+        try (Scanner in = new Scanner(new File(fileName))) {
+            while (in.hasNextLine()) {
+                System.out.println(in.nextLine());
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println(fileName + " was not found");
+        }
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="AppointmentTester.java">Download AppointmentTester.java</button>
+<h3>Output of AppointmentTester</h3>
+<pre class="console">--- appointments.txt ---
+15 12 2026 9 11
+15 12 2026 14 16
+16 12 2026 10 12
+15/12/2026 10-12  search: false -&gt; not added (clash)
+15/12/2026 11-14  search: true  -&gt; added 15/12/2026 11:00-14:00
+15/12/2026 8-17   search: false -&gt; not added (clash)
+16/12/2026 9-10   search: true  -&gt; added 16/12/2026 09:00-10:00
+17/12/2026 9-11   search: true  -&gt; added 17/12/2026 09:00-11:00
+15/12/2026 12-13  search: false -&gt; not added (clash)
+15/12/2026 16-24  search: true  -&gt; added 15/12/2026 16:00-24:00
+15/12/2026 13-13  rejected: Invalid time 13 to 13: use whole hours with 0 &lt;= start &lt; end &lt;= 24
+31/4/2027 9-10    rejected: Invalid date 31/4/2027
+--- appointments.txt ---
+15 12 2026 9 11
+15 12 2026 14 16
+16 12 2026 10 12
+15 12 2026 11 14
+16 12 2026 9 10
+17 12 2026 9 11
+15 12 2026 16 24</pre>
+<p>The tester writes the same three appointments at the start of every run, so its output repeats. Note that 12–13 on 15/12 is refused only because 11–14 was added earlier in the same run.</p>
+</div></details>
+<label for="notes4">Your code, predicted results, and test notes</label>
+<textarea id="notes4" data-save="notes4" rows="5" placeholder="Write your plan, code attempt, or evidence from running the Java program."></textarea>
+<label class="complete"><input type="checkbox" class="done" data-save="done4"> I ran my program, checked its result, and can explain it</label>
+</section>
+
+<section class="lesson" id="finish">
+<div class="eyebrow">LAB 10 · COMPLETION</div>
+<h2>Run, test, and explain</h2>
+<ol>
+<li>Download <a href="Lab10-JDK27-Models.zip" download="Lab10-JDK27-Models.zip">Lab10-JDK27-Models.zip</a> and unzip it: it holds the 13 Java files (2 interfaces, 7 classes and 4 testers), our sample message.txt and a README, in one folder.</li>
+<li>Confirm java --version and javac --version both report JDK 27.</li>
+<li>Compile everything, then run each tester:</li>
+</ol>
+<pre><code>javac --release 27 *.java
+java EmployeeTester
+java SubstitutionCipherTester
+java ShuffleCipherTester
+java AppointmentTester</code></pre>
+<p>The models keep instance variables private, mark overriding and implementing methods with <code>@Override</code>, reject invalid values with <code>IllegalArgumentException</code>, close their files with try-with-resources, and need no preview features or external libraries. The cipher testers write cipher.txt, decoded.txt, shuffled.txt and unshuffled.txt, and AppointmentTester writes appointments.txt, in the folder they run from.</p>
+<div class="callout">Browser activities use JavaScript to demonstrate the classes. They do not compile your Java code.</div>
+<h3>Show your tutor</h3>
+<p>Show all four programs, with these tests: Question 1 pays 4000, 3000 and 2000 for categories A, B and C, 4150.00 for contract sales of 7300, and 1290.00 for 86 temporary hours; Question 2 encodes “Hello, World! xyz” with shift 3 as “Khoor, Zruog! abc” and decodes it back; Question 3 shuffles abcde into acbde and decodes any message for any N; Question 4 refuses 10–12 on a day booked 9–11 but accepts 11–14. Explain where each program decides which method to run.</p>
+<h3>Optional AI review</h3>
+<p>If AI use is allowed, ask it to review a ShuffleCipher that splits abcde as “abc” | “de”, or an Appointment that treats 9–11 and 11–12 as a clash. Predict the output before reading the AI answer, then explain the difference.</p>
+<h3>Source and references</h3>
+<ul>
+<li>Original source: L-1002-10.pdf, Lab 10: Polymorphism. All four tasks are covered. The worksheet supplies no data files; message.txt is our own sample, not part of the worksheet. The worksheet's constructor parameter “outputFileNam” is spelled outputFileName in the models.</li>
+<li><a href="../../lectures/week12/">Week 12 lecture: Polymorphism</a></li>
+<li><a href="../../lectures/week9/">Week 9 lecture: File Input and Output &amp; Vibe Coding</a></li>
+<li><a href="https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html">The Java Tutorials: abstract methods and classes</a></li>
+<li><a href="https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html">The Java Tutorials: interfaces</a></li>
+<li><a href="https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html">The Java Tutorials: polymorphism</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Math.html#floorMod(int,int)">JDK 27 Math.floorMod</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/time/LocalDate.html">JDK 27 LocalDate API</a></li>
+</ul>
+<p class="source-note">Our interpretations, where the worksheet does not say: contract commission is 50% of the month's total sales; temporary pay is 15 × hours; salaries are shown in RM; the substitution cipher shifts only A–Z and a–z, wraps around, and accepts any whole-number shift; the shuffle's first half is the first length / 2 characters (the only split that matches abcde → acbde), the left-over characters go last, and N must not be negative; files are converted line by line; appointments are stored one per line in appointments.txt with whole-hour times from 0 to 24; a clash is any overlap, touching slots are allowed, search returns true when the slot is free, and invalid dates or times are rejected.</p>
+</section>
+</main></div>
+<div class="bottomnav"><button class="secondary" id="prev">← Previous</button><span id="pageCount"></span><button class="button" id="next">Next →</button></div>
+<footer>WIX1002 · Week 13 · Lab 10 · JDK 27 · Universiti Malaya</footer>
+<script>
+
+const lessons=[...document.querySelectorAll('.lesson')],links=[...document.querySelectorAll('nav a')];let current=0,teach=false;
+function go(n){current=Math.max(0,Math.min(lessons.length-1,n));lessons.forEach((s,i)=>s.classList.toggle('current',i===current));links.forEach((a,i)=>a.classList.toggle('active',i===current));document.querySelector('#pageCount').textContent=`${current+1} / ${lessons.length}`;document.querySelector('#prev').disabled=current===0;document.querySelector('#next').disabled=current===lessons.length-1;document.querySelector('.progress').style.width=`${(current+1)/lessons.length*100}%`;if(teach){history.replaceState(null,'','#'+lessons[current].id);window.scrollTo(0,0);}}
+links.forEach((a,i)=>a.addEventListener('click',e=>{document.body.classList.remove('menu-open');if(teach){e.preventDefault();go(i);}}));
+document.querySelector('#teachButton').onclick=()=>{teach=!teach;document.body.classList.toggle('teach',teach);document.querySelector('#teachButton').textContent=teach?'Reading mode':'Teach mode';document.querySelector('#teachButton').setAttribute('aria-pressed',String(teach));go(current);if(!teach)lessons[current].scrollIntoView();};
+document.querySelector('#menuButton').onclick=()=>document.body.classList.toggle('menu-open');
+document.querySelector('#prev').onclick=()=>go(current-1);document.querySelector('#next').onclick=()=>go(current+1);
+document.querySelector('a.button[href="#q1"]').onclick=e=>{if(teach){e.preventDefault();go(1);}};
+document.addEventListener('keydown',e=>{if(!teach||/INPUT|TEXTAREA|SELECT|SUMMARY|BUTTON/.test(e.target.tagName))return;if(e.key==='ArrowRight'){e.preventDefault();go(current+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(current-1);}});
+const observer=new IntersectionObserver(entries=>{if(teach)return;const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);if(visible.length)go(lessons.indexOf(visible[0].target));},{rootMargin:'-140px 0px -40% 0px',threshold:[0,.1,.3]});lessons.forEach(s=>observer.observe(s));go(Math.max(0,lessons.findIndex(s=>'#'+s.id===location.hash)));
+document.querySelector('#fullscreenButton').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){document.querySelector('#screenStatus').textContent='Fullscreen is unavailable in this viewer. Open this page in a browser tab.';}};
+document.addEventListener('fullscreenchange',()=>document.querySelector('#fullscreenButton').textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen');
+document.querySelector('#printButton').onclick=()=>{const ds=[...document.querySelectorAll('details')],states=ds.map(d=>d.open);ds.forEach(d=>d.open=true);window.print();ds.forEach((d,i)=>d.open=states[i]);};
+const stored=[...document.querySelectorAll('[data-save]')],storageKey='wix1002-week13-lab10-v1';
+function updateProgress(){document.querySelector('#completionCount').textContent=[...document.querySelectorAll('.done')].filter(e=>e.checked).length+' / 4 tasks completed';}
+function snapshot(){return Object.fromEntries(stored.map(e=>[e.dataset.save,e.type==='checkbox'?e.checked:e.value]));}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(snapshot()));}catch(e){document.querySelector('#saveStatus').textContent='Browser storage is unavailable. Export your notes before leaving.';}updateProgress();}
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');stored.forEach(e=>{if(Object.hasOwn(saved,e.dataset.save)){if(e.type==='checkbox')e.checked=saved[e.dataset.save]===true;else if(typeof saved[e.dataset.save]==='string')e.value=saved[e.dataset.save];}});}catch(e){document.querySelector('#saveStatus').textContent='Saved notes could not be restored. You can still use and export this page.';}
+stored.forEach(e=>e.addEventListener(e.type==='checkbox'?'change':'input',persist));updateProgress();
+function download(text,name,type='text/plain'){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+document.querySelector('#exportNotes').onclick=()=>download('WIX1002 · Week 13 · Lab 10\n\n'+stored.filter(e=>e.tagName==='TEXTAREA').map(e=>e.dataset.save+'\n'+e.value).join('\n\n')+'\n\nCompleted: '+[...document.querySelectorAll('.done')].filter(e=>e.checked).length+'/4\n','Lab10-MyNotes.txt');
+document.querySelector('#resetProgress').onclick=()=>{if(!confirm('Clear your saved notes and completion ticks for Lab 10?'))return;stored.forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value='';});persist();document.querySelectorAll('.feedback').forEach(e=>e.textContent='');};
+
+function numberValue(id){const e=document.getElementById(id);if(e.value.trim()==='')return null;const v=Number(e.value);return Number.isFinite(v)?v:null;}
+function intValue(id){const v=numberValue(id);return v!==null&&Number.isInteger(v)&&v>=-2147483648&&v<=2147483647?v:null;}
+function setTrace(id,rows){document.getElementById(id).replaceChildren(...rows.map(r=>{const [t,c]=Array.isArray(r)?r:[r,''];const d=document.createElement('div');d.textContent=t;if(c)d.className=c;return d;}));}
+function tileRow(id,items){document.getElementById(id).replaceChildren(...items.map(([v,label,cls])=>{const s=document.createElement('span');s.textContent=v;if(label){const sm=document.createElement('small');sm.textContent=label;s.appendChild(sm);}if(cls)s.className=cls;return s;}));}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+const rnd=n=>Math.floor(Math.random()*n);
+const $=id=>document.getElementById(id);
+function rowsOf(id,rows){$(id).replaceChildren(...rows.map(r=>{const tr=document.createElement('tr');if(r.cls)tr.className=r.cls;(r.cells||r).forEach(c=>{const td=document.createElement('td');td.textContent=c;tr.appendChild(td);});return tr;}));}
+
+// ---- shared file-view helpers (Weeks 10 to 13)
+const byId=id=>document.getElementById(id);
+function mk(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+const hex2=b=>b.toString(16).toUpperCase().padStart(2,'0');
+const hexStr=a=>a.map(hex2).join(' ');
+const utf8=new TextEncoder();
+function intBytes(n){const v=new DataView(new ArrayBuffer(4));v.setInt32(0,n);return [...new Uint8Array(v.buffer)];}
+function charBytes(c){const u=c.charCodeAt(0);return [u>>8,u&255];}
+function utfBytes(s){const out=[];for(const ch of s.split('')){const u=ch.charCodeAt(0);if(u>=1&&u<=0x7f)out.push(u);else if(u<=0x7ff)out.push(0xc0|u>>6,0x80|u&63);else out.push(0xe0|u>>12,0x80|(u>>6)&63,0x80|u&63);}return out;}
+function writeUTFBytes(s){const b=utfBytes(s);return [b.length>>8,b.length&255,...b];}
+// ObjectOutputStream: a 4-byte header, then block-data markers (77 n for up to 255 bytes, 7A + 4-byte length up to 1024).
+function oosGroups(n){const g=[{bytes:[0xAC,0xED,0x00,0x05],label:'stream header',cls:'hdr'}];if(n>0)g.push({bytes:n<=255?[0x77,n]:[0x7A,0,0,n>>8,n&255],label:`block marker: ${n} bytes of data`,cls:'blk'});return g;}
+const oosSize=n=>4+(n===0?0:n<=255?2:5)+n;
+function hexGroups(id,groups){byId(id).replaceChildren(...groups.map(g=>{const d=mk('div',undefined,'grp'+(g.cls?' '+g.cls:''));d.append(mk('code',g.bytes.length?hexStr(g.bytes):'(none)'),mk('small',g.label));return d;}));}
+// A text file with visible line breaks (↵). hit = [start, end) to highlight.
+function renderFile(id,text,hit,emptyMsg){const box=byId(id);box.replaceChildren();box.classList.toggle('empty',text==='');if(text===''){box.append(mk('span',emptyMsg||'(empty file: 0 bytes)'));return;}let buf='',bc='';const flush=()=>{if(buf){box.append(bc?mk('span',buf,bc):document.createTextNode(buf));buf='';}};for(let i=0;i<text.length;i++){const c=text[i],k=hit&&i>=hit[0]&&i<hit[1]?'hit':'';if(c==='\n'){flush();box.append(mk('span','↵','nl'+(k?' '+k:'')),document.createTextNode('\n'));bc='';continue;}if(k!==bc){flush();bc=k;}buf+=c;}flush();}
+// String.format("%.<d>f", x): Java rounds the shortest decimal form of the double HALF_UP.
+function javaFixed(x,d){if(Number.isNaN(x))return 'NaN';if(!Number.isFinite(x))return x>0?'Infinity':'-Infinity';const neg=x<0||Object.is(x,-0);let [m,e]=Math.abs(x).toExponential().split('e');let digits=m.replace('.',''),point=Number(e)+1;if(point<=0){digits='0'.repeat(1-point)+digits;point=1;}const need=point+d;digits=digits.padEnd(need+1,'0');const arr=digits.slice(0,need).split('').map(Number);if(digits[need]>='5'){let i=arr.length-1;while(i>=0&&arr[i]===9){arr[i]=0;i--;}if(i<0){arr.unshift(1);point++;}else arr[i]++;}const s=arr.join(''),ip=s.slice(0,point).replace(/^0+(?=\d)/,''),fp=s.slice(point);return (neg?'-':'')+ip+(d>0?'.'+fp:'');}
+const padR=(s,w)=>s+' '.repeat(Math.max(0,w-s.length)),padL=(s,w)=>' '.repeat(Math.max(0,w-s.length))+s;
+const randInt=n=>Math.floor(Math.random()*n);
+// A small choice quiz: buttons in #id, feedback in the next .feedback element.
+function choiceQuiz(id,options,answer,why,hint){const box=byId(id),fb=box.nextElementSibling;options.forEach((o,j)=>{const b=mk('button',o,'secondary');b.type='button';b.addEventListener('click',()=>{box.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');const ok=j===answer;fb.className='feedback '+(ok?'correct':'incorrect');fb.textContent=ok?'Correct. '+why:'Not quite. '+hint;});box.appendChild(b);});}
+function fillRows(id,rows){byId(id).replaceChildren(...rows.map(r=>{const tr=document.createElement('tr');r.forEach(c=>{const td=document.createElement('td');if(c instanceof Node)td.appendChild(c);else td.textContent=c;tr.appendChild(td);});return tr;}));}
+function javaDouble(x){if(Number.isNaN(x))return 'NaN';if(!Number.isFinite(x))return x>0?'Infinity':'-Infinity';if(Object.is(x,-0))return '-0.0';const a=Math.abs(x);if(a!==0&&(a>=1e7||a<1e-3)){let [m,e]=x.toExponential().split('e');if(!m.includes('.'))m+='.0';return `${m}E${Number(e)}`;}return Number.isInteger(x)?x.toFixed(1):String(x);}
+const programs={"Employee.java": "// The base class for every kind of staff. It is abstract: there is no plain\n// \"Employee\", only permanent, contract and temporary staff.\npublic abstract class Employee {\n    private String name;\n\n    public Employee(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    // Each derived class says what kind of staff it is ...\n    public abstract String getType();\n\n    // ... and how its total monthly salary is worked out.\n    public abstract double computeSalary();\n\n    // Written once here; Java calls the right getType() and computeSalary()\n    // for the actual object at run time (dynamic binding).\n    public void display() {\n        System.out.printf(\"%-14s %-24s RM %,10.2f%n\", name, getType(), computeSalary());\n    }\n}\n", "PermanentEmployee.java": "// Permanent staff are paid by category: A 4000, B 3000, C 2000 a month.\npublic class PermanentEmployee extends Employee {\n    private char category;\n\n    public PermanentEmployee(String name, char category) {\n        super(name);\n        category = Character.toUpperCase(category);\n        if (category != 'A' && category != 'B' && category != 'C') {\n            throw new IllegalArgumentException(\"Category must be A, B or C, not \" + category);\n        }\n        this.category = category;\n    }\n\n    @Override\n    public String getType() {\n        return \"Permanent (category \" + category + \")\";\n    }\n\n    @Override\n    public double computeSalary() {\n        return switch (category) {\n            case 'A' -> 4000;\n            case 'B' -> 3000;\n            default -> 2000;     // 'C': the constructor allows nothing else\n        };\n    }\n}\n", "ContractEmployee.java": "// Contract staff get a fixed 500 plus a 50% commission of their total sales\n// for the month.\npublic class ContractEmployee extends Employee {\n    private static final double FIXED = 500;\n    private static final double COMMISSION_RATE = 0.50;\n    private double totalSales;\n\n    public ContractEmployee(String name, double totalSales) {\n        super(name);\n        if (totalSales < 0) {\n            throw new IllegalArgumentException(\"Total sales cannot be negative\");\n        }\n        this.totalSales = totalSales;\n    }\n\n    @Override\n    public String getType() {\n        return \"Contract\";\n    }\n\n    @Override\n    public double computeSalary() {\n        return FIXED + COMMISSION_RATE * totalSales;\n    }\n}\n", "TemporaryEmployee.java": "// Temporary staff are paid 15 for every hour they work in the month.\npublic class TemporaryEmployee extends Employee {\n    private static final double RATE_PER_HOUR = 15;\n    private double hours;\n\n    public TemporaryEmployee(String name, double hours) {\n        super(name);\n        if (hours < 0) {\n            throw new IllegalArgumentException(\"Hours cannot be negative\");\n        }\n        this.hours = hours;\n    }\n\n    @Override\n    public String getType() {\n        return \"Temporary\";\n    }\n\n    @Override\n    public double computeSalary() {\n        return RATE_PER_HOUR * hours;\n    }\n}\n", "EmployeeTester.java": "// One array of Employee holds all three kinds of staff. The loop calls the\n// same display() on each; every object computes its own salary.\npublic class EmployeeTester {\n    public static void main(String[] args) {\n        Employee[] staff = {\n            new PermanentEmployee(\"Aina\", 'A'),\n            new PermanentEmployee(\"Ben\", 'B'),\n            new PermanentEmployee(\"Chong\", 'c'),\n            new ContractEmployee(\"Devi\", 7300),\n            new ContractEmployee(\"Eric\", 0),\n            new TemporaryEmployee(\"Farah\", 86),\n            new TemporaryEmployee(\"Gopal\", 12.5)\n        };\n\n        System.out.printf(\"%-14s %-24s %13s%n\", \"Name\", \"Type\", \"Monthly salary\");\n        double total = 0;\n        for (Employee e : staff) {\n            e.display();\n            total += e.computeSalary();\n        }\n        System.out.printf(\"%-39s RM %,10.2f%n\", \"Total for \" + staff.length + \" staff\", total);\n\n        // A category that does not exist is rejected when the object is made.\n        try {\n            new PermanentEmployee(\"Hana\", 'D');\n        } catch (IllegalArgumentException ex) {\n            System.out.println(\"Not created: \" + ex.getMessage());\n        }\n    }\n}\n", "MessageEncoder.java": "// Any class that can turn a plain text into a cipher text and back.\npublic interface MessageEncoder {\n    String encode(String plainText);    // returns the cipher text\n\n    String decode(String cipherText);   // returns the plain text\n}\n", "SubstitutionCipher.java": "import java.io.File;\nimport java.io.FileNotFoundException;\nimport java.io.FileOutputStream;\nimport java.io.PrintWriter;\nimport java.util.Scanner;\n\n// Shifts every letter by a fixed amount: with shift 3, A becomes D and z\n// becomes c (the alphabet wraps around). Other characters are not changed.\npublic class SubstitutionCipher implements MessageEncoder {\n    private String inputFileName;\n    private String outputFileName;\n    private int shift;\n\n    public SubstitutionCipher(String inputFileName, String outputFileName, int shift) {\n        this.inputFileName = inputFileName;\n        this.outputFileName = outputFileName;\n        this.shift = shift;\n    }\n\n    @Override\n    public String encode(String plainText) {\n        return shiftText(plainText, shift);\n    }\n\n    @Override\n    public String decode(String cipherText) {\n        return shiftText(cipherText, -shift);\n    }\n\n    // Reads the plain text from the input file and writes the cipher text.\n    public void encodeFile() {\n        convertFile(true);\n    }\n\n    // Reads the cipher text from the input file and writes the plain text.\n    public void decodeFile() {\n        convertFile(false);\n    }\n\n    private void convertFile(boolean encoding) {\n        try (Scanner in = new Scanner(new File(inputFileName));\n             PrintWriter out = new PrintWriter(new FileOutputStream(outputFileName))) {\n            while (in.hasNextLine()) {\n                String line = in.nextLine();\n                out.println(encoding ? encode(line) : decode(line));\n            }\n        } catch (FileNotFoundException e) {\n            System.out.println(\"Cannot open \" + e.getMessage());\n        }\n    }\n\n    private static String shiftText(String text, int amount) {\n        int k = Math.floorMod(amount, 26);      // any int: -1 is 25, 29 is 3\n        StringBuilder result = new StringBuilder(text.length());\n        for (int i = 0; i < text.length(); i++) {\n            char c = text.charAt(i);\n            if (c >= 'A' && c <= 'Z') {\n                c = (char) ('A' + (c - 'A' + k) % 26);\n            } else if (c >= 'a' && c <= 'z') {\n                c = (char) ('a' + (c - 'a' + k) % 26);\n            }\n            result.append(c);\n        }\n        return result.toString();\n    }\n}\n", "SubstitutionCipherTester.java": "import java.io.File;\nimport java.io.FileNotFoundException;\nimport java.util.Scanner;\n\n// Encodes message.txt into cipher.txt, decodes cipher.txt into decoded.txt,\n// and shows all three files.\npublic class SubstitutionCipherTester {\n    public static void main(String[] args) {\n        SubstitutionCipher encoder = new SubstitutionCipher(\"message.txt\", \"cipher.txt\", 3);\n        encoder.encodeFile();\n        SubstitutionCipher decoder = new SubstitutionCipher(\"cipher.txt\", \"decoded.txt\", 3);\n        decoder.decodeFile();\n\n        show(\"message.txt\");\n        show(\"cipher.txt\");\n        show(\"decoded.txt\");\n\n        // The same object through the interface type, with other shifts.\n        MessageEncoder m = new SubstitutionCipher(\"\", \"\", 3);\n        System.out.println(\"encode(\\\"Hello, World! xyz\\\") = \" + m.encode(\"Hello, World! xyz\"));\n        MessageEncoder back = new SubstitutionCipher(\"\", \"\", -1);\n        System.out.println(\"shift -1: encode(\\\"abc ABC\\\") = \" + back.encode(\"abc ABC\"));\n        MessageEncoder big = new SubstitutionCipher(\"\", \"\", 29);\n        System.out.println(\"shift 29: encode(\\\"abc\\\") = \" + big.encode(\"abc\") + \" (29 wraps to 3)\");\n        System.out.println(\"decode(encode(text)) == text: \"\n                + m.decode(m.encode(\"Java 27, WIX1002!\")).equals(\"Java 27, WIX1002!\"));\n    }\n\n    private static void show(String fileName) {\n        System.out.println(\"--- \" + fileName + \" ---\");\n        try (Scanner in = new Scanner(new File(fileName))) {\n            while (in.hasNextLine()) {\n                System.out.println(in.nextLine());\n            }\n        } catch (FileNotFoundException e) {\n            System.out.println(fileName + \" was not found\");\n        }\n    }\n}\n", "ShuffleCipher.java": "import java.io.File;\nimport java.io.FileNotFoundException;\nimport java.io.FileOutputStream;\nimport java.io.PrintWriter;\nimport java.util.Scanner;\n\n// Shuffles a message N times. One shuffle splits the message in half and\n// takes characters from each half in turn: \"abcde\" -> \"ab\" + \"cde\" -> \"acbde\".\n// The first half has length / 2 characters (rounded down); the characters\n// the longer second half has left over go at the end.\npublic class ShuffleCipher implements MessageEncoder {\n    private String inputFileName;\n    private String outputFileName;\n    private int n;\n\n    public ShuffleCipher(String inputFileName, String outputFileName, int n) {\n        if (n < 0) {\n            throw new IllegalArgumentException(\"N cannot be negative\");\n        }\n        this.inputFileName = inputFileName;\n        this.outputFileName = outputFileName;\n        this.n = n;\n    }\n\n    // One shuffle.\n    public static String shuffle(String s) {\n        int half = s.length() / 2;\n        StringBuilder result = new StringBuilder(s.length());\n        for (int i = 0; i < half; i++) {\n            result.append(s.charAt(i));          // from the first half\n            result.append(s.charAt(half + i));   // from the second half\n        }\n        result.append(s.substring(2 * half));    // left over: 1 char when the length is odd\n        return result.toString();\n    }\n\n    // Undoes one shuffle: even positions came from the first half,\n    // odd positions (and the last character) from the second half.\n    public static String unshuffle(String s) {\n        int half = s.length() / 2;\n        StringBuilder first = new StringBuilder(half);\n        StringBuilder second = new StringBuilder(s.length() - half);\n        for (int i = 0; i < half; i++) {\n            first.append(s.charAt(2 * i));\n            second.append(s.charAt(2 * i + 1));\n        }\n        second.append(s.substring(2 * half));\n        return first.append(second).toString();\n    }\n\n    @Override\n    public String encode(String plainText) {\n        String s = plainText;\n        for (int i = 0; i < n; i++) {\n            s = shuffle(s);\n        }\n        return s;\n    }\n\n    @Override\n    public String decode(String cipherText) {\n        String s = cipherText;\n        for (int i = 0; i < n; i++) {\n            s = unshuffle(s);\n        }\n        return s;\n    }\n\n    public void encodeFile() {\n        convertFile(true);\n    }\n\n    public void decodeFile() {\n        convertFile(false);\n    }\n\n    // Each line is shuffled on its own, so the line breaks stay in place.\n    private void convertFile(boolean encoding) {\n        try (Scanner in = new Scanner(new File(inputFileName));\n             PrintWriter out = new PrintWriter(new FileOutputStream(outputFileName))) {\n            while (in.hasNextLine()) {\n                String line = in.nextLine();\n                out.println(encoding ? encode(line) : decode(line));\n            }\n        } catch (FileNotFoundException e) {\n            System.out.println(\"Cannot open \" + e.getMessage());\n        }\n    }\n}\n", "ShuffleCipherTester.java": "import java.io.File;\nimport java.io.FileNotFoundException;\nimport java.util.Scanner;\n\npublic class ShuffleCipherTester {\n    public static void main(String[] args) {\n        // The worksheet's example: one shuffle of abcde.\n        System.out.println(\"shuffle(\\\"abcde\\\") = \" + ShuffleCipher.shuffle(\"abcde\"));\n\n        // Each step of encoding with N = 3, then decoding.\n        String s = \"programming\";\n        System.out.println(\"Encode \\\"\" + s + \"\\\" with N = 3:\");\n        for (int i = 1; i <= 3; i++) {\n            s = ShuffleCipher.shuffle(s);\n            System.out.println(\"  shuffle \" + i + \": \" + s);\n        }\n        System.out.println(\"Decode:\");\n        for (int i = 1; i <= 3; i++) {\n            s = ShuffleCipher.unshuffle(s);\n            System.out.println(\"  unshuffle \" + i + \": \" + s);\n        }\n\n        // Files: message.txt -> shuffled.txt -> unshuffled.txt\n        new ShuffleCipher(\"message.txt\", \"shuffled.txt\", 2).encodeFile();\n        new ShuffleCipher(\"shuffled.txt\", \"unshuffled.txt\", 2).decodeFile();\n        show(\"shuffled.txt\");\n        show(\"unshuffled.txt\");\n\n        // Round trip for every length 0 to 60 and N 0 to 12.\n        int checked = 0, failed = 0;\n        for (int len = 0; len <= 60; len++) {\n            StringBuilder text = new StringBuilder();\n            for (int i = 0; i < len; i++) {\n                text.append((char) ('!' + i));       // all characters different\n            }\n            for (int n = 0; n <= 12; n++) {\n                MessageEncoder m = new ShuffleCipher(\"\", \"\", n);\n                checked++;\n                if (!m.decode(m.encode(text.toString())).equals(text.toString())) {\n                    failed++;\n                }\n            }\n        }\n        System.out.println(\"Round trips checked: \" + checked + \", failed: \" + failed);\n\n        // Both ciphers through one interface type.\n        MessageEncoder[] encoders = {\n            new SubstitutionCipher(\"\", \"\", 3),\n            new ShuffleCipher(\"\", \"\", 1)\n        };\n        for (MessageEncoder m : encoders) {\n            String c = m.encode(\"Polymorphism\");\n            System.out.println(m.getClass().getSimpleName() + \": \" + c + \" -> \" + m.decode(c));\n        }\n    }\n\n    private static void show(String fileName) {\n        System.out.println(\"--- \" + fileName + \" ---\");\n        try (Scanner in = new Scanner(new File(fileName))) {\n            while (in.hasNextLine()) {\n                System.out.println(in.nextLine());\n            }\n        } catch (FileNotFoundException e) {\n            System.out.println(fileName + \" was not found\");\n        }\n    }\n}\n", "Searchable.java": "// Anything that can say whether a time slot is free.\npublic interface Searchable {\n    // Returns true when nothing is booked from startTime to endTime.\n    boolean search(int startTime, int endTime);\n}\n", "Appointment.java": "import java.io.File;\nimport java.io.FileNotFoundException;\nimport java.io.FileOutputStream;\nimport java.io.PrintWriter;\nimport java.time.DateTimeException;\nimport java.time.LocalDate;\nimport java.util.Scanner;\n\n// One appointment on one date, from startTime to endTime (whole hours, 0 to 24).\n// All appointments are kept in a text file, one per line:\n//   day month year startTime endTime      for example   15 12 2026 9 11\npublic class Appointment implements Searchable {\n    private int day, month, year, startTime, endTime;\n    private String fileName;\n\n    public Appointment(int day, int month, int year, int startTime, int endTime, String fileName) {\n        try {\n            LocalDate.of(year, month, day);          // rejects 31/4, 29/2/2027, month 13 ...\n        } catch (DateTimeException e) {\n            throw new IllegalArgumentException(\"Invalid date \" + day + \"/\" + month + \"/\" + year);\n        }\n        checkTimes(startTime, endTime);\n        this.day = day;\n        this.month = month;\n        this.year = year;\n        this.startTime = startTime;\n        this.endTime = endTime;\n        this.fileName = fileName;\n    }\n\n    private static void checkTimes(int start, int end) {\n        if (start < 0 || end > 24 || start >= end) {\n            throw new IllegalArgumentException(\"Invalid time \" + start + \" to \" + end\n                    + \": use whole hours with 0 <= start < end <= 24\");\n        }\n    }\n\n    // Is the slot from start to end free on this appointment's date?\n    // Two slots clash when they overlap; 9-11 and 11-12 touch but do not clash.\n    @Override\n    public boolean search(int start, int end) {\n        checkTimes(start, end);\n        try (Scanner in = new Scanner(new File(fileName))) {\n            while (in.hasNextLine()) {\n                String[] f = in.nextLine().trim().split(\"\\\\s+\");\n                if (f.length != 5) {\n                    continue;                        // skip blank lines and lines without 5 fields\n                }\n                try {\n                    int d = Integer.parseInt(f[0]), m = Integer.parseInt(f[1]), y = Integer.parseInt(f[2]);\n                    int s = Integer.parseInt(f[3]), e = Integer.parseInt(f[4]);\n                    if (d == day && m == month && y == year && start < e && s < end) {\n                        return false;                // overlaps a booked appointment\n                    }\n                } catch (NumberFormatException ex) {\n                    // a line that is not five whole numbers is skipped\n                }\n            }\n        } catch (FileNotFoundException e) {\n            return true;                             // no file yet: nothing is booked\n        }\n        return true;\n    }\n\n    // Saves this appointment at the end of the file, but only if its slot is free.\n    public boolean save() {\n        if (!search(startTime, endTime)) {\n            return false;\n        }\n        try (PrintWriter out = new PrintWriter(new FileOutputStream(fileName, true))) {\n            out.println(day + \" \" + month + \" \" + year + \" \" + startTime + \" \" + endTime);\n        } catch (FileNotFoundException e) {\n            System.out.println(\"Cannot write \" + fileName);\n            return false;\n        }\n        return true;\n    }\n\n    @Override\n    public String toString() {\n        return String.format(\"%02d/%02d/%d %02d:00-%02d:00\", day, month, year, startTime, endTime);\n    }\n}\n", "AppointmentTester.java": "import java.io.File;\nimport java.io.FileNotFoundException;\nimport java.io.PrintWriter;\nimport java.util.Scanner;\n\npublic class AppointmentTester {\n    public static void main(String[] args) {\n        String file = \"appointments.txt\";\n\n        // Start each run from the same three appointments, so the output repeats.\n        try (PrintWriter out = new PrintWriter(file)) {\n            out.println(\"15 12 2026 9 11\");\n            out.println(\"15 12 2026 14 16\");\n            out.println(\"16 12 2026 10 12\");\n        } catch (FileNotFoundException e) {\n            System.out.println(\"Cannot write \" + file);\n            return;\n        }\n        show(file);\n\n        int[][] requests = {\n            {15, 12, 2026, 10, 12},   // overlaps 9-11\n            {15, 12, 2026, 11, 14},   // touches 9-11 and 14-16: free\n            {15, 12, 2026, 8, 17},    // covers everything that day\n            {16, 12, 2026, 9, 10},    // ends as 10-12 starts: free\n            {17, 12, 2026, 9, 11},    // another day: free\n            {15, 12, 2026, 12, 13},   // inside 11-14, just booked above\n            {15, 12, 2026, 16, 24},   // until midnight: free\n            {15, 12, 2026, 13, 13},   // empty slot: rejected\n            {31, 4, 2027, 9, 10}      // 31 April does not exist: rejected\n        };\n        for (int[] r : requests) {\n            String asked = r[0] + \"/\" + r[1] + \"/\" + r[2] + \" \" + r[3] + \"-\" + r[4];\n            try {\n                Appointment a = new Appointment(r[0], r[1], r[2], r[3], r[4], file);\n                Searchable s = a;                       // the interface view\n                boolean free = s.search(r[3], r[4]);\n                System.out.printf(\"%-17s search: %-5s -> %s%n\", asked, free,\n                        free && a.save() ? \"added \" + a : \"not added (clash)\");\n            } catch (IllegalArgumentException e) {\n                System.out.printf(\"%-17s rejected: %s%n\", asked, e.getMessage());\n            }\n        }\n        show(file);\n    }\n\n    private static void show(String fileName) {\n        System.out.println(\"--- \" + fileName + \" ---\");\n        try (Scanner in = new Scanner(new File(fileName))) {\n            while (in.hasNextLine()) {\n                System.out.println(in.nextLine());\n            }\n        } catch (FileNotFoundException e) {\n            System.out.println(fileName + \" was not found\");\n        }\n    }\n}\n"};
+const MESSAGE="Meet me at the library at 3pm.\nBring the WIX1002 notes, Lab 10!\n",APPTS="15 12 2026 9 11\n15 12 2026 14 16\n16 12 2026 10 12\n";
+// ---- shared Lab 9 text helpers
+const jtrim=s=>s.replace(/^[\x00-\x20]+|[\x00-\x20]+$/g,'');
+// Scanner.nextLine over a text: line breaks \r\n, \n, \r, \u2028, \u2029, \u0085; a final break ends the last line.
+function javaLines(text){if(text==='')return [];const parts=text.split(/\r\n|[\n\r\u2028\u2029\u0085]/);if(/(\r\n|[\n\r\u2028\u2029\u0085])$/.test(text))parts.pop();return parts;}
+// Integer.parseInt: optional sign, ASCII digits, int range; otherwise NumberFormatException.
+function javaParseInt(s){if(!/^[+-]?[0-9]+$/.test(s))throw new Error(`Exception in thread "main" java.lang.NumberFormatException: For input string: "${s}"`);const v=Number(s);if(v<-2147483648||v>2147483647)throw new Error(`Exception in thread "main" java.lang.NumberFormatException: For input string: "${s}"`+(s.length>=10?' under radix 10':''));return v;}
+// Two passes, as in the models: count the lines, then read count = lines / per records.
+function readRecords(text,per,intFrom){const lines=javaLines(text),count=Math.floor(lines.length/per),recs=[];for(let i=0;i<count;i++){const r=lines.slice(i*per,i*per+per).map(jtrim);for(let k=intFrom;k<per;k++)r[k]=javaParseInt(r[k]);recs.push(r);}return {recs,lines:lines.length,extra:lines.length%per};}
+const profile=(n,g,d)=>`Name: ${n}\nGender: ${g}\nDate of birth: ${d}`;
+
+// ---- Lab 10 helpers
+// String.format("%,10.2f") in an English locale: grouping commas, HALF_UP to 2 places.
+function money(v){const f=javaFixed(Math.abs(v),2),[i,d]=f.split('.');return (v<0?'-':'')+i.replace(/\B(?=(\d{3})+(?!\d))/g,',')+'.'+d;}
+const padL2=(s,w)=>' '.repeat(Math.max(0,w-s.length))+s;
+const showFile=(name,text)=>'--- '+name+' ---\n'+javaLines(text).join('\n');
+
+// ---- Q1 salary calculator
+const STAFF0=[['Aina','P','A'],['Ben','P','B'],['Chong','P','C'],['Devi','C','7300'],['Eric','C','0'],['Farah','T','86'],['Gopal','T','12.5']];
+let staff=STAFF0.map(r=>r.slice());
+function salaryOf([n,t,v]){if(t==='P'){const c=v.toUpperCase();if(!['A','B','C'].includes(c))throw new Error('Category must be A, B or C, not '+c);return {type:'Permanent (category '+c+')',pay:{A:4000,B:3000,C:2000}[c],how:'switch (category): case \''+c+'\' -> '+{A:4000,B:3000,C:2000}[c],cls:'PermanentEmployee'};}
+const x=Number(v);if(v.trim()===''||!Number.isFinite(x))throw new Error('Enter a number');
+if(t==='C'){if(x<0)throw new Error('Total sales cannot be negative');return {type:'Contract',pay:500+0.5*x,how:`500 + 0.50 × ${v} = ${javaFixed(500+0.5*x,2)}`,cls:'ContractEmployee'};}
+if(x<0)throw new Error('Hours cannot be negative');return {type:'Temporary',pay:15*x,how:`15 × ${v} = ${javaFixed(15*x,2)}`,cls:'TemporaryEmployee'};}
+function q1(){const rows=[];let out=padR('Name',14)+' '+padR('Type',24)+' '+padL2('Monthly salary',13)+'\n',total=0;
+staff.forEach((r,i)=>{const s=salaryOf(r);total+=s.pay;out+=padR(r[0],14)+' '+padR(s.type,24)+' RM '+padL2(money(s.pay),10)+'\n';const del=mk('button','Remove','secondary');del.type='button';del.onclick=()=>{staff.splice(i,1);q1();};rows.push([r[0],s.cls,s.how,'RM '+money(s.pay),del]);});
+out+=padR('Total for '+staff.length+' staff',39)+' RM '+padL2(money(total),10);
+fillRows('q1Rows',rows);byId('q1Out').textContent=out;}
+function q1Form(){const t=byId('q1Type').value;byId('q1ValLabel').textContent=t==='P'?'category (A, B or C)':t==='C'?'total sales this month':'hours worked this month';byId('q1Val').value=t==='P'?'A':t==='C'?'2000':'40';q1Preview();}
+function q1Preview(){const r=[byId('q1Name').value.trim()||'New staff',byId('q1Type').value,byId('q1Val').value.trim()];try{const s=salaryOf(r);byId('q1Say').textContent=`new ${s.cls}(…) → getType() returns "${s.type}", computeSalary() returns ${javaFixed(s.pay,2)}`;return r;}catch(e){byId('q1Say').textContent='Not created: '+e.message;return null;}}
+byId('q1Type').addEventListener('change',q1Form);['q1Name','q1Val'].forEach(id=>byId(id).addEventListener('input',q1Preview));
+byId('q1Add').onclick=()=>{const r=q1Preview();if(r&&staff.length<20){staff.push(r);q1();}};
+byId('q1Reset').onclick=()=>{staff=STAFF0.map(r=>r.slice());q1();};
+q1Form();q1();
+choiceQuiz('q1Quiz',['Employee e = new ContractEmployee("Devi", 7300);','Employee e = new Employee("Devi");','Employee[] staff = new Employee[3];','double pay = e.computeSalary();'],1,'Employee is abstract, so new Employee(…) does not compile: an abstract class cannot be instantiated. A variable or an array of type Employee is fine; it refers to objects of the derived classes, and e.computeSalary() runs the method of the actual object.','Which of these tries to make an object of the abstract class itself?');
+
+// ---- Q2 substitution cipher (Math.floorMod, A–Z and a–z only)
+const floorMod=(a,m)=>((a%m)+m)%m;
+function subst(text,amount){const k=floorMod(amount,26);let r='';for(const ch of text.split('')){const c=ch.charCodeAt(0);if(c>=65&&c<=90)r+=String.fromCharCode(65+(c-65+k)%26);else if(c>=97&&c<=122)r+=String.fromCharCode(97+(c-97+k)%26);else r+=ch;}return r;}
+function q2(){const sh=intValue('q2Shift');if(sh===null){byId('q2Out').textContent='Enter a whole-number shift.';byId('q2Map').textContent='';return;}
+const k=floorMod(sh,26),mode=byId('q2Mode').value,inp=byId('q2In').value;const ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+byId('q2Map').textContent=`shift ${sh}: Math.floorMod(${sh}, 26) = ${k}`+(mode==='d'?` · decode shifts by -${sh}, the same as ${floorMod(-sh,26)}`:'')+'\nplain  '+ABC+'\ncipher '+subst(ABC,k);
+const lines=javaLines(inp),done=lines.map(l=>mode==='e'?subst(l,sh):subst(l,-sh)),back=done.map(l=>mode==='e'?subst(l,-sh):subst(l,sh));
+byId('q2Out').textContent=showFile(mode==='e'?'message.txt':'cipher.txt',inp)+'\n'+showFile(mode==='e'?'cipher.txt':'decoded.txt',done.map(l=>l+'\n').join(''))+'\n'+(back.join('\n')===lines.join('\n')?'Converting back gives the input again.':'');}
+['q2In','q2Shift','q2Mode'].forEach(id=>byId(id).addEventListener('input',q2));byId('q2Restore').onclick=()=>{byId('q2In').value=MESSAGE;byId('q2Mode').value='e';byId('q2Shift').value='3';q2();};q2();
+
+// ---- Q3 shuffle stepper
+function shuffle1(s){const h=Math.floor(s.length/2);let r='';for(let i=0;i<h;i++)r+=s[i]+s[h+i];return r+s.slice(2*h);}
+function unshuffle1(s){const h=Math.floor(s.length/2);let a='',b='';for(let i=0;i<h;i++){a+=s[2*i];b+=s[2*i+1];}return a+b+s.slice(2*h);}
+let q3Steps=[],q3At=0;
+function q3Build(){const t=byId('q3Text').value,n=intValue('q3N');q3Steps=[];q3At=0;
+if(n===null||n<0||n>50){byId('q3Say').textContent='Enter N from 0 to 50 (the model accepts any N ≥ 0).';q3Show();return;}
+let s=t;for(let i=1;i<=n;i++){const h=Math.floor(s.length/2),first=s.slice(0,h),second=s.slice(h),r=shuffle1(s);
+q3Steps.push({kind:'shuffle',i,from:s,first,second,to:r});s=r;}
+const enc=s;for(let i=1;i<=n;i++){const r=unshuffle1(s);q3Steps.push({kind:'unshuffle',i,from:s,to:r,h:Math.floor(s.length/2)});s=r;}
+q3Steps.enc=enc;q3Steps.ok=s===t;byId('q3Say').textContent='';q3Show();}
+function vis(s){return s.replace(/ /g,'·');}
+function q3Row(st){if(st.kind==='shuffle'){const h=st.first.length;let pairs=[];for(let i=0;i<h;i++)pairs.push(vis(st.first[i])+vis(st.second[i]));const left=st.second.slice(h);
+return [`shuffle ${st.i}: "${vis(st.from)}" → first half "${vis(st.first)}" | second half "${vis(st.second)}" → pairs ${pairs.join(' ')}${left?' + left over "'+vis(left)+'"':''} → "${vis(st.to)}"`,'taken'];}
+return [`unshuffle ${st.i}: "${vis(st.from)}" → even positions "${vis(st.to.slice(0,st.h))}" + odd positions and the rest "${vis(st.to.slice(st.h))}" → "${vis(st.to)}"`,''];}
+function q3Show(){const shown=q3Steps.slice(0,q3At).map(q3Row);setTrace('q3Trace',shown.length?shown:[['Press “Next step” to shuffle once, or “All steps”.','skipped']]);
+const n=q3Steps.length/2;byId('q3Pos').textContent=q3Steps.length?`step ${q3At} of ${q3Steps.length}`:'';
+if(q3Steps.length&&q3At===q3Steps.length)byId('q3Say').textContent=`encode with N = ${n} gives "${q3Steps.enc}"; decode undoes ${n===1?'that shuffle':'the '+n+' shuffles in turn'} and gives the original text back: ${q3Steps.ok}.`;
+else if(q3Steps.length)byId('q3Say').textContent=q3At<=n?`Encoding: ${q3At} of ${n} shuffles done.`:`Decoding: ${q3At-n} of ${n} unshuffles done.`;}
+['q3Text','q3N'].forEach(id=>byId(id).addEventListener('input',q3Build));
+byId('q3Next').onclick=()=>{if(q3At<q3Steps.length){q3At++;q3Show();}};
+byId('q3All').onclick=()=>{q3At=q3Steps.length;q3Show();};
+byId('q3Restart').onclick=()=>{q3At=0;q3Show();};
+byId('q3Example').onclick=()=>{byId('q3Text').value='abcde';byId('q3N').value='1';q3Build();};
+q3Build();
+choiceQuiz('q3Quiz',['acbde','adbec','aebdc','abcde'],0,'"abcde" has 5 characters, so the first half is the first 5 / 2 = 2 characters, "ab", and the second half is "cde". Taking one from each in turn gives a, c, b, d, and the left-over e goes at the end: acbde, the worksheet example. Splitting as "abc" | "de" would give adbec.','Integer division: 5 / 2 is 2 in Java.');
+
+// ---- Q4 appointment clash checker
+const jtrim2=s=>s.replace(/^[\x00-\x20]+|[\x00-\x20]+$/g,'');
+function validDate(d,m,y){if(m<1||m>12||d<1)return false;const dim=[31,(y%4===0&&y%100!==0)||y%400===0?29:28,31,30,31,30,31,31,30,31,30,31][m-1];return d<=dim;}
+const pInt=s=>/^[+-]?[0-9]+$/.test(s)&&Math.abs(Number(s))<=2147483647?Number(s):null;
+function q4Check(add){const v=['q4D','q4M','q4Y','q4S','q4E'].map(intValue);
+if(v.some(x=>x===null)){setTrace('q4Trace',[]);byId('q4Say').textContent='Enter whole numbers for the date and the hours.';return;}
+const [d,m,y,s,e]=v,asked=`${d}/${m}/${y} ${s}-${e}`;
+if(!validDate(d,m,y)||y<-999999999||y>999999999){setTrace('q4Trace',[]);byId('q4Say').textContent=`${asked} rejected: Invalid date ${d}/${m}/${y}`;return;}
+if(s<0||e>24||s>=e){setTrace('q4Trace',[]);byId('q4Say').textContent=`${asked} rejected: Invalid time ${s} to ${e}: use whole hours with 0 <= start < end <= 24`;return;}
+const lines=javaLines(byId('q4File').value),rows=[];let free=true;
+for(const [i,line] of lines.entries()){if(!free){rows.push([`line ${i+1}: "${line}" not read: search already returned false`,'skipped']);continue;}
+const f=jtrim2(line).split(/[ \t\n\x0B\f\r]+/);if(f.length!==5){rows.push([`line ${i+1}: "${line}" skipped: not 5 fields`,'skipped']);continue;}
+const n=f.map(pInt);if(n.some(x=>x===null)){rows.push([`line ${i+1}: "${line}" skipped: not 5 whole numbers`,'skipped']);continue;}
+const [ld,lm,ly,ls,le]=n;if(ld!==d||lm!==m||ly!==y){rows.push([`line ${i+1}: ${ld}/${lm}/${ly} ${ls}-${le}: another date`,'']);continue;}
+if(s<le&&ls<e){rows.push([`line ${i+1}: ${ls}-${le}: ${s} < ${le} and ${ls} < ${e} → overlap → return false`,'taken']);free=false;}
+else rows.push([`line ${i+1}: ${ls}-${le}: ${s} < ${le} is ${s<le}, ${ls} < ${e} is ${ls<e} → no overlap`+(s===le||e===ls?' (they only touch)':''),'']);}
+if(free)rows.push(['end of file → return true','taken']);setTrace('q4Trace',rows);
+if(add&&free){const t=byId('q4File').value;byId('q4File').value=t+(t===''||/[\n\r]$/.test(t)?'':'\n')+`${d} ${m} ${y} ${s} ${e}\n`;}
+byId('q4Say').textContent=`search(${s}, ${e}) on ${d}/${m}/${y} returns ${free}`+(add?(free?': save() appended the line to appointments.txt.':': not added (clash).'):(free?': the slot is free.':': the slot clashes.'));}
+['q4D','q4M','q4Y','q4S','q4E','q4File'].forEach(id=>byId(id).addEventListener('input',()=>q4Check(false)));
+byId('q4Add').onclick=()=>q4Check(true);byId('q4Restore').onclick=()=>{byId('q4File').value=APPTS;q4Check(false);};q4Check(false);
+document.querySelectorAll(".downloadJava").forEach(b=>b.onclick=()=>download(programs[b.dataset.program],b.dataset.program));
+
+</script>
+</body>
+</html>

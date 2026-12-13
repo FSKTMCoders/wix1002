@@ -5,7 +5,7 @@
 ## Start here
 
 1. Open the lecture for your teaching week. Read the examples and predict outputs before trying the interactive activities.
-2. Complete the tutorial and lab linked from their section indexes. These practise the previous week's lecture: Week 3 contains Tutorial 2 and Lab 2, covering Java fundamentals from Week 2; Week 4 contains Tutorial 3 and Lab 3, covering selection from Week 3; Week 5 contains Tutorial 4 and Lab 4, covering repetition from Week 4. Week 6 is the Viva 1 week, so Week 7 contains Tutorial 5 and Lab 5, covering arrays from Weeks 5 and 6; Week 8 contains Tutorial 6 and Lab 6, covering methods from Week 7. Week 9 is the Viva 2 session, so it has no tutorial or lab; Week 10 contains Tutorial 7 and Lab 7, covering file input and output from Week 9; Week 11 contains Tutorial 8 and Lab 8, covering classes from Week 10; Week 12 contains Tutorial 9 and Lab 9, covering inheritance from Week 11.
+2. Complete the tutorial and lab linked from their section indexes. These practise the previous week's lecture: Week 3 contains Tutorial 2 and Lab 2, covering Java fundamentals from Week 2; Week 4 contains Tutorial 3 and Lab 3, covering selection from Week 3; Week 5 contains Tutorial 4 and Lab 4, covering repetition from Week 4. Week 6 is the Viva 1 week, so Week 7 contains Tutorial 5 and Lab 5, covering arrays from Weeks 5 and 6; Week 8 contains Tutorial 6 and Lab 6, covering methods from Week 7. Week 9 is the Viva 2 session, so it has no tutorial or lab; Week 10 contains Tutorial 7 and Lab 7, covering file input and output from Week 9; Week 11 contains Tutorial 8 and Lab 8, covering classes from Week 10; Week 12 contains Tutorial 9 and Lab 9, covering inheritance from Week 11; Week 13 contains Tutorial 10 and Lab 10, covering polymorphism from Week 12.
 3. Attempt each problem before revealing models. Explain the algorithm, inputs, outputs, and test cases in your own words.
 4. Run Java solutions in your own IDE or terminal. Compare actual output with your predictions and correct any differences.
 5. Record your work in your own forks of the companion repositories, following their instructions below.
@@ -42,8 +42,8 @@ Controls vary by page:
 
 - **Teach mode**, **Previous/Next**, and **Fullscreen** support classroom presentation on lectures and selected activities. Reading mode shows the full lesson.
 - **Print / PDF** opens the browser print dialog. Choose your browser's PDF destination to save a copy.
-- **Download original … PDF** retrieves the source worksheet. Weeks 2, 4, 5, 7, 8, and 10–12 use separate PDF files; Week 3 embeds its PDFs within the HTML page.
-- Java download buttons save model source files. Labs 2–9 and Tutorials 8 and 9 offer **Download all Java models (ZIP)** as well as individual programs.
+- **Download original … PDF** retrieves the source worksheet. Weeks 2, 4, 5, 7, 8, and 10–13 use separate PDF files; Week 3 embeds its PDFs within the HTML page.
+- Java download buttons save model source files. Labs 2–10 and Tutorials 8–10 offer **Download all Java models (ZIP)** as well as individual programs.
 - Note, checklist, or result export buttons save a local copy where offered.
 
 Keep the worksheet's required units and inputs when implementing solutions. In **Lab 2, Question 6**, temperatures must be entered in **Fahrenheit**, converted to **Celsius**, and then used in the water-energy equation.
