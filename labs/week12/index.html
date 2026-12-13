@@ -1,1 +1,973 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="WIX1002 Week 12 labs materials."><title>Week 12 Labs · WIX1002</title><link rel="stylesheet" href="../../assets/course.css"></head><body><header><div class="topbar"><a href="../../" aria-label="WIX1002 course home"><img class="logo" src="https://portal.um.edu.my/frontpage-umportal/assets/images/img-logo-UM-new.webp" alt="Universiti Malaya"></a><span class="courselabel">WIX1002 · LABS</span><nav class="topnav" aria-label="Course navigation"><a href="../../lectures/">Lectures</a><a href="../../labs/" aria-current="page">Labs</a><a href="../../tutorials/">Tutorials</a></nav></div></header><main><div class="placeholder"><div class="eyebrow">WIX1002 · LABS · WEEK 12</div><h1>Lab materials<br><span>coming soon</span></h1><p>Week 12 labs materials have not been released yet.</p><div class="actions"><a class="open" href="../">All weekly labs</a><a class="secondary" href="../../">Course home</a></div></div></main><footer><span>Faculty Of Computer Science and Information Technology<br>Universiti Malaya</span><span>WIX1002 · Fundamentals of Programming</span></footer></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 12 · Lab 9 · Inheritance · WIX1002</title>
+<meta name="description" content="WIX1002 Week 12 Lab 9 for JDK 27: inheritance with four class families and tester programs: Shape with Rectangle, Square and Circle; PersonProfile with a Student that reads course.txt and grades each mark; a Lecturer that reads lecturer.txt and weights credit hours by class size; and two dice games that override one turn of a base DiceGame, with interactives and Java models.">
+<style>
+:root{--ink:#18304b;--navy:#092b58;--blue:#175db0;--teal:#087f83;--gold:#efbd44;--paper:#f5f8fc;--line:#d7e3ee;--muted:#51657b}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;font:18px/1.65 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}a{color:var(--blue)}button,input{font:inherit}button,a.button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ecad27;outline-offset:4px}header{height:82px;background:white;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 30px;border-bottom:1px solid var(--line);gap:20px}.brand{display:flex;align-items:center;gap:20px}.brand img{width:188px;height:55px;object-fit:contain}.brand small{font-size:13px;line-height:1.45;color:var(--muted);border-left:1px solid var(--line);padding-left:20px}.tools{display:flex;gap:8px;align-items:center}.secondary{background:white;border:1px solid #b7cce0;color:var(--navy);border-radius:8px;padding:8px 15px;font-size:14px}.button{background:var(--navy);color:white;border:0;border-radius:8px;padding:11px 20px;display:inline-block;text-decoration:none;font-size:16px}.progress{height:3px;background:var(--gold);position:fixed;top:81px;left:0;z-index:30;width:0}.layout{display:grid;grid-template-columns:275px minmax(0,1fr);max-width:1600px;margin:auto}aside{position:sticky;top:85px;height:calc(100vh - 85px);overflow:auto;padding:26px 20px 40px;border-right:1px solid var(--line)}aside h3{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin:0 12px 16px}nav a{display:flex;gap:12px;padding:10px 12px;font-size:13px;line-height:1.4;color:var(--muted);text-decoration:none;border-radius:7px}nav a span{font-weight:700;color:#899aaf}nav a:hover,nav a.active{background:#e5eef9;color:var(--navy)}main{min-width:0;padding:34px 45px 80px}.lesson{background:white;border:1px solid var(--line);border-radius:16px;padding:44px;margin-bottom:32px;box-shadow:0 4px 14px #15375504;scroll-margin-top:100px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:3px;color:var(--teal)}.eyebrow span{color:#8b9eb3}h2{font-size:clamp(30px,3vw,46px);line-height:1.2;letter-spacing:-1.2px;color:var(--navy);margin:14px 0 18px}h3{font-size:21px;line-height:1.35;color:var(--navy);margin:16px 0 10px}p{margin:12px 0}.lead{font-size:21px;line-height:1.55;color:var(--muted);margin-bottom:28px}.accent{color:var(--teal)}.instructor{font-size:22px;font-weight:650}.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}.bigidea{font-size:26px;line-height:1.4;margin:28px 0}.heroart{padding:35px;background:#edf5fb;border-radius:20px;text-align:center}.orbit{border:1px solid #b8cce0;border-radius:10px;background:white;padding:14px;font-size:18px;font-weight:600}.orbit.dark{color:white;background:var(--navy);border:0}.linkline{width:2px;height:25px;background:var(--teal);margin:auto}.heroart p{font-size:14px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}.cards article{border-top:3px solid var(--teal);padding:8px 19px 18px;background:#f4f8fc;border-radius:0 0 9px 9px}.cards p{margin-bottom:0}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin:22px 0}.split>div{min-width:0}.callout{border-left:4px solid var(--teal);background:#eaf7f5;border-radius:0 8px 8px 0;padding:18px 22px;margin:24px 0}.activity{border:1px solid #eed58e;background:#fff9e8;padding:20px 24px;border-radius:10px;margin:24px 0}.activity>b{color:#80601a}.note,.source{font-size:14px;color:var(--muted);margin:20px 0}.note{padding-top:15px;border-top:1px solid var(--line)}pre{background:#102943;color:#e4f2ff;border-radius:10px;padding:22px;overflow:auto;font:15px/1.8 Consolas,"Courier New",monospace;tab-size:4;margin:15px 0}code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:#eaf0f7;padding:2px 5px;border-radius:4px;color:#164880}pre code{background:none;padding:0;color:inherit;font-size:inherit}.tablewrap{overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:16px;text-align:left}th{background:#edf3fa;color:var(--navy);font-size:13px;letter-spacing:.3px}th,td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600}details{border:1px solid var(--line);border-radius:8px;margin:15px 0;background:#fbfdff}summary{cursor:pointer;font-weight:600;padding:15px 19px;color:var(--navy)}details>div,details>p,details>pre{margin:0;padding:0 20px 20px}details>pre{margin:10px 20px 20px;padding:16px}ul,ol{padding-left:24px}li{padding-left:5px;margin:8px 0}.steps{list-style:none;counter-reset:step;padding:0}.steps li{counter-increment:step;position:relative;border-bottom:1px solid var(--line);padding:16px 0 16px 58px;margin:0}.steps li::before{content:counter(step);position:absolute;left:0;top:18px;width:34px;height:34px;border-radius:50%;background:#e7f1fb;color:var(--blue);font-weight:700;text-align:center;line-height:34px}.steps p{margin:5px 0}.ipo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.ipo article{background:#edf4fb;padding:22px;border-radius:12px}.ipo article:nth-child(2){background:#e9f7f4}.ipo article:nth-child(3){background:#fff6da}.ipo span{font-size:12px;letter-spacing:2px;font-weight:700}.ipo label{display:block;font-size:14px}.ipo input{width:100%;border:1px solid #b9cddd;border-radius:6px;padding:10px;background:white}.result{font-size:23px;font-weight:700;color:var(--navy);display:block;margin-top:20px;overflow-wrap:anywhere}.symbols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;text-align:center;font-size:14px}.symbols svg{width:100%;height:90px;fill:#edf4fb;stroke:#175db0;stroke-width:2}.symbols p{margin:5px 0}.flowchart{width:100%;max-height:650px;background:#f7faff;border-radius:12px;padding:10px}.flowchart rect,.flowchart g path{fill:#e4f1fa;stroke:#244f80;stroke-width:2}.flowchart g:has(path) path{fill:#edf8f1}.flowchart text{font:17px "Segoe UI",sans-serif;fill:#18304b}.flowchart .arrow{fill:none;stroke:#244f80;stroke-width:2}.tint{background:#eef4fa;padding:20px;border-radius:10px}.quizitem{padding:24px 0;border-bottom:1px solid var(--line)}.quizitem h3{font-size:19px}.answers{display:grid;gap:8px}.answers button{text-align:left;background:white;border:1px solid #bfd2e4;border-radius:7px;padding:12px 16px;color:var(--ink);font-size:16px}.answers button.selected{border:2px solid var(--blue);background:#eef5ff}.feedback{font-size:16px;padding:12px 0}.correct{color:#076d50}.incorrect{color:#8c431c}.bottomnav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);padding:10px 30px;display:none;align-items:center;justify-content:center;gap:22px;z-index:30}.bottomnav span{font-size:14px;color:var(--muted)}body.teach .layout{display:block;max-width:1250px}body.teach aside{display:none}body.teach main{padding:26px 35px 95px}body.teach .lesson{display:none;margin:0;min-height:calc(100vh - 215px)}body.teach .lesson.current{display:block}body.teach .bottomnav{display:flex}body.teach h2{font-size:42px}footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 50px}#menuButton{display:none}
+@media(max-width:1100px){.layout{grid-template-columns:230px minmax(0,1fr)}main{padding:25px}.lesson{padding:30px}.three,.ipo{grid-template-columns:1fr}.three pre{font-size:14px}.hero{grid-template-columns:1fr}.heroart{display:none}.symbols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){body{font-size:17px}header{padding:10px 15px;height:76px}.brand img{width:145px;height:48px}.brand small{display:none}.tools{gap:5px}.secondary{padding:7px 9px;font-size:12px}.progress{top:75px}#menuButton{display:block}.layout{display:block}aside{display:none;position:fixed;top:76px;left:0;background:white;z-index:19;width:min(340px,90vw);height:calc(100vh - 76px)}body.menu-open aside{display:block}main{padding:18px 12px 50px}.lesson{padding:24px 19px;border-radius:10px}.cards,.split{grid-template-columns:1fr;gap:16px}h2,body.teach h2{font-size:31px}.lead{font-size:19px}.symbols{grid-template-columns:repeat(2,1fr)}body.teach main{padding:18px 12px 90px}.bottomnav{padding:10px}pre{font-size:13px;padding:16px}th,td{padding:12px;font-size:14px}.instructor{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,aside,.tools,.progress,.bottomnav,footer,.button,.secondary{display:none!important}.layout{display:block}main{padding:0}.lesson,body.teach .lesson{display:block!important;min-height:0;border:0;box-shadow:none;padding:16px 0;margin:0 0 30px;break-inside:auto}h2{font-size:27px}.lead{font-size:17px}body{background:white;font-size:13px}pre{white-space:pre-wrap;background:#f0f4f9;color:#162c43;font-size:11px}h2,h3,summary{break-after:avoid}tr,pre,.cards article,.activity{break-inside:avoid}.flowchart{max-height:430px}details>div,details>p{display:block}.heroart{display:none}table{font-size:12px}.quizitem{break-inside:avoid}}
+
+/* Larger lecture typography and explicit form contrast. */
+:root{color-scheme:light}body{font-size:22px;line-height:1.65}.layout{max-width:1800px;grid-template-columns:270px minmax(0,1fr)}main{padding:32px}.lesson{padding:40px}h2,body.teach h2{font-size:clamp(38px,3.5vw,54px)}h3{font-size:26px}.lead{font-size:26px}.instructor{font-size:27px}.bigidea{font-size:31px}.eyebrow{font-size:15px}nav a{font-size:16px}nav a span{font-size:14px}.note,.source{font-size:18px}.brand small{font-size:15px}.secondary{font-size:16px}.button{font-size:20px}.bottomnav span{font-size:18px}pre{font-size:19px;line-height:1.8}table{font-size:20px}th{font-size:17px}.symbols{font-size:19px}.symbols svg{height:110px}.result{font-size:30px}.ipo label{font-size:19px}.ipo span{font-size:16px}.quizitem h3{font-size:24px}.answers button,.feedback{font-size:21px}.orbit{font-size:23px}.heroart p{font-size:18px}.flowchart text{font-size:20px}body.teach .layout{max-width:1600px}.three{grid-template-columns:1fr}.three article{display:grid;grid-template-columns:1fr 1.5fr;column-gap:25px}.three article h3{grid-column:1;grid-row:1}.three article p{grid-column:1;grid-row:2}.three article pre{grid-column:2;grid-row:1 / span 3;font-size:19px;white-space:pre-wrap}.ipo input,.circlelab input{color:#092b58!important;-webkit-text-fill-color:#092b58!important;caret-color:#092b58;opacity:1;color-scheme:light;background:#fff!important;border:2px solid #829fbc;border-radius:8px;font:700 27px/1.4 "Segoe UI",Arial,sans-serif;width:100%;min-height:64px;padding:12px 16px}.ipo input::selection,.circlelab input::selection{background:#cfe5ff;color:#092b58}input:focus-visible{outline:3px solid #e4af29;outline-offset:3px}#screenStatus:not(:empty){position:fixed;top:90px;right:25px;max-width:420px;background:#fff7df;border:1px solid #e3c471;padding:15px;z-index:100;font-size:18px;border-radius:8px}.newvisual{background:#f3f8fe;border:1px solid #cbdced;border-radius:15px;padding:26px;margin:28px 0 34px}.newvisual>svg{display:block;width:100%;height:auto}.newvisual figcaption{font-size:18px;color:#4d647c;margin-top:20px;line-height:1.6}.vtitle{font:700 23px "Segoe UI",Arial,sans-serif;fill:#092b58}.vsub{font:20px "Segoe UI",Arial,sans-serif;fill:#3d5872}.visualkicker,.languagevisual span,.javajourney span,.aiworkflow span,.formularesult span{font-size:15px;color:#087f83;letter-spacing:1.3px;font-weight:700;display:block;margin-bottom:10px}.languagevisual,.javajourney,.aiworkflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.languagevisual>div,.javajourney>div,.aiworkflow>div{padding:20px;background:#fff;border:1px solid #cfdeee;border-radius:10px;min-width:0}.languagevisual strong,.javajourney strong,.aiworkflow strong{display:block;font-size:25px;color:#092b58;margin-bottom:15px}.languagevisual code,.javajourney code{display:block;overflow-wrap:anywhere;font-size:18px;margin-bottom:15px}.languagevisual p,.aiworkflow p{font-size:20px}.languagevisual figcaption{grid-column:1 / -1}.binary{font:23px Consolas,monospace;letter-spacing:2px;color:#175db0;padding:8px;background:#eef5fd}.javajourney small{font-size:19px;display:block;color:#4d647c}.javajourney small code{display:inline;font-size:inherit}.platforms{margin:20px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px;font-size:20px}.platforms span{padding:8px 20px;border:1px solid #aac6e1;border-radius:6px;background:#fff}.selectionlab,.circlelab{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.selectionlab figcaption,.circlelab figcaption{grid-column:1 / -1}.selectionlab label,.circlelab label{font-size:22px;font-weight:600;display:block}.selectionlab input{width:100%;margin:22px 0 4px;accent-color:#175db0;min-height:25px}.rangelabels{display:flex;justify-content:space-between;font-size:18px}.decisionoutput{border-left:4px solid #087f83;padding:20px;background:#e2f5ee;border-radius:0 12px 12px 0}.decisionoutput strong{display:block;font-size:27px;margin:15px 0}.decisionoutput p{font-size:20px}.classframe{padding:22px;border:3px solid #175db0;border-radius:12px;color:#175db0}.methodframe{padding:20px;border:3px solid #087f83;border-radius:10px;margin-top:18px;color:#087f83}.statementframe{padding:18px;border-left:5px solid #bb870b;background:#fff6d9;color:#18304b;margin-top:18px}.statementframe code{font-size:22px;overflow-wrap:anywhere}.statementframe p{font-size:20px}.feedbackstrip{background:#e1f2ed;border-left:5px solid #087f83;padding:18px;margin-top:20px;font-size:21px}.circlelab svg{width:100%;height:auto}.formularesult{padding:18px;background:white;border-radius:9px;margin-top:18px;border:1px solid #cbdced}.formularesult output{font-size:28px;font-weight:700;color:#092b58}#circleFeedback{font-size:19px}.heroart{display:block}
+@media(max-width:1200px){.languagevisual,.javajourney,.aiworkflow{grid-template-columns:1fr}.languagevisual figcaption{grid-column:1}.newvisual>svg{min-width:650px}.newvisual:has(>svg){overflow-x:auto}.ipo{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.heroart{padding:20px}.newvisual .vsub{font-size:21px}.symbols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){body{font-size:20px}header{height:auto;min-height:112px;flex-wrap:wrap;padding:10px 14px;gap:9px}.brand{width:100%}.brand img{width:165px;height:45px}.tools{width:100%;justify-content:space-between}.secondary{font-size:13px;padding:7px 9px}.progress{top:111px}aside{top:112px;height:calc(100vh - 112px)}html{scroll-padding-top:128px}.lesson{scroll-margin-top:128px;padding:25px 20px}main{padding:16px 12px}.lead{font-size:23px}h2,body.teach h2{font-size:36px}h3{font-size:25px}.instructor{font-size:23px}.bigidea{font-size:26px}pre{font-size:17px}.note,.source{font-size:17px}th,td{font-size:18px;padding:12px}.selectionlab,.circlelab{grid-template-columns:1fr}.selectionlab figcaption,.circlelab figcaption{grid-column:1}.three article{display:block}.three article pre{font-size:17px}.newvisual{padding:18px;margin:25px 0}.statementframe code{font-size:17px}.classframe,.methodframe{padding:15px}.heroart p{font-size:18px}.symbols{font-size:17px;grid-template-columns:repeat(2,1fr)}.button{font-size:18px}body.teach main{padding-bottom:100px}.bottomnav span{font-size:16px}}
+@media print{.newvisual{break-inside:avoid;padding:15px;margin:16px 0}.newvisual>svg{min-width:0;max-height:240px}.newvisual figcaption{font-size:11px}.languagevisual,.javajourney,.aiworkflow{grid-template-columns:repeat(3,1fr)}.languagevisual strong,.javajourney strong,.aiworkflow strong{font-size:16px}.newvisual p,.newvisual small{font-size:12px}.newvisual span,.languagevisual code,.javajourney code{font-size:10px}body{font-size:13px}h2,body.teach h2{font-size:27px}h3{font-size:18px}.lead{font-size:17px}table,th,td{font-size:12px}pre,.three article pre{font-size:11px}.note{font-size:11px}.circlelab{grid-template-columns:1fr 1fr}.formularesult output{font-size:18px}.ipo input,.circlelab input{font-size:18px;min-height:40px}#screenStatus{display:none}}
+.facultyname{font-size:25px;line-height:1.55;color:var(--navy);margin:0 0 25px}.facultyname strong{font-weight:700;display:inline-block;margin-top:8px}@media(max-width:760px){.facultyname{font-size:22px}}@media print{.facultyname{font-size:17px}}.coursehome{display:inline-block;color:#087f83;font-size:20px;font-weight:650;text-decoration:none;margin:0 0 22px;padding:8px 0}body.teach .coursehome{font-size:18px;margin-bottom:8px}@media print{.coursehome{display:none}}
+input[type=number],select{color:#092b58;background:#fff;border:2px solid #829fbc;border-radius:8px;font:700 25px/1.4 Arial;padding:12px;width:100%;max-width:340px;display:block;margin:12px 0}input[type=checkbox]{width:23px;height:23px;accent-color:#087f83;vertical-align:middle;margin-right:8px}label{font-size:22px;display:block}.controls{display:flex;flex-wrap:wrap;gap:25px}.trace{display:grid;gap:10px;margin:20px 0}.trace div{padding:12px 16px;border-left:4px solid #9fb3c9;background:#e9f0f7;font-size:21px}.trace div.taken{border-color:#087f83;background:#e2f4ee}.trace div.skipped{opacity:.65}.prompt{border:1px solid #cbdced;background:#f0f6fd;border-radius:12px;padding:25px}.download{margin-bottom:15px}pre{tab-size:4}.heroart .cards{font-size:20px}body.teach .lesson{height:auto} @media print{details{break-inside:auto}.download{display:none}.trace{display:block}}@media(max-width:760px){header{height:125px;display:grid;grid-template-columns:1fr;gap:4px;padding:8px 15px}.brand img{height:45px}.tools{display:flex;justify-content:flex-start;gap:5px}.tools .secondary{font-size:12px;padding:7px 8px}.progress{top:124px}aside{top:125px;height:calc(100vh - 125px)}.lesson{scroll-margin-top:140px}html{scroll-padding-top:140px}.controls{display:block}.controls label{margin:10px 0}.trace div{font-size:18px}label{font-size:20px}}
+@media print{body{font-size:13px}.lead{font-size:17px}h2,body.teach h2{font-size:27px}h3{font-size:18px}pre{font-size:11px}th,td{font-size:12px}.eyebrow,.note,.source{font-size:11px}.newvisual{padding:12px}.result{font-size:17px}.trace div{font-size:13px}.facultyname,.instructor{font-size:17px}input[type=number],select{font-size:15px}.cards{display:block}.cards article{margin-bottom:12px}}
+
+textarea{display:block;width:100%;border:2px solid #829fbc;border-radius:8px;background:#fff;color:#092b58;font:19px/1.6 Consolas,monospace;padding:15px;resize:vertical;margin:12px 0}input[type=number]{color:#092b58;background:white}.complete{padding:15px;background:#eaf7f5;border-radius:8px;margin-top:25px;font-size:19px}.feedback{min-height:40px}.typefeedback{font-size:17px;display:block;margin-top:10px}.flow svg{display:block;max-width:650px;margin:auto}.lesson>label{margin-top:25px}.tools a{color:#092b58;text-decoration:none}.resourcebar{display:flex;gap:12px;flex-wrap:wrap}.resourcebar .secondary{display:inline-block;text-decoration:none}.storage-note{font-size:17px;color:#51657b}#saveStatus:not(:empty){padding:12px;color:#8c431c}.counter{font-size:25px;font-weight:700}.note-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.note-grid{grid-template-columns:1fr}.tools a{font-size:12px}.tools{flex-wrap:wrap}header{height:140px}aside{top:140px;height:calc(100vh - 140px)}.progress{top:139px}.lesson{scroll-margin-top:150px}th,td{font-size:16px}select{font-size:17px;max-width:200px}}@media print{textarea,.complete,.storage-note,.resourcebar,button{display:none}.flow{break-inside:avoid}header{display:none!important}}
+input[type=text]{color:#092b58;background:#fff;border:2px solid #829fbc;border-radius:8px;font:700 25px/1.4 Arial;padding:12px;width:100%;max-width:340px;display:block;margin:12px 0}.controls input[type=number]{max-width:200px}.controls select{max-width:200px}#q3Explorer pre{min-height:60px}#q3Explorer h3{margin-top:0}.numbertiles div.picked{background:#e2f4ee;border-color:#087f83}.dice div{font-size:44px;line-height:1.1;text-align:center}.dice div:last-child{font-size:30px}#commissionRows tr.band td{background:#e2f4ee}#circlePlot{max-width:420px;margin:auto}.split .newvisual>svg{min-width:0}@media(max-width:760px){input[type=text]{font-size:19px}.dice div{font-size:34px}}@media print{input[type=text]{font-size:15px}}
+
+.trace div{overflow-wrap:anywhere}.source-note{font-size:18px;color:#51657b}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0}.tiles span{min-width:52px;text-align:center;border:2px solid #b7cce0;border-radius:7px;background:#fff;padding:5px 5px 3px;font:700 20px/1.3 Consolas,"Courier New",monospace;color:#092b58}.tiles span small{display:block;font:600 13px/1.3 "Segoe UI",Arial,sans-serif;color:#51657b;white-space:nowrap}.tiles span.hit{background:#e2f4ee;border-color:#087f83}.tiles span.min,.tiles span.cmp{background:#fff1d0;border-color:#bb870b}.tiles span.rej{background:#fde6e1;border-color:#b5432a;text-decoration:line-through}.tiles span.miss{opacity:.45}.tiles span.out{opacity:.38}table.numeric td{text-align:right;font-family:Consolas,monospace}table.numeric td:first-child{text-align:left}table.numeric td.total{font-weight:700;color:#092b58}p code,li code,td code,.callout code{overflow-wrap:anywhere}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:17px;color:var(--muted);margin-top:10px}.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;border:2px solid;vertical-align:-2px;margin-right:6px}.say{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid #087f83;background:#e2f4ee;font-size:19px;line-height:1.5;color:#123}.say:empty{display:none}
+/* Week 8 · Lab 6 methods visuals */
+.dots{margin:14px 0 6px;color:#087f83;font:18px/1.15 Consolas,"Courier New",monospace;letter-spacing:3px}.emptyrow{font-size:16px;color:#51657b}
+.tiles span.over{background:#fde6e1;border-color:#b5432a}
+pre.console{background:#102943;color:#e4f2ff;font:18px/1.5 Consolas,"Courier New",monospace;border-radius:8px;padding:12px 16px;min-height:48px;white-space:pre;overflow:auto;margin:14px 0}
+table.mini{font-size:17px}table.mini th,table.mini td{padding:8px 12px}table.mini td{font-family:Consolas,"Courier New",monospace}tr.hitrow td{background:#e2f4ee}
+.newvisual .controls{margin:10px 0;align-items:flex-end}.newvisual h3{margin-top:22px}
+@media(max-width:760px){.dots{font-size:14px;letter-spacing:2px}pre.console{font-size:15px}table.mini{font-size:14px}table.mini th,table.mini td{padding:6px 8px}}
+@media print{pre.console{font-size:11px;background:#f0f4f9;color:#162c43;white-space:pre-wrap}.dots{font-size:10px}table.mini{font-size:11px}.tiles span.over{background:#fde6e1}}
+/* Week 11 · object views */
+.stepgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}.stepgrid>div{min-width:0}
+pre.codelines{padding:14px 0;font-size:14px;line-height:1.55;white-space:pre}pre.codelines .line{display:block;padding:1px 16px;border-left:4px solid transparent}pre.codelines .line.now{background:#2d4a6b;border-left-color:#efbd44;color:#fff}
+.vars{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.vars span{background:#fff;border:1px solid #b7cce0;border-radius:7px;padding:5px 10px;font:700 17px Consolas,monospace;color:#092b58}.vars small{display:block;font:600 12px "Segoe UI",Arial,sans-serif;color:#51657b}.vars span.chg{background:#e2f4ee;border-color:#087f83}
+.frames{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}.frame{border:2px solid #b7cce0;border-radius:10px;background:#fff;padding:8px 12px}.frame>b{font:700 17px Consolas,monospace;color:#175db0}.frame.top{border-color:#087f83;box-shadow:0 0 0 3px #e2f4ee}.frame .vars{margin-top:6px}.frame .fnote{display:block;font-size:14px;color:#51657b;margin-top:4px}
+.heap{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}.hobj{border:2px dashed #175db0;border-radius:10px;background:#fff;padding:8px 12px}.hobj>b{display:block;font:700 15px Consolas,monospace;color:#175db0}.hobj.gone{opacity:.5;border-color:#9fb3c9}.hobj.shared{border-style:solid;border-color:#087f83;background:#e2f4ee}.hobj .vars{margin-top:6px}.hobj button{margin-top:8px;font:700 14px Consolas,monospace}.emptyrow{font-size:16px;color:#51657b}
+.tiles span.sq{background:#e5eef9;border-color:#175db0}.choicebar button{text-align:left}.trace div{overflow-wrap:anywhere}#q3Plot{max-width:360px;display:block;margin:auto;background:#fff;border:1px solid #cfdeee;border-radius:10px}
+@media(max-width:900px){.stepgrid{grid-template-columns:1fr}}@media(max-width:760px){pre.codelines{font-size:12px}.vars span{font-size:15px}}@media print{pre.codelines{font-size:10px}.vars span{font-size:11px}.hobj button{display:none}}
+
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:12px 0}
+.tree>div{border:2px solid #175db0;border-radius:12px;background:#fff;padding:12px 14px}
+.tree b{display:block;font:700 17px Consolas,monospace;color:#175db0}
+.tree .kids{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding-top:8px;border-top:2px dashed #b7cce0}
+.tree .kids span{font:700 14px Consolas,monospace;background:#e2f4ee;border:1px solid #087f83;border-radius:7px;padding:4px 8px;color:#063}
+.tree small{display:block;color:#51657b;font-size:13px;margin-top:6px}
+.shapes svg{max-width:100%;height:auto;background:#f6f9fc;border-radius:10px}
+.inputbox{width:100%;font:15px/1.45 Consolas,monospace;padding:10px;border:1px solid #b7cce0;border-radius:8px}
+pre.console.long{max-height:420px;overflow:auto}
+</style></head>
+<body>
+<header><div class="brand"><a href="../../" aria-label="Course home"><img src="https://portal.um.edu.my/frontpage-umportal/assets/images/img-logo-UM-new.webp" alt="Universiti Malaya"></a><small>WIX1002 · WEEK 12<br>Lab 09 · JDK 27</small></div>
+<div class="tools"><button class="secondary" id="menuButton">Contents</button><button class="secondary" id="teachButton" aria-pressed="false">Teach mode</button><button class="secondary" id="fullscreenButton">Fullscreen</button><button class="secondary" id="printButton">Print / PDF</button></div></header>
+<div id="screenStatus" role="status"></div><div class="progress"></div>
+<div class="layout"><aside><h3>Week 12 · Lab 9</h3><nav>
+<a href="#s1"><span>00</span>Overview and downloads</a>
+<a href="#q1"><span>01</span>Shape, Rectangle, Square, Circle</a>
+<a href="#q2"><span>02</span>PersonProfile and Student</a>
+<a href="#q3"><span>03</span>Lecturer and credit hours</a>
+<a href="#q4"><span>04</span>Two dice games</a>
+<a href="#finish"><span>05</span>Run, test, and explain</a>
+</nav></aside>
+<main>
+<section class="lesson" id="s1">
+<div class="eyebrow">WEEK 12 · LAB 09</div>
+<h2>Inheritance</h2>
+<p class="lead">Four families of classes. In each, a base class holds what every member shares, and each derived class adds its own variables and methods with <code>extends</code>: shapes, a student and a lecturer that read their courses from text files, and two dice games that change how one turn works.</p>
+<p class="facultyname">Faculty Of Computer Science and Information Technology<br><strong>Universiti Malaya</strong></p>
+<p class="instructor">Ts. Dr. Mohamad Hazim Md Hanif</p>
+<div class="resourcebar"><a class="button" href="#q1">Start Question 1</a><a class="secondary" download="L-1002-09.pdf" href="L-1002-09.pdf">Download original Lab 9 PDF</a><a class="secondary" download="Lab09.zip" href="Lab09.zip">Download the Lab 9 data files (Lab09.zip)</a><a class="secondary" href="../../lectures/week11/">Review Week 11 lecture</a><a class="secondary" href="../../tutorials/week12/">Tutorial 9</a></div>
+<div class="callout">Week 12 uses Lab 9. Lab 9 practises the Week 11 lecture, Inheritance. Write each class in its own file (for example <code>Shape.java</code> and <code>Rectangle.java</code>) and each tester in another, all in the same folder. Put <code>course.txt</code> and <code>lecturer.txt</code> in the folder your program runs from (in NetBeans, the project folder).</div>
+<figure class="newvisual"><div class="vtitle">The four families in this lab</div>
+<div class="tree">
+<div><b>Shape</b><small>name, perimeter, area · accessors and mutators · display()</small><div class="kids"><span>Rectangle</span><span>Square</span><span>Circle</span></div><small>Question 1: each adds its own sides, input() and compute()</small></div>
+<div><b>PersonProfile</b><small>name, gender, date of birth · constructor · display()</small><div class="kids"><span>Student</span><span>Lecturer</span></div><small>Questions 2 and 3: each reads its own text file and overrides display()</small></div>
+<div><b>DiceGame</b><small>two players, scores · roll(), takeTurn(), hasWon(), play()</small><div class="kids"><span>TwoDiceGame</span><span>OneDiceGame</span></div><small>Question 4: each overrides takeTurn(); OneDiceGame also overrides hasWon()</small></div>
+</div><figcaption>A derived class inherits the public methods of its base class and can override them. Private variables are inherited too, but the derived class reaches them only through the base class's methods.</figcaption></figure>
+<div class="tablewrap"><table class="mini"><thead><tr><th>File in Lab09.zip</th><th>Size</th><th>Used by</th></tr></thead><tbody><tr><td>course.txt</td><td>241 bytes</td><td>Question 2 (5 courses, 5 lines each: code, name, session, semester, mark)</td></tr><tr><td>lecturer.txt</td><td>214 bytes</td><td>Question 3 (4 courses, 6 lines each: code, name, session, semester, credit hour, students)</td></tr></tbody></table></div>
+<p class="counter" id="completionCount" aria-live="polite">0 / 4 tasks completed</p>
+<p class="storage-note">Notes and completion ticks are saved in this browser when storage is available. They are not submitted or graded. Export your notes before changing devices.</p>
+<div class="resourcebar"><button class="secondary" id="exportNotes">Export my lab notes</button><button class="secondary" id="resetProgress">Clear my notes and progress</button><a class="secondary" id="downloadAll" download="Lab9-JDK27-Models.zip" href="Lab9-JDK27-Models.zip">Download all Java models (ZIP)</a></div>
+<p id="saveStatus" role="status"></p>
+</section>
+
+<section class="lesson" id="q1">
+<div class="eyebrow">LAB 09 · QUESTION 01</div>
+<h2>Shape, Rectangle, Square, Circle</h2>
+<p class="lead">Define a class Shape. The class has a name, perimeter and area, with accessor and mutator methods for the perimeter and area, and a display method that shows the name of the shape, the perimeter and the area to two decimal places. Derive a class Rectangle from Shape, with two side lengths, a method to input them, and a method to compute the perimeter and area. Derive a class Square from Shape, with one side length, an input method and a compute method. Derive a class Circle from Shape, with a diameter, an input method and a compute method. Create a Tester class to test the program.</p>
+<div class="newvisual shapes">
+<div class="controls">
+<div><label for="q1L">Rectangle length</label><input type="number" id="q1L" value="5" step="0.1" min="0"></div>
+<div><label for="q1W">Rectangle width</label><input type="number" id="q1W" value="3" step="0.1" min="0"></div>
+<div><label for="q1S">Square side length</label><input type="number" id="q1S" value="4" step="0.1" min="0"></div>
+<div><label for="q1D">Circle diameter</label><input type="number" id="q1D" value="10" step="0.1" min="0"></div>
+</div>
+<svg id="q1Svg" viewBox="0 0 720 220" role="img" aria-label="The three shapes drawn to scale"></svg>
+<div class="tablewrap"><table class="mini"><thead><tr><th>Object</th><th>compute() sets</th><th>perimeter</th><th>area</th></tr></thead><tbody id="q1Rows"></tbody></table></div>
+<pre class="console" id="q1Out"></pre>
+</div>
+<div class="quizitem"><h3>After <code>Square s = new Square(); Shape x = s;</code>, which call does not compile?</h3><div class="answers" id="q1Quiz"></div><p class="feedback" aria-live="polite"></p></div>
+<details><summary>Model design</summary><div><p>Shape keeps its three variables private. A derived class cannot write <code>area = …</code>; it calls the inherited mutators <code>setPerimeter</code> and <code>setArea</code>, and every shape uses the one <code>display</code> method written in Shape. Each derived class calls <code>super("Rectangle")</code> (or "Square", "Circle") so the name is set by Shape's constructor. Square is derived from Shape, as the worksheet says, not from Rectangle. A circle's perimeter is its circumference, π × diameter.</p><p>The input methods take the tester's <code>Scanner</code> as a parameter: one Scanner on <code>System.in</code> for the whole program is safer than a new Scanner in every object.</p></div></details>
+<details><summary>Reveal complete JDK 27 classes</summary><div>
+<pre><code>// 1. The base class: every shape has a name, a perimeter and an area.
+public class Shape {
+    private String name;
+    private double perimeter;
+    private double area;
+
+    public Shape(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public double getPerimeter() {
+        return perimeter;
+    }
+
+    public void setPerimeter(double perimeter) {
+        this.perimeter = perimeter;
+    }
+
+    public double getArea() {
+        return area;
+    }
+
+    public void setArea(double area) {
+        this.area = area;
+    }
+
+    public void display() {
+        System.out.printf("%s: perimeter %.2f, area %.2f%n", name, perimeter, area);
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="Shape.java">Download Shape.java</button>
+<pre><code>import java.util.Scanner;
+
+// A Rectangle is a Shape with two side lengths.
+public class Rectangle extends Shape {
+    private double length;
+    private double width;
+
+    public Rectangle() {
+        super("Rectangle");
+    }
+
+    public void input(Scanner keyboard) {
+        System.out.print("Rectangle length: ");
+        length = keyboard.nextDouble();
+        System.out.print("Rectangle width: ");
+        width = keyboard.nextDouble();
+    }
+
+    public void compute() {
+        setPerimeter(2 * (length + width));
+        setArea(length * width);
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="Rectangle.java">Download Rectangle.java</button>
+<pre><code>import java.util.Scanner;
+
+// A Square is a Shape with one side length (derived from Shape, as the worksheet asks).
+public class Square extends Shape {
+    private double side;
+
+    public Square() {
+        super("Square");
+    }
+
+    public void input(Scanner keyboard) {
+        System.out.print("Square side length: ");
+        side = keyboard.nextDouble();
+    }
+
+    public void compute() {
+        setPerimeter(4 * side);
+        setArea(side * side);
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="Square.java">Download Square.java</button>
+<pre><code>import java.util.Scanner;
+
+// A Circle is a Shape with a diameter.
+public class Circle extends Shape {
+    private double diameter;
+
+    public Circle() {
+        super("Circle");
+    }
+
+    public void input(Scanner keyboard) {
+        System.out.print("Circle diameter: ");
+        diameter = keyboard.nextDouble();
+    }
+
+    public void compute() {
+        double radius = diameter / 2;
+        setPerimeter(Math.PI * diameter);          // the circumference
+        setArea(Math.PI * radius * radius);
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="Circle.java">Download Circle.java</button>
+<pre><code>import java.util.Scanner;
+
+public class ShapeTester {
+    public static void main(String[] args) {
+        Scanner keyboard = new Scanner(System.in);   // one Scanner shared by all inputs
+
+        Rectangle r = new Rectangle();
+        r.input(keyboard);
+        r.compute();
+
+        Square s = new Square();
+        s.input(keyboard);
+        s.compute();
+
+        Circle c = new Circle();
+        c.input(keyboard);
+        c.compute();
+
+        System.out.println();
+        r.display();     // display() is inherited from Shape
+        s.display();
+        c.display();
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="ShapeTester.java">Download ShapeTester.java</button>
+<h3>A run of ShapeTester (input 5, 3, 4, 10)</h3>
+<pre class="console">Rectangle length: 5
+Rectangle width: 3
+Square side length: 4
+Circle diameter: 10
+Rectangle: perimeter 16.00, area 15.00
+Square: perimeter 16.00, area 16.00
+Circle: perimeter 31.42, area 78.54</pre>
+</div></details>
+<label for="notes1">Your code, predicted results, and test notes</label>
+<textarea id="notes1" data-save="notes1" rows="5" placeholder="Write your plan, code attempt, or evidence from running the Java program."></textarea>
+<label class="complete"><input type="checkbox" class="done" data-save="done1"> I ran my program, checked its result, and can explain it</label>
+</section>
+
+<section class="lesson" id="q2">
+<div class="eyebrow">LAB 09 · QUESTION 02</div>
+<h2>PersonProfile and Student</h2>
+<p class="lead">Define a class PersonProfile with a name, gender and date of birth, a constructor and a display method. Derive a Student class from PersonProfile. A Student has a list of course names and course codes, the semester, session and mark, and a file name. Its constructor takes the student profile and the input file name; all the course information is read from the text file course.txt. Create a getGrade method for the mark, using the table below. A Student object displays the student profile, the course details and the grade for each course. Create a Tester class to test the program.</p>
+<div class="tablewrap"><table class="mini"><thead><tr><th>Mark</th><th>Grade</th><th>Mark</th><th>Grade</th></tr></thead><tbody><tr><td>&gt;= 85</td><td>A</td><td>&gt;= 55</td><td>C+</td></tr><tr><td>&gt;= 75</td><td>A-</td><td>&gt;= 50</td><td>C</td></tr><tr><td>&gt;= 70</td><td>B+</td><td>&gt;= 45</td><td>D</td></tr><tr><td>&gt;= 65</td><td>B</td><td>&gt;= 35</td><td>E</td></tr><tr><td>&gt;= 60</td><td>B-</td><td>&lt; 35</td><td>F</td></tr></tbody></table></div>
+<div class="newvisual">
+<div class="controls"><div><label for="q2Mark">mark</label><input type="number" id="q2Mark" value="74" step="1" min="0" max="100"></div></div>
+<div id="q2Trace" class="trace" aria-live="polite"></div>
+<output id="q2Say" class="say" aria-live="polite"></output>
+</div>
+<div class="newvisual">
+<label for="q2File">course.txt (from Lab09.zip; edit it to test the program)</label>
+<textarea id="q2File" class="inputbox" spellcheck="false" maxlength="1500" rows="9" style="min-height:190px">WMES1105
+Principle of Information Systems
+2009
+1
+74
+WXES1109
+Systems and Computers Organization
+2009
+1
+60
+WXES1112
+Computing Mathematics 1
+2009
+2
+82
+WXES1114
+Programming I
+2009
+2
+52
+GXEX1411
+Ethnic Relations
+2009
+2
+43</textarea>
+<div class="resourcebar"><button class="secondary" type="button" id="q2Restore">Restore the original course.txt</button></div>
+<pre class="console" id="q2Out"></pre>
+</div>
+<details><summary>Model design</summary><div><p>Student's constructor first calls <code>super(name, gender, dateOfBirth)</code>, so PersonProfile stores the profile, then reads the file. The file has 5 lines per course, so the model counts the lines in a first pass, makes arrays of <code>lines / 5</code> courses, and reads them in a second pass with <code>Scanner.nextLine</code> (a course name contains spaces). Student overrides <code>display</code>: it calls <code>super.display()</code> for the profile, then prints a table. <code>getGrade</code> is static: the grade depends only on the mark. In course.txt the session is the year, 2009, as given.</p></div></details>
+<details><summary>Reveal complete JDK 27 classes</summary><div>
+<pre><code>// 2. The base class for Student (Question 2) and Lecturer (Question 3).
+public class PersonProfile {
+    private String name;
+    private String gender;
+    private String dateOfBirth;
+
+    public PersonProfile(String name, String gender, String dateOfBirth) {
+        this.name = name;
+        this.gender = gender;
+        this.dateOfBirth = dateOfBirth;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void display() {
+        System.out.println("Name: " + name);
+        System.out.println("Gender: " + gender);
+        System.out.println("Date of birth: " + dateOfBirth);
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="PersonProfile.java">Download PersonProfile.java</button>
+<pre><code>import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
+// A Student is a PersonProfile with a list of courses read from a text file.
+// Each course in the file takes 5 lines: code, name, session, semester, mark.
+public class Student extends PersonProfile {
+    private String fileName;
+    private String[] courseCode;
+    private String[] courseName;
+    private String[] session;
+    private int[] semester;
+    private int[] mark;
+    private int count;            // the number of courses read
+
+    public Student(String name, String gender, String dateOfBirth, String fileName) {
+        super(name, gender, dateOfBirth);
+        this.fileName = fileName;
+        readCourses();
+    }
+
+    private void readCourses() {
+        try {
+            // First pass: count the lines, so the arrays have the right size.
+            Scanner inputStream = new Scanner(new FileInputStream(fileName));
+            int lines = 0;
+            while (inputStream.hasNextLine()) {
+                inputStream.nextLine();
+                lines++;
+            }
+            inputStream.close();
+
+            count = lines / 5;
+            courseCode = new String[count];
+            courseName = new String[count];
+            session = new String[count];
+            semester = new int[count];
+            mark = new int[count];
+
+            // Second pass: read each course.
+            inputStream = new Scanner(new FileInputStream(fileName));
+            for (int i = 0; i &lt; count; i++) {
+                courseCode[i] = inputStream.nextLine().trim();
+                courseName[i] = inputStream.nextLine().trim();
+                session[i] = inputStream.nextLine().trim();
+                semester[i] = Integer.parseInt(inputStream.nextLine().trim());
+                mark[i] = Integer.parseInt(inputStream.nextLine().trim());
+            }
+            inputStream.close();
+        } catch (FileNotFoundException e) {
+            System.out.println(fileName + " was not found");
+            count = 0;
+        }
+    }
+
+    public static String getGrade(int mark) {
+        if (mark &gt;= 85) {
+            return "A";
+        } else if (mark &gt;= 75) {
+            return "A-";
+        } else if (mark &gt;= 70) {
+            return "B+";
+        } else if (mark &gt;= 65) {
+            return "B";
+        } else if (mark &gt;= 60) {
+            return "B-";
+        } else if (mark &gt;= 55) {
+            return "C+";
+        } else if (mark &gt;= 50) {
+            return "C";
+        } else if (mark &gt;= 45) {
+            return "D";
+        } else if (mark &gt;= 35) {
+            return "E";
+        } else {
+            return "F";
+        }
+    }
+
+    @Override
+    public void display() {
+        super.display();          // the profile part, from PersonProfile
+        System.out.printf("%-9s %-35s %-7s %-4s %-5s %s%n",
+                "Code", "Course", "Session", "Sem", "Mark", "Grade");
+        for (int i = 0; i &lt; count; i++) {
+            System.out.printf("%-9s %-35s %-7s %-4d %-5d %s%n",
+                    courseCode[i], courseName[i], session[i], semester[i], mark[i], getGrade(mark[i]));
+        }
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="Student.java">Download Student.java</button>
+<pre><code>public class StudentTester {
+    public static void main(String[] args) {
+        Student s = new Student("Nur Aina binti Ahmad", "Female", "12/03/1990", "course.txt");
+        s.display();
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="StudentTester.java">Download StudentTester.java</button>
+<h3>Output of StudentTester</h3>
+<pre class="console">Name: Nur Aina binti Ahmad
+Gender: Female
+Date of birth: 12/03/1990
+Code      Course                              Session Sem  Mark  Grade
+WMES1105  Principle of Information Systems    2009    1    74    B+
+WXES1109  Systems and Computers Organization  2009    1    60    B-
+WXES1112  Computing Mathematics 1             2009    2    82    A-
+WXES1114  Programming I                       2009    2    52    C
+GXEX1411  Ethnic Relations                    2009    2    43    E</pre>
+<p>Check the boundaries: 74 is B+ (at least 70 but below 75), 60 is exactly B-, and 43 is E: it is below 45 but at least 35. If course.txt is not in the folder the program runs from, the model prints <code>course.txt was not found</code> and an empty table.</p>
+</div></details>
+<label for="notes2">Your code, predicted results, and test notes</label>
+<textarea id="notes2" data-save="notes2" rows="5" placeholder="Write your plan, code attempt, or evidence from running the Java program."></textarea>
+<label class="complete"><input type="checkbox" class="done" data-save="done2"> I ran my program, checked its result, and can explain it</label>
+</section>
+
+<section class="lesson" id="q3">
+<div class="eyebrow">LAB 09 · QUESTION 03</div>
+<h2>Lecturer and credit hours</h2>
+<p class="lead">Derive a class Lecturer from PersonProfile. A Lecturer has a list of course names and course codes, the semester, session, credit hour and number of students registered, all read from the text file lecturer.txt. Write a method to compute the credit hour: with 150 students or more, multiply the credit hour by 3; with 100 to 149, by 2; with 50 to 99, by 1.5; otherwise by 1. A Lecturer object displays the lecturer profile and each course with its updated credit hour. Create a Tester class to test the program.</p>
+<div class="newvisual">
+<div class="controls"><div><label for="q3C">credit hour</label><input type="number" id="q3C" value="4" step="1" min="0"></div><div><label for="q3N">students registered</label><input type="number" id="q3N" value="162" step="1" min="0"></div></div>
+<div id="q3Trace" class="trace" aria-live="polite"></div>
+<output id="q3Say" class="say" aria-live="polite"></output>
+</div>
+<div class="newvisual">
+<label for="q3File">lecturer.txt (from Lab09.zip; edit it to test the program)</label>
+<textarea id="q3File" class="inputbox" spellcheck="false" maxlength="1500" rows="9" style="min-height:190px">WMES1105
+Principle of Information Systems
+2009
+1
+3
+45
+WXES1109
+Systems and Computers Organization
+2009
+1
+4
+162
+WXES1112
+Computing Mathematics 1
+2009
+2
+4
+122
+WXES1114
+Programming I
+2009
+2
+5
+98</textarea>
+<div class="resourcebar"><button class="secondary" type="button" id="q3Restore">Restore the original lecturer.txt</button></div>
+<pre class="console" id="q3Out"></pre>
+</div>
+<details><summary>Model design</summary><div><p>Lecturer extends the same PersonProfile as Student: the profile code is written once and reused. The file has 6 lines per course. <code>computeCreditHour</code> returns a <code>double</code>, because ×1.5 can give a half (5 × 1.5 = 7.5). The bands are tested from the largest down, so each <code>else if</code> only needs the lower limit. Lecturer also overrides <code>display</code> and prints the total of the updated credit hours.</p></div></details>
+<details><summary>Reveal complete JDK 27 classes</summary><div>
+<pre><code>import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
+// 3. A Lecturer is a PersonProfile with a list of courses read from a text file.
+// Each course in the file takes 6 lines: code, name, session, semester,
+// credit hour, number of students registered.
+public class Lecturer extends PersonProfile {
+    private String fileName;
+    private String[] courseCode;
+    private String[] courseName;
+    private String[] session;
+    private int[] semester;
+    private int[] creditHour;
+    private int[] students;
+    private int count;            // the number of courses read
+
+    public Lecturer(String name, String gender, String dateOfBirth, String fileName) {
+        super(name, gender, dateOfBirth);
+        this.fileName = fileName;
+        readCourses();
+    }
+
+    private void readCourses() {
+        try {
+            Scanner inputStream = new Scanner(new FileInputStream(fileName));
+            int lines = 0;
+            while (inputStream.hasNextLine()) {
+                inputStream.nextLine();
+                lines++;
+            }
+            inputStream.close();
+
+            count = lines / 6;
+            courseCode = new String[count];
+            courseName = new String[count];
+            session = new String[count];
+            semester = new int[count];
+            creditHour = new int[count];
+            students = new int[count];
+
+            inputStream = new Scanner(new FileInputStream(fileName));
+            for (int i = 0; i &lt; count; i++) {
+                courseCode[i] = inputStream.nextLine().trim();
+                courseName[i] = inputStream.nextLine().trim();
+                session[i] = inputStream.nextLine().trim();
+                semester[i] = Integer.parseInt(inputStream.nextLine().trim());
+                creditHour[i] = Integer.parseInt(inputStream.nextLine().trim());
+                students[i] = Integer.parseInt(inputStream.nextLine().trim());
+            }
+            inputStream.close();
+        } catch (FileNotFoundException e) {
+            System.out.println(fileName + " was not found");
+            count = 0;
+        }
+    }
+
+    // The credit hour, weighted by the number of students registered.
+    public static double computeCreditHour(int creditHour, int students) {
+        if (students &gt;= 150) {
+            return creditHour * 3;
+        } else if (students &gt;= 100) {
+            return creditHour * 2;
+        } else if (students &gt;= 50) {
+            return creditHour * 1.5;
+        } else {
+            return creditHour * 1;
+        }
+    }
+
+    @Override
+    public void display() {
+        super.display();
+        System.out.printf("%-9s %-35s %-7s %-4s %-7s %-8s %s%n",
+                "Code", "Course", "Session", "Sem", "Credit", "Students", "Updated");
+        double total = 0;
+        for (int i = 0; i &lt; count; i++) {
+            double updated = computeCreditHour(creditHour[i], students[i]);
+            total += updated;
+            System.out.printf("%-9s %-35s %-7s %-4d %-7d %-8d %.1f%n",
+                    courseCode[i], courseName[i], session[i], semester[i],
+                    creditHour[i], students[i], updated);
+        }
+        System.out.printf("Total updated credit hours: %.1f%n", total);
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="Lecturer.java">Download Lecturer.java</button>
+<pre><code>public class LecturerTester {
+    public static void main(String[] args) {
+        Lecturer l = new Lecturer("Ahmad bin Ismail", "Male", "25/07/1975", "lecturer.txt");
+        l.display();
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="LecturerTester.java">Download LecturerTester.java</button>
+<h3>Output of LecturerTester</h3>
+<pre class="console">Name: Ahmad bin Ismail
+Gender: Male
+Date of birth: 25/07/1975
+Code      Course                              Session Sem  Credit  Students Updated
+WMES1105  Principle of Information Systems    2009    1    3       45       3.0
+WXES1109  Systems and Computers Organization  2009    1    4       162      12.0
+WXES1112  Computing Mathematics 1             2009    2    4       122      8.0
+WXES1114  Programming I                       2009    2    5       98       7.5
+Total updated credit hours: 30.5</pre>
+<p>By hand: 45 students is below 50, so 3 × 1 = 3.0; 162 ≥ 150, so 4 × 3 = 12.0; 122 is from 100 to 149, so 4 × 2 = 8.0; 98 is from 50 to 99, so 5 × 1.5 = 7.5. The total is 30.5.</p>
+</div></details>
+<label for="notes3">Your code, predicted results, and test notes</label>
+<textarea id="notes3" data-save="notes3" rows="5" placeholder="Write your plan, code attempt, or evidence from running the Java program."></textarea>
+<label class="complete"><input type="checkbox" class="done" data-save="done3"> I ran my program, checked its result, and can explain it</label>
+</section>
+
+<section class="lesson" id="q4">
+<div class="eyebrow">LAB 09 · QUESTION 04</div>
+<h2>Two dice games</h2>
+<p class="lead">Create a dice game. The first game lets the player roll two dice each time; if both dice are equal, the player can roll again. The player scores each time they roll, and the player that reaches 100 points or more wins. The second game lets the player roll one dice each time; when the dice is 6, the player can roll one more time, but if the player rolls 6 again on the second attempt, the player gets no score. The player that reaches 100 points wins; if the player scores more than 100, the last score is not counted and the player rolls again in the next turn. Create a Tester class to test the program.</p>
+<div class="newvisual">
+<div class="controls">
+<div><label for="q4Game">game</label><select id="q4Game"><option value="1">Game 1: two dice (TwoDiceGame)</option><option value="2">Game 2: one dice (OneDiceGame)</option></select></div>
+<div style="flex:1 1 140px"><label for="q4P1">player 1</label><input type="text" id="q4P1" value="Aina" maxlength="12" autocomplete="off"></div>
+<div style="flex:1 1 140px"><label for="q4P2">player 2</label><input type="text" id="q4P2" value="Ben" maxlength="12" autocomplete="off"></div>
+</div>
+<div class="resourcebar"><button class="secondary" type="button" id="q4Turn">Play one turn</button><button class="button" type="button" id="q4Play">Play to the end</button><button class="secondary" type="button" id="q4New">New game</button></div>
+<div id="q4Bars"></div>
+<pre class="console long" id="q4Out"></pre>
+<output id="q4Say" class="say" aria-live="polite"></output>
+<p class="note">A browser demonstration: it follows the same rules as the Java models, but its dice are JavaScript random numbers, not Java's <code>Random</code>.</p>
+</div>
+<details><summary>Model design</summary><div><p>The worksheet does not say how many players there are; “the player that reaches 100 wins” suggests a race, so the models use two players who take turns. The common parts (players, scores, rolling a dice, taking turns until someone wins) are in the base class <code>DiceGame</code>. Each game overrides only what differs: <code>takeTurn</code>, and in Game 2 also <code>hasWon</code>. The tester stores both games in <code>DiceGame</code> variables and calls <code>play()</code>; Java runs each object's own <code>takeTurn</code>.</p><ul><li>Game 1: a double earns another roll in the same turn; the turn ends once the player has 100 or more.</li><li>Game 2: a 6 earns one more roll and scores 6 plus that roll; a second 6 scores 0 for the turn. A turn that would pass 100 is not counted, so a player wins with exactly 100. The worksheet's “reaches 100” is read as exactly 100 here, because any score above 100 is not counted.</li><li>The tester accepts an optional seed: <code>java DiceGameTester 128</code> repeats the same games every time, which makes testing possible.</li></ul><p><code>scores</code> and <code>players</code> are <code>protected</code>, so the derived classes can update them; the <code>Random</code> stays private and is used through <code>roll()</code>.</p></div></details>
+<details><summary>Reveal complete JDK 27 classes</summary><div>
+<pre><code>import java.util.Random;
+
+// 4. The base class for both dice games: two players take turns until one wins.
+// Each subclass overrides takeTurn (and Game 2 also overrides hasWon).
+public class DiceGame {
+    private Random dice;
+    protected String[] players;
+    protected int[] scores;
+
+    public DiceGame(String player1, String player2, Random dice) {
+        players = new String[] {player1, player2};
+        scores = new int[2];
+        this.dice = dice;
+    }
+
+    protected int roll() {
+        return dice.nextInt(6) + 1;
+    }
+
+    // One turn for player p. The base game: roll one dice and score it.
+    protected void takeTurn(int p) {
+        int r = roll();
+        scores[p] += r;
+        System.out.println(players[p] + " rolls " + r + " -&gt; " + scores[p]);
+    }
+
+    protected boolean hasWon(int p) {
+        return scores[p] &gt;= 100;
+    }
+
+    // Plays until a player wins, and returns the winner's name.
+    public String play() {
+        int p = 0;
+        while (true) {
+            takeTurn(p);
+            if (hasWon(p)) {
+                System.out.println(players[p] + " wins with " + scores[p] + " points!");
+                return players[p];
+            }
+            p = 1 - p;          // the other player's turn
+        }
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="DiceGame.java">Download DiceGame.java</button>
+<pre><code>import java.util.Random;
+
+// Game 1: roll two dice each time; equal dice (a double) earn another roll.
+// The first player to reach 100 points or more wins.
+public class TwoDiceGame extends DiceGame {
+
+    public TwoDiceGame(String player1, String player2, Random dice) {
+        super(player1, player2, dice);
+    }
+
+    @Override
+    protected void takeTurn(int p) {
+        boolean again = true;
+        while (again) {
+            int d1 = roll();
+            int d2 = roll();
+            scores[p] += d1 + d2;
+            again = d1 == d2 &amp;&amp; !hasWon(p);
+            System.out.println(players[p] + " rolls " + d1 + " and " + d2 + " -&gt; " + scores[p]
+                    + (again ? "  (double: roll again)" : ""));
+        }
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="TwoDiceGame.java">Download TwoDiceGame.java</button>
+<pre><code>import java.util.Random;
+
+// Game 2: roll one dice; a 6 earns one more roll, but a second 6 scores nothing
+// for the turn. A turn that would take the score above 100 is not counted;
+// the player needs exactly 100 to win.
+public class OneDiceGame extends DiceGame {
+
+    public OneDiceGame(String player1, String player2, Random dice) {
+        super(player1, player2, dice);
+    }
+
+    @Override
+    protected void takeTurn(int p) {
+        int first = roll();
+        int turn = first;
+        String detail = "rolls " + first;
+        if (first == 6) {
+            int second = roll();
+            detail += " and " + second;
+            if (second == 6) {
+                turn = 0;
+                detail += " (6 again: no score)";
+            } else {
+                turn = 6 + second;
+            }
+        }
+        if (scores[p] + turn &gt; 100) {
+            detail += " (over 100: not counted)";
+        } else {
+            scores[p] += turn;
+        }
+        System.out.println(players[p] + " " + detail + " -&gt; " + scores[p]);
+    }
+
+    @Override
+    protected boolean hasWon(int p) {
+        return scores[p] == 100;
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="OneDiceGame.java">Download OneDiceGame.java</button>
+<pre><code>import java.util.Random;
+
+public class DiceGameTester {
+    public static void main(String[] args) {
+        // An optional seed (java DiceGameTester 2026) repeats the same games.
+        Random dice = args.length &gt; 0 ? new Random(Long.parseLong(args[0])) : new Random();
+
+        System.out.println("=== Game 1: two dice, doubles roll again, 100 or more wins ===");
+        DiceGame game1 = new TwoDiceGame("Aina", "Ben", dice);
+        game1.play();
+
+        System.out.println();
+        System.out.println("=== Game 2: one dice, 6 rolls again, exactly 100 wins ===");
+        DiceGame game2 = new OneDiceGame("Aina", "Ben", dice);
+        game2.play();
+    }
+}</code></pre>
+<button class="secondary downloadJava" data-program="DiceGameTester.java">Download DiceGameTester.java</button>
+<h3>Output of java DiceGameTester 128</h3>
+<pre class="console long">=== Game 1: two dice, doubles roll again, 100 or more wins ===
+Aina rolls 2 and 5 -&gt; 7
+Ben rolls 3 and 6 -&gt; 9
+Aina rolls 6 and 6 -&gt; 19  (double: roll again)
+Aina rolls 1 and 4 -&gt; 24
+Ben rolls 5 and 3 -&gt; 17
+Aina rolls 4 and 4 -&gt; 32  (double: roll again)
+Aina rolls 1 and 5 -&gt; 38
+Ben rolls 2 and 3 -&gt; 22
+Aina rolls 2 and 2 -&gt; 42  (double: roll again)
+Aina rolls 3 and 5 -&gt; 50
+Ben rolls 3 and 5 -&gt; 30
+Aina rolls 4 and 2 -&gt; 56
+Ben rolls 4 and 5 -&gt; 39
+Aina rolls 6 and 2 -&gt; 64
+Ben rolls 2 and 4 -&gt; 45
+Aina rolls 5 and 3 -&gt; 72
+Ben rolls 2 and 1 -&gt; 48
+Aina rolls 5 and 6 -&gt; 83
+Ben rolls 3 and 4 -&gt; 55
+Aina rolls 3 and 3 -&gt; 89  (double: roll again)
+Aina rolls 4 and 5 -&gt; 98
+Ben rolls 3 and 2 -&gt; 60
+Aina rolls 6 and 4 -&gt; 108
+Aina wins with 108 points!
+
+=== Game 2: one dice, 6 rolls again, exactly 100 wins ===
+Aina rolls 2 -&gt; 2
+Ben rolls 2 -&gt; 2
+Aina rolls 2 -&gt; 4
+Ben rolls 2 -&gt; 4
+Aina rolls 1 -&gt; 5
+Ben rolls 5 -&gt; 9
+Aina rolls 4 -&gt; 9
+Ben rolls 3 -&gt; 12
+Aina rolls 5 -&gt; 14
+Ben rolls 2 -&gt; 14
+Aina rolls 5 -&gt; 19
+Ben rolls 3 -&gt; 17
+Aina rolls 1 -&gt; 20
+Ben rolls 1 -&gt; 18
+Aina rolls 6 and 3 -&gt; 29
+Ben rolls 6 and 6 (6 again: no score) -&gt; 18
+Aina rolls 6 and 1 -&gt; 36
+Ben rolls 4 -&gt; 22
+Aina rolls 5 -&gt; 41
+Ben rolls 2 -&gt; 24
+Aina rolls 1 -&gt; 42
+Ben rolls 1 -&gt; 25
+Aina rolls 3 -&gt; 45
+Ben rolls 3 -&gt; 28
+Aina rolls 3 -&gt; 48
+Ben rolls 6 and 5 -&gt; 39
+Aina rolls 6 and 3 -&gt; 57
+Ben rolls 4 -&gt; 43
+Aina rolls 6 and 5 -&gt; 68
+Ben rolls 2 -&gt; 45
+Aina rolls 4 -&gt; 72
+Ben rolls 2 -&gt; 47
+Aina rolls 2 -&gt; 74
+Ben rolls 1 -&gt; 48
+Aina rolls 4 -&gt; 78
+Ben rolls 4 -&gt; 52
+Aina rolls 1 -&gt; 79
+Ben rolls 1 -&gt; 53
+Aina rolls 5 -&gt; 84
+Ben rolls 1 -&gt; 54
+Aina rolls 5 -&gt; 89
+Ben rolls 3 -&gt; 57
+Aina rolls 1 -&gt; 90
+Ben rolls 1 -&gt; 58
+Aina rolls 2 -&gt; 92
+Ben rolls 2 -&gt; 60
+Aina rolls 6 and 5 (over 100: not counted) -&gt; 92
+Ben rolls 3 -&gt; 63
+Aina rolls 6 and 2 -&gt; 100
+Aina wins with 100 points!</pre>
+<p>With the seed 128 the run is the same every time. Look for a double rolling again in Game 1, Ben's <code>6 and 6</code> scoring nothing in Game 2, and Aina's <code>6 and 5</code> at 92 that would make 103, so it is not counted.</p>
+</div></details>
+<label for="notes4">Your code, predicted results, and test notes</label>
+<textarea id="notes4" data-save="notes4" rows="5" placeholder="Write your plan, code attempt, or evidence from running the Java program."></textarea>
+<label class="complete"><input type="checkbox" class="done" data-save="done4"> I ran my program, checked its result, and can explain it</label>
+</section>
+
+<section class="lesson" id="finish">
+<div class="eyebrow">LAB 09 · COMPLETION</div>
+<h2>Run, test, and explain</h2>
+<ol>
+<li>Download <a href="Lab9-JDK27-Models.zip" download="Lab9-JDK27-Models.zip">Lab9-JDK27-Models.zip</a> and unzip it: it holds the 14 Java files (10 classes and 4 testers), course.txt, lecturer.txt and a README, in one folder.</li>
+<li>Confirm java --version and javac --version both report JDK 27.</li>
+<li>Compile everything, then run each tester:</li>
+</ol>
+<pre><code>javac --release 27 *.java
+java ShapeTester
+java StudentTester
+java LecturerTester
+java DiceGameTester
+java DiceGameTester 128</code></pre>
+<p>The models keep instance variables private (the dice games share theirs with derived classes as <code>protected</code>), call the base constructor with <code>super(…)</code>, mark overriding methods with <code>@Override</code>, catch a missing data file, and need no preview features or external libraries.</p>
+<div class="callout">Browser activities use JavaScript to demonstrate the classes. They do not compile your Java code. Browser random draws are independent of Java's Random.</div>
+<h3>Show your tutor</h3>
+<p>Show all four programs, with these tests: Question 1 gives perimeter 16.00 and area 15.00 for a 5 × 3 rectangle, 16.00 and 16.00 for a square of side 4, and 31.42 and 78.54 for a circle of diameter 10; Question 2 grades the five courses in course.txt B+, B-, A-, C and E, and a mark of exactly 85 as A; Question 3 gives updated credit hours 3.0, 12.0, 8.0 and 7.5 (total 30.5); Question 4 rolls again after a double in Game 1, scores 0 for two 6s in Game 2, and never lets a Game 2 score pass 100. Explain which methods each derived class inherits and which it overrides.</p>
+<h3>Optional AI review</h3>
+<p>If AI use is allowed, ask it to review a Rectangle that declares its own <code>area</code> variable as well as Shape's, or a Student constructor that sets the name itself instead of calling <code>super(…)</code>. Predict what fails to compile or what prints wrongly before reading the AI answer, then explain it.</p>
+<h3>Source and references</h3>
+<ul>
+<li>Original source: L-1002-09.pdf, Lab 9: Inheritance, and Lab09.zip (course.txt, lecturer.txt; the same two files as in Lab07.zip). All four tasks are covered. The worksheet says “lecture object” in Question 3 and “two dices”; the models use Lecturer and two dice.</li>
+<li><a href="../../lectures/week11/">Week 11 lecture: Inheritance &amp; Vibe Coding</a></li>
+<li><a href="../../lectures/week9/">Week 9 lecture: File Input and Output &amp; Vibe Coding</a></li>
+<li><a href="https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html">The Java Tutorials: inheritance</a></li>
+<li><a href="https://docs.oracle.com/javase/tutorial/java/IandI/super.html">The Java Tutorials: using the keyword super</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/Scanner.html">JDK 27 Scanner API</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/Random.html">JDK 27 Random API</a></li>
+</ul>
+<p class="source-note">Behaviour the worksheet does not specify (the student's and lecturer's profiles in the testers, the number of players, what ends a Game 1 turn, whether Game 2 needs exactly 100, and a missing data file) is stated in each model.</p>
+</section>
+</main></div>
+<div class="bottomnav"><button class="secondary" id="prev">← Previous</button><span id="pageCount"></span><button class="button" id="next">Next →</button></div>
+<footer>WIX1002 · Week 12 · Lab 9 · JDK 27 · Universiti Malaya</footer>
+<script>
+
+const lessons=[...document.querySelectorAll('.lesson')],links=[...document.querySelectorAll('nav a')];let current=0,teach=false;
+function go(n){current=Math.max(0,Math.min(lessons.length-1,n));lessons.forEach((s,i)=>s.classList.toggle('current',i===current));links.forEach((a,i)=>a.classList.toggle('active',i===current));document.querySelector('#pageCount').textContent=`${current+1} / ${lessons.length}`;document.querySelector('#prev').disabled=current===0;document.querySelector('#next').disabled=current===lessons.length-1;document.querySelector('.progress').style.width=`${(current+1)/lessons.length*100}%`;if(teach){history.replaceState(null,'','#'+lessons[current].id);window.scrollTo(0,0);}}
+links.forEach((a,i)=>a.addEventListener('click',e=>{document.body.classList.remove('menu-open');if(teach){e.preventDefault();go(i);}}));
+document.querySelector('#teachButton').onclick=()=>{teach=!teach;document.body.classList.toggle('teach',teach);document.querySelector('#teachButton').textContent=teach?'Reading mode':'Teach mode';document.querySelector('#teachButton').setAttribute('aria-pressed',String(teach));go(current);if(!teach)lessons[current].scrollIntoView();};
+document.querySelector('#menuButton').onclick=()=>document.body.classList.toggle('menu-open');
+document.querySelector('#prev').onclick=()=>go(current-1);document.querySelector('#next').onclick=()=>go(current+1);
+document.querySelector('a.button[href="#q1"]').onclick=e=>{if(teach){e.preventDefault();go(1);}};
+document.addEventListener('keydown',e=>{if(!teach||/INPUT|TEXTAREA|SELECT|SUMMARY|BUTTON/.test(e.target.tagName))return;if(e.key==='ArrowRight'){e.preventDefault();go(current+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(current-1);}});
+const observer=new IntersectionObserver(entries=>{if(teach)return;const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);if(visible.length)go(lessons.indexOf(visible[0].target));},{rootMargin:'-140px 0px -40% 0px',threshold:[0,.1,.3]});lessons.forEach(s=>observer.observe(s));go(Math.max(0,lessons.findIndex(s=>'#'+s.id===location.hash)));
+document.querySelector('#fullscreenButton').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){document.querySelector('#screenStatus').textContent='Fullscreen is unavailable in this viewer. Open this page in a browser tab.';}};
+document.addEventListener('fullscreenchange',()=>document.querySelector('#fullscreenButton').textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen');
+document.querySelector('#printButton').onclick=()=>{const ds=[...document.querySelectorAll('details')],states=ds.map(d=>d.open);ds.forEach(d=>d.open=true);window.print();ds.forEach((d,i)=>d.open=states[i]);};
+const stored=[...document.querySelectorAll('[data-save]')],storageKey='wix1002-week12-lab9-v1';
+function updateProgress(){document.querySelector('#completionCount').textContent=[...document.querySelectorAll('.done')].filter(e=>e.checked).length+' / 4 tasks completed';}
+function snapshot(){return Object.fromEntries(stored.map(e=>[e.dataset.save,e.type==='checkbox'?e.checked:e.value]));}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(snapshot()));}catch(e){document.querySelector('#saveStatus').textContent='Browser storage is unavailable. Export your notes before leaving.';}updateProgress();}
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');stored.forEach(e=>{if(Object.hasOwn(saved,e.dataset.save)){if(e.type==='checkbox')e.checked=saved[e.dataset.save]===true;else if(typeof saved[e.dataset.save]==='string')e.value=saved[e.dataset.save];}});}catch(e){document.querySelector('#saveStatus').textContent='Saved notes could not be restored. You can still use and export this page.';}
+stored.forEach(e=>e.addEventListener(e.type==='checkbox'?'change':'input',persist));updateProgress();
+function download(text,name,type='text/plain'){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+document.querySelector('#exportNotes').onclick=()=>download('WIX1002 · Week 12 · Lab 9\n\n'+stored.filter(e=>e.tagName==='TEXTAREA').map(e=>e.dataset.save+'\n'+e.value).join('\n\n')+'\n\nCompleted: '+[...document.querySelectorAll('.done')].filter(e=>e.checked).length+'/4\n','Lab9-MyNotes.txt');
+document.querySelector('#resetProgress').onclick=()=>{if(!confirm('Clear your saved notes and completion ticks for Lab 9?'))return;stored.forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value='';});persist();document.querySelectorAll('.feedback').forEach(e=>e.textContent='');};
+
+function numberValue(id){const e=document.getElementById(id);if(e.value.trim()==='')return null;const v=Number(e.value);return Number.isFinite(v)?v:null;}
+function intValue(id){const v=numberValue(id);return v!==null&&Number.isInteger(v)&&v>=-2147483648&&v<=2147483647?v:null;}
+function setTrace(id,rows){document.getElementById(id).replaceChildren(...rows.map(r=>{const [t,c]=Array.isArray(r)?r:[r,''];const d=document.createElement('div');d.textContent=t;if(c)d.className=c;return d;}));}
+function tileRow(id,items){document.getElementById(id).replaceChildren(...items.map(([v,label,cls])=>{const s=document.createElement('span');s.textContent=v;if(label){const sm=document.createElement('small');sm.textContent=label;s.appendChild(sm);}if(cls)s.className=cls;return s;}));}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+const rnd=n=>Math.floor(Math.random()*n);
+const $=id=>document.getElementById(id);
+function rowsOf(id,rows){$(id).replaceChildren(...rows.map(r=>{const tr=document.createElement('tr');if(r.cls)tr.className=r.cls;(r.cells||r).forEach(c=>{const td=document.createElement('td');td.textContent=c;tr.appendChild(td);});return tr;}));}
+
+// ---- shared file-view helpers (Weeks 10 to 12)
+const byId=id=>document.getElementById(id);
+function mk(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+const hex2=b=>b.toString(16).toUpperCase().padStart(2,'0');
+const hexStr=a=>a.map(hex2).join(' ');
+const utf8=new TextEncoder();
+function intBytes(n){const v=new DataView(new ArrayBuffer(4));v.setInt32(0,n);return [...new Uint8Array(v.buffer)];}
+function charBytes(c){const u=c.charCodeAt(0);return [u>>8,u&255];}
+function utfBytes(s){const out=[];for(const ch of s.split('')){const u=ch.charCodeAt(0);if(u>=1&&u<=0x7f)out.push(u);else if(u<=0x7ff)out.push(0xc0|u>>6,0x80|u&63);else out.push(0xe0|u>>12,0x80|(u>>6)&63,0x80|u&63);}return out;}
+function writeUTFBytes(s){const b=utfBytes(s);return [b.length>>8,b.length&255,...b];}
+// ObjectOutputStream: a 4-byte header, then block-data markers (77 n for up to 255 bytes, 7A + 4-byte length up to 1024).
+function oosGroups(n){const g=[{bytes:[0xAC,0xED,0x00,0x05],label:'stream header',cls:'hdr'}];if(n>0)g.push({bytes:n<=255?[0x77,n]:[0x7A,0,0,n>>8,n&255],label:`block marker: ${n} bytes of data`,cls:'blk'});return g;}
+const oosSize=n=>4+(n===0?0:n<=255?2:5)+n;
+function hexGroups(id,groups){byId(id).replaceChildren(...groups.map(g=>{const d=mk('div',undefined,'grp'+(g.cls?' '+g.cls:''));d.append(mk('code',g.bytes.length?hexStr(g.bytes):'(none)'),mk('small',g.label));return d;}));}
+// A text file with visible line breaks (↵). hit = [start, end) to highlight.
+function renderFile(id,text,hit,emptyMsg){const box=byId(id);box.replaceChildren();box.classList.toggle('empty',text==='');if(text===''){box.append(mk('span',emptyMsg||'(empty file: 0 bytes)'));return;}let buf='',bc='';const flush=()=>{if(buf){box.append(bc?mk('span',buf,bc):document.createTextNode(buf));buf='';}};for(let i=0;i<text.length;i++){const c=text[i],k=hit&&i>=hit[0]&&i<hit[1]?'hit':'';if(c==='\n'){flush();box.append(mk('span','↵','nl'+(k?' '+k:'')),document.createTextNode('\n'));bc='';continue;}if(k!==bc){flush();bc=k;}buf+=c;}flush();}
+// String.format("%.<d>f", x): Java rounds the shortest decimal form of the double HALF_UP.
+function javaFixed(x,d){if(Number.isNaN(x))return 'NaN';if(!Number.isFinite(x))return x>0?'Infinity':'-Infinity';const neg=x<0||Object.is(x,-0);let [m,e]=Math.abs(x).toExponential().split('e');let digits=m.replace('.',''),point=Number(e)+1;if(point<=0){digits='0'.repeat(1-point)+digits;point=1;}const need=point+d;digits=digits.padEnd(need+1,'0');const arr=digits.slice(0,need).split('').map(Number);if(digits[need]>='5'){let i=arr.length-1;while(i>=0&&arr[i]===9){arr[i]=0;i--;}if(i<0){arr.unshift(1);point++;}else arr[i]++;}const s=arr.join(''),ip=s.slice(0,point).replace(/^0+(?=\d)/,''),fp=s.slice(point);return (neg?'-':'')+ip+(d>0?'.'+fp:'');}
+const padR=(s,w)=>s+' '.repeat(Math.max(0,w-s.length)),padL=(s,w)=>' '.repeat(Math.max(0,w-s.length))+s;
+const randInt=n=>Math.floor(Math.random()*n);
+// A small choice quiz: buttons in #id, feedback in the next .feedback element.
+function choiceQuiz(id,options,answer,why,hint){const box=byId(id),fb=box.nextElementSibling;options.forEach((o,j)=>{const b=mk('button',o,'secondary');b.type='button';b.addEventListener('click',()=>{box.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');const ok=j===answer;fb.className='feedback '+(ok?'correct':'incorrect');fb.textContent=ok?'Correct. '+why:'Not quite. '+hint;});box.appendChild(b);});}
+function fillRows(id,rows){byId(id).replaceChildren(...rows.map(r=>{const tr=document.createElement('tr');r.forEach(c=>{const td=document.createElement('td');if(c instanceof Node)td.appendChild(c);else td.textContent=c;tr.appendChild(td);});return tr;}));}
+function javaDouble(x){if(Number.isNaN(x))return 'NaN';if(!Number.isFinite(x))return x>0?'Infinity':'-Infinity';if(Object.is(x,-0))return '-0.0';const a=Math.abs(x);if(a!==0&&(a>=1e7||a<1e-3)){let [m,e]=x.toExponential().split('e');if(!m.includes('.'))m+='.0';return `${m}E${Number(e)}`;}return Number.isInteger(x)?x.toFixed(1):String(x);}
+const programs={"Shape.java": "// 1. The base class: every shape has a name, a perimeter and an area.\npublic class Shape {\n    private String name;\n    private double perimeter;\n    private double area;\n\n    public Shape(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public double getPerimeter() {\n        return perimeter;\n    }\n\n    public void setPerimeter(double perimeter) {\n        this.perimeter = perimeter;\n    }\n\n    public double getArea() {\n        return area;\n    }\n\n    public void setArea(double area) {\n        this.area = area;\n    }\n\n    public void display() {\n        System.out.printf(\"%s: perimeter %.2f, area %.2f%n\", name, perimeter, area);\n    }\n}\n", "Rectangle.java": "import java.util.Scanner;\n\n// A Rectangle is a Shape with two side lengths.\npublic class Rectangle extends Shape {\n    private double length;\n    private double width;\n\n    public Rectangle() {\n        super(\"Rectangle\");\n    }\n\n    public void input(Scanner keyboard) {\n        System.out.print(\"Rectangle length: \");\n        length = keyboard.nextDouble();\n        System.out.print(\"Rectangle width: \");\n        width = keyboard.nextDouble();\n    }\n\n    public void compute() {\n        setPerimeter(2 * (length + width));\n        setArea(length * width);\n    }\n}\n", "Square.java": "import java.util.Scanner;\n\n// A Square is a Shape with one side length (derived from Shape, as the worksheet asks).\npublic class Square extends Shape {\n    private double side;\n\n    public Square() {\n        super(\"Square\");\n    }\n\n    public void input(Scanner keyboard) {\n        System.out.print(\"Square side length: \");\n        side = keyboard.nextDouble();\n    }\n\n    public void compute() {\n        setPerimeter(4 * side);\n        setArea(side * side);\n    }\n}\n", "Circle.java": "import java.util.Scanner;\n\n// A Circle is a Shape with a diameter.\npublic class Circle extends Shape {\n    private double diameter;\n\n    public Circle() {\n        super(\"Circle\");\n    }\n\n    public void input(Scanner keyboard) {\n        System.out.print(\"Circle diameter: \");\n        diameter = keyboard.nextDouble();\n    }\n\n    public void compute() {\n        double radius = diameter / 2;\n        setPerimeter(Math.PI * diameter);          // the circumference\n        setArea(Math.PI * radius * radius);\n    }\n}\n", "ShapeTester.java": "import java.util.Scanner;\n\npublic class ShapeTester {\n    public static void main(String[] args) {\n        Scanner keyboard = new Scanner(System.in);   // one Scanner shared by all inputs\n\n        Rectangle r = new Rectangle();\n        r.input(keyboard);\n        r.compute();\n\n        Square s = new Square();\n        s.input(keyboard);\n        s.compute();\n\n        Circle c = new Circle();\n        c.input(keyboard);\n        c.compute();\n\n        System.out.println();\n        r.display();     // display() is inherited from Shape\n        s.display();\n        c.display();\n    }\n}\n", "PersonProfile.java": "// 2. The base class for Student (Question 2) and Lecturer (Question 3).\npublic class PersonProfile {\n    private String name;\n    private String gender;\n    private String dateOfBirth;\n\n    public PersonProfile(String name, String gender, String dateOfBirth) {\n        this.name = name;\n        this.gender = gender;\n        this.dateOfBirth = dateOfBirth;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void display() {\n        System.out.println(\"Name: \" + name);\n        System.out.println(\"Gender: \" + gender);\n        System.out.println(\"Date of birth: \" + dateOfBirth);\n    }\n}\n", "Student.java": "import java.io.FileInputStream;\nimport java.io.FileNotFoundException;\nimport java.util.Scanner;\n\n// A Student is a PersonProfile with a list of courses read from a text file.\n// Each course in the file takes 5 lines: code, name, session, semester, mark.\npublic class Student extends PersonProfile {\n    private String fileName;\n    private String[] courseCode;\n    private String[] courseName;\n    private String[] session;\n    private int[] semester;\n    private int[] mark;\n    private int count;            // the number of courses read\n\n    public Student(String name, String gender, String dateOfBirth, String fileName) {\n        super(name, gender, dateOfBirth);\n        this.fileName = fileName;\n        readCourses();\n    }\n\n    private void readCourses() {\n        try {\n            // First pass: count the lines, so the arrays have the right size.\n            Scanner inputStream = new Scanner(new FileInputStream(fileName));\n            int lines = 0;\n            while (inputStream.hasNextLine()) {\n                inputStream.nextLine();\n                lines++;\n            }\n            inputStream.close();\n\n            count = lines / 5;\n            courseCode = new String[count];\n            courseName = new String[count];\n            session = new String[count];\n            semester = new int[count];\n            mark = new int[count];\n\n            // Second pass: read each course.\n            inputStream = new Scanner(new FileInputStream(fileName));\n            for (int i = 0; i < count; i++) {\n                courseCode[i] = inputStream.nextLine().trim();\n                courseName[i] = inputStream.nextLine().trim();\n                session[i] = inputStream.nextLine().trim();\n                semester[i] = Integer.parseInt(inputStream.nextLine().trim());\n                mark[i] = Integer.parseInt(inputStream.nextLine().trim());\n            }\n            inputStream.close();\n        } catch (FileNotFoundException e) {\n            System.out.println(fileName + \" was not found\");\n            count = 0;\n        }\n    }\n\n    public static String getGrade(int mark) {\n        if (mark >= 85) {\n            return \"A\";\n        } else if (mark >= 75) {\n            return \"A-\";\n        } else if (mark >= 70) {\n            return \"B+\";\n        } else if (mark >= 65) {\n            return \"B\";\n        } else if (mark >= 60) {\n            return \"B-\";\n        } else if (mark >= 55) {\n            return \"C+\";\n        } else if (mark >= 50) {\n            return \"C\";\n        } else if (mark >= 45) {\n            return \"D\";\n        } else if (mark >= 35) {\n            return \"E\";\n        } else {\n            return \"F\";\n        }\n    }\n\n    @Override\n    public void display() {\n        super.display();          // the profile part, from PersonProfile\n        System.out.printf(\"%-9s %-35s %-7s %-4s %-5s %s%n\",\n                \"Code\", \"Course\", \"Session\", \"Sem\", \"Mark\", \"Grade\");\n        for (int i = 0; i < count; i++) {\n            System.out.printf(\"%-9s %-35s %-7s %-4d %-5d %s%n\",\n                    courseCode[i], courseName[i], session[i], semester[i], mark[i], getGrade(mark[i]));\n        }\n    }\n}\n", "StudentTester.java": "public class StudentTester {\n    public static void main(String[] args) {\n        Student s = new Student(\"Nur Aina binti Ahmad\", \"Female\", \"12/03/1990\", \"course.txt\");\n        s.display();\n    }\n}\n", "Lecturer.java": "import java.io.FileInputStream;\nimport java.io.FileNotFoundException;\nimport java.util.Scanner;\n\n// 3. A Lecturer is a PersonProfile with a list of courses read from a text file.\n// Each course in the file takes 6 lines: code, name, session, semester,\n// credit hour, number of students registered.\npublic class Lecturer extends PersonProfile {\n    private String fileName;\n    private String[] courseCode;\n    private String[] courseName;\n    private String[] session;\n    private int[] semester;\n    private int[] creditHour;\n    private int[] students;\n    private int count;            // the number of courses read\n\n    public Lecturer(String name, String gender, String dateOfBirth, String fileName) {\n        super(name, gender, dateOfBirth);\n        this.fileName = fileName;\n        readCourses();\n    }\n\n    private void readCourses() {\n        try {\n            Scanner inputStream = new Scanner(new FileInputStream(fileName));\n            int lines = 0;\n            while (inputStream.hasNextLine()) {\n                inputStream.nextLine();\n                lines++;\n            }\n            inputStream.close();\n\n            count = lines / 6;\n            courseCode = new String[count];\n            courseName = new String[count];\n            session = new String[count];\n            semester = new int[count];\n            creditHour = new int[count];\n            students = new int[count];\n\n            inputStream = new Scanner(new FileInputStream(fileName));\n            for (int i = 0; i < count; i++) {\n                courseCode[i] = inputStream.nextLine().trim();\n                courseName[i] = inputStream.nextLine().trim();\n                session[i] = inputStream.nextLine().trim();\n                semester[i] = Integer.parseInt(inputStream.nextLine().trim());\n                creditHour[i] = Integer.parseInt(inputStream.nextLine().trim());\n                students[i] = Integer.parseInt(inputStream.nextLine().trim());\n            }\n            inputStream.close();\n        } catch (FileNotFoundException e) {\n            System.out.println(fileName + \" was not found\");\n            count = 0;\n        }\n    }\n\n    // The credit hour, weighted by the number of students registered.\n    public static double computeCreditHour(int creditHour, int students) {\n        if (students >= 150) {\n            return creditHour * 3;\n        } else if (students >= 100) {\n            return creditHour * 2;\n        } else if (students >= 50) {\n            return creditHour * 1.5;\n        } else {\n            return creditHour * 1;\n        }\n    }\n\n    @Override\n    public void display() {\n        super.display();\n        System.out.printf(\"%-9s %-35s %-7s %-4s %-7s %-8s %s%n\",\n                \"Code\", \"Course\", \"Session\", \"Sem\", \"Credit\", \"Students\", \"Updated\");\n        double total = 0;\n        for (int i = 0; i < count; i++) {\n            double updated = computeCreditHour(creditHour[i], students[i]);\n            total += updated;\n            System.out.printf(\"%-9s %-35s %-7s %-4d %-7d %-8d %.1f%n\",\n                    courseCode[i], courseName[i], session[i], semester[i],\n                    creditHour[i], students[i], updated);\n        }\n        System.out.printf(\"Total updated credit hours: %.1f%n\", total);\n    }\n}\n", "LecturerTester.java": "public class LecturerTester {\n    public static void main(String[] args) {\n        Lecturer l = new Lecturer(\"Ahmad bin Ismail\", \"Male\", \"25/07/1975\", \"lecturer.txt\");\n        l.display();\n    }\n}\n", "DiceGame.java": "import java.util.Random;\n\n// 4. The base class for both dice games: two players take turns until one wins.\n// Each subclass overrides takeTurn (and Game 2 also overrides hasWon).\npublic class DiceGame {\n    private Random dice;\n    protected String[] players;\n    protected int[] scores;\n\n    public DiceGame(String player1, String player2, Random dice) {\n        players = new String[] {player1, player2};\n        scores = new int[2];\n        this.dice = dice;\n    }\n\n    protected int roll() {\n        return dice.nextInt(6) + 1;\n    }\n\n    // One turn for player p. The base game: roll one dice and score it.\n    protected void takeTurn(int p) {\n        int r = roll();\n        scores[p] += r;\n        System.out.println(players[p] + \" rolls \" + r + \" -> \" + scores[p]);\n    }\n\n    protected boolean hasWon(int p) {\n        return scores[p] >= 100;\n    }\n\n    // Plays until a player wins, and returns the winner's name.\n    public String play() {\n        int p = 0;\n        while (true) {\n            takeTurn(p);\n            if (hasWon(p)) {\n                System.out.println(players[p] + \" wins with \" + scores[p] + \" points!\");\n                return players[p];\n            }\n            p = 1 - p;          // the other player's turn\n        }\n    }\n}\n", "TwoDiceGame.java": "import java.util.Random;\n\n// Game 1: roll two dice each time; equal dice (a double) earn another roll.\n// The first player to reach 100 points or more wins.\npublic class TwoDiceGame extends DiceGame {\n\n    public TwoDiceGame(String player1, String player2, Random dice) {\n        super(player1, player2, dice);\n    }\n\n    @Override\n    protected void takeTurn(int p) {\n        boolean again = true;\n        while (again) {\n            int d1 = roll();\n            int d2 = roll();\n            scores[p] += d1 + d2;\n            again = d1 == d2 && !hasWon(p);\n            System.out.println(players[p] + \" rolls \" + d1 + \" and \" + d2 + \" -> \" + scores[p]\n                    + (again ? \"  (double: roll again)\" : \"\"));\n        }\n    }\n}\n", "OneDiceGame.java": "import java.util.Random;\n\n// Game 2: roll one dice; a 6 earns one more roll, but a second 6 scores nothing\n// for the turn. A turn that would take the score above 100 is not counted;\n// the player needs exactly 100 to win.\npublic class OneDiceGame extends DiceGame {\n\n    public OneDiceGame(String player1, String player2, Random dice) {\n        super(player1, player2, dice);\n    }\n\n    @Override\n    protected void takeTurn(int p) {\n        int first = roll();\n        int turn = first;\n        String detail = \"rolls \" + first;\n        if (first == 6) {\n            int second = roll();\n            detail += \" and \" + second;\n            if (second == 6) {\n                turn = 0;\n                detail += \" (6 again: no score)\";\n            } else {\n                turn = 6 + second;\n            }\n        }\n        if (scores[p] + turn > 100) {\n            detail += \" (over 100: not counted)\";\n        } else {\n            scores[p] += turn;\n        }\n        System.out.println(players[p] + \" \" + detail + \" -> \" + scores[p]);\n    }\n\n    @Override\n    protected boolean hasWon(int p) {\n        return scores[p] == 100;\n    }\n}\n", "DiceGameTester.java": "import java.util.Random;\n\npublic class DiceGameTester {\n    public static void main(String[] args) {\n        // An optional seed (java DiceGameTester 2026) repeats the same games.\n        Random dice = args.length > 0 ? new Random(Long.parseLong(args[0])) : new Random();\n\n        System.out.println(\"=== Game 1: two dice, doubles roll again, 100 or more wins ===\");\n        DiceGame game1 = new TwoDiceGame(\"Aina\", \"Ben\", dice);\n        game1.play();\n\n        System.out.println();\n        System.out.println(\"=== Game 2: one dice, 6 rolls again, exactly 100 wins ===\");\n        DiceGame game2 = new OneDiceGame(\"Aina\", \"Ben\", dice);\n        game2.play();\n    }\n}\n"};
+// ---- Lab 9 helpers
+const jtrim=s=>s.replace(/^[\x00-\x20]+|[\x00-\x20]+$/g,'');
+// Scanner.nextLine over a text: line breaks \r\n, \n, \r, \u2028, \u2029, \u0085; a final break ends the last line.
+function javaLines(text){if(text==='')return [];const parts=text.split(/\r\n|[\n\r\u2028\u2029\u0085]/);if(/(\r\n|[\n\r\u2028\u2029\u0085])$/.test(text))parts.pop();return parts;}
+// Integer.parseInt: optional sign, ASCII digits, int range; otherwise NumberFormatException.
+function javaParseInt(s){if(!/^[+-]?[0-9]+$/.test(s))throw new Error(`Exception in thread "main" java.lang.NumberFormatException: For input string: "${s}"`);const v=Number(s);if(v<-2147483648||v>2147483647)throw new Error(`Exception in thread "main" java.lang.NumberFormatException: For input string: "${s}"`+(s.length>=10?' under radix 10':''));return v;}
+// Two passes, as in the models: count the lines, then read count = lines / per records.
+function readRecords(text,per,intFrom){const lines=javaLines(text),count=Math.floor(lines.length/per),recs=[];for(let i=0;i<count;i++){const r=lines.slice(i*per,i*per+per).map(jtrim);for(let k=intFrom;k<per;k++)r[k]=javaParseInt(r[k]);recs.push(r);}return {recs,lines:lines.length,extra:lines.length%per};}
+const profile=(n,g,d)=>`Name: ${n}\nGender: ${g}\nDate of birth: ${d}`;
+
+// ---- Q1 shapes
+function q1(){const ids=['q1L','q1W','q1S','q1D'],raw=ids.map(i=>byId(i).value.trim()),v=raw.map(Number);
+if(raw.some(r=>r==='')||v.some(x=>!Number.isFinite(x))){byId('q1Out').textContent='Enter four numbers.';byId('q1Rows').replaceChildren();byId('q1Svg').replaceChildren();return;}
+const [l,w,s,d]=v,shapes=[['Rectangle',2*(l+w),l*w,`perimeter = 2 × (${raw[0]} + ${raw[1]}), area = ${raw[0]} × ${raw[1]}`],['Square',4*s,s*s,`perimeter = 4 × ${raw[2]}, area = ${raw[2]} × ${raw[2]}`],['Circle',Math.PI*d,Math.PI*(d/2)*(d/2),`perimeter = π × ${raw[3]}, area = π × (${raw[3]} / 2)²`]];
+fillRows('q1Rows',shapes.map(([n,p,a,how])=>[n,how,javaFixed(p,2),javaFixed(a,2)]));
+byId('q1Out').textContent=`Rectangle length: ${raw[0]}\nRectangle width: ${raw[1]}\nSquare side length: ${raw[2]}\nCircle diameter: ${raw[3]}\n\n`+shapes.map(([n,p,a])=>`${n}: perimeter ${javaFixed(p,2)}, area ${javaFixed(a,2)}`).join('\n')+(v.some(x=>x<0)?'\n\n(The models do not reject negative lengths: check your input before computing.)':'');
+// draw to one scale, each shape in its own 220-wide cell
+const svg=byId('q1Svg'),NS='http://www.w3.org/2000/svg',big=Math.max(Math.abs(l),Math.abs(w),Math.abs(s),Math.abs(d),1e-9),k=150/big,node=(t,a)=>{const e=document.createElementNS(NS,t);Object.entries(a).forEach(([x,y])=>e.setAttribute(x,y));return e;};
+svg.replaceChildren();const cells=[[Math.abs(l)*k,Math.abs(w)*k,'rect'],[Math.abs(s)*k,Math.abs(s)*k,'rect'],[Math.abs(d)*k,0,'circle']];
+cells.forEach(([a,b,t],i)=>{const cx=120+i*240,cy=95;svg.appendChild(t==='rect'?node('rect',{x:cx-a/2,y:cy-b/2,width:a,height:b,fill:i===0?'#d9e7f7':'#e2f4ee',stroke:i===0?'#175db0':'#087f83','stroke-width':3}):node('circle',{cx,cy,r:a/2,fill:'#fdeccf',stroke:'#b26b00','stroke-width':3}));const label=node('text',{x:cx,y:205,'text-anchor':'middle','font-size':16,'font-family':'Consolas,monospace',fill:'#22364d'});label.textContent=shapes[i][0];svg.appendChild(label);});}
+['q1L','q1W','q1S','q1D'].forEach(id=>byId(id).addEventListener('input',q1));q1();
+choiceQuiz('q1Quiz',['x.getArea()','x.input(keyboard)','s.display()','s.setArea(2)'],1,'The compiler checks a call against the declared type of the variable. x is declared as Shape, and Shape has no input method, even though the object is a Square. The other three methods are written in Shape, so a Shape variable and a Square variable can both call them.','Look at the declared type of each variable, then ask whether that class (or a class it extends) defines the method.');
+
+// ---- Q2 Student
+const GRADES=[[85,'A'],[75,'A-'],[70,'B+'],[65,'B'],[60,'B-'],[55,'C+'],[50,'C'],[45,'D'],[35,'E']];
+const getGrade=m=>{for(const [lim,g] of GRADES)if(m>=lim)return g;return 'F';};
+function q2Trace(){const m=intValue('q2Mark');if(m===null){setTrace('q2Trace',[]);byId('q2Say').textContent='Enter a whole-number mark.';return;}
+const rows=[];let found=null;for(const [lim,g] of GRADES){if(found){rows.push([`mark >= ${lim}: not tested`,'skipped']);continue;}if(m>=lim){rows.push([`mark >= ${lim}: ${m} >= ${lim} is true → return "${g}"`,'taken']);found=g;}else rows.push([`mark >= ${lim}: ${m} >= ${lim} is false`,'']);}
+if(!found){rows.push(['else → return "F"','taken']);found='F';}else rows.push(['else: not reached','skipped']);
+setTrace('q2Trace',rows);byId('q2Say').textContent=`getGrade(${m}) returns "${found}".`+(m<0||m>100?' The worksheet marks run from 0 to 100; the model does not check the range.':'');}
+byId('q2Mark').addEventListener('input',q2Trace);q2Trace();
+const COURSE="WMES1105\nPrinciple of Information Systems\n2009\n1\n74\nWXES1109\nSystems and Computers Organization\n2009\n1\n60\nWXES1112\nComputing Mathematics 1\n2009\n2\n82\nWXES1114\nProgramming I\n2009\n2\n52\nGXEX1411\nEthnic Relations\n2009\n2\n43",LECT="WMES1105\nPrinciple of Information Systems\n2009\n1\n3\n45\nWXES1109\nSystems and Computers Organization\n2009\n1\n4\n162\nWXES1112\nComputing Mathematics 1\n2009\n2\n4\n122\nWXES1114\nProgramming I\n2009\n2\n5\n98";
+function q2(){let out=profile('Nur Aina binti Ahmad','Female','12/03/1990')+'\n'+padR('Code',9)+' '+padR('Course',35)+' '+padR('Session',7)+' '+padR('Sem',4)+' '+padR('Mark',5)+' Grade';
+try{const r=readRecords(byId('q2File').value,5,3);out+=r.recs.map(([c,n,s,sem,m])=>'\n'+padR(c,9)+' '+padR(n,35)+' '+padR(s,7)+' '+padR(String(sem),4)+' '+padR(String(m),5)+' '+getGrade(m)).join('');
+if(r.extra)out+=`\n\n(${r.lines} lines: ${r.extra} line${r.extra>1?'s':''} after the last full course ${r.extra>1?'are':'is'} not read.)`;}
+catch(e){out=e.message+'\n(The program stops while reading the file, before display() runs.)';}
+byId('q2Out').textContent=out;}
+byId('q2File').addEventListener('input',q2);byId('q2Restore').onclick=()=>{byId('q2File').value=COURSE;q2();};q2();
+
+// ---- Q3 Lecturer
+const BANDS=[[150,3],[100,2],[50,1.5]];
+const creditHour=(c,n)=>{for(const [lim,x] of BANDS)if(n>=lim)return c*x;return c*1;};
+const one=x=>javaFixed(x,1);
+function q3Trace(){const c=intValue('q3C'),n=intValue('q3N');if(c===null||n===null){setTrace('q3Trace',[]);byId('q3Say').textContent='Enter whole numbers for the credit hour and the students.';return;}
+const rows=[];let x=null;for(const [lim,m] of BANDS){if(x!==null){rows.push([`students >= ${lim}: not tested`,'skipped']);continue;}if(n>=lim){rows.push([`students >= ${lim}: ${n} >= ${lim} is true → return ${c} × ${m}`,'taken']);x=m;}else rows.push([`students >= ${lim}: ${n} >= ${lim} is false`,'']);}
+if(x===null){rows.push([`else → return ${c} × 1`,'taken']);x=1;}else rows.push(['else: not reached','skipped']);
+setTrace('q3Trace',rows);byId('q3Say').textContent=`computeCreditHour(${c}, ${n}) returns ${javaDouble(c*x)}; display() prints it as ${one(c*x)}.`;}
+['q3C','q3N'].forEach(id=>byId(id).addEventListener('input',q3Trace));q3Trace();
+function q3(){let out=profile('Ahmad bin Ismail','Male','25/07/1975')+'\n'+padR('Code',9)+' '+padR('Course',35)+' '+padR('Session',7)+' '+padR('Sem',4)+' '+padR('Credit',7)+' '+padR('Students',8)+' Updated';
+try{const r=readRecords(byId('q3File').value,6,3);let total=0;out+=r.recs.map(([c,n,s,sem,ch,st])=>{const u=creditHour(ch,st);total+=u;return '\n'+padR(c,9)+' '+padR(n,35)+' '+padR(s,7)+' '+padR(String(sem),4)+' '+padR(String(ch),7)+' '+padR(String(st),8)+' '+one(u);}).join('')+`\nTotal updated credit hours: ${one(total)}`;
+if(r.extra)out+=`\n\n(${r.lines} lines: ${r.extra} line${r.extra>1?'s':''} after the last full course ${r.extra>1?'are':'is'} not read.)`;}
+catch(e){out=e.message+'\n(The program stops while reading the file, before display() runs.)';}
+byId('q3Out').textContent=out;}
+byId('q3File').addEventListener('input',q3);byId('q3Restore').onclick=()=>{byId('q3File').value=LECT;q3();};q3();
+
+// ---- Q4 dice games (browser random, same rules as the models)
+let g4=null;
+const die=()=>randInt(6)+1;
+function q4New(){const names=[byId('q4P1').value.trim()||'Player 1',byId('q4P2').value.trim()||'Player 2'],game=byId('q4Game').value;
+g4={game,names,scores:[0,0],p:0,winner:-1,turns:0,log:[game==='1'?'=== Game 1: two dice, doubles roll again, 100 or more wins ===':'=== Game 2: one dice, 6 rolls again, exactly 100 wins ===']};q4Show('New game: '+names[0]+' starts.');}
+function q4Turn(){if(!g4)q4New();if(g4.winner>=0)return;const p=g4.p,n=g4.names[p],sc=g4.scores;g4.turns++;
+if(g4.game==='1'){let again=true;while(again){const a=die(),b=die();sc[p]+=a+b;again=a===b&&sc[p]<100;g4.log.push(`${n} rolls ${a} and ${b} -> ${sc[p]}`+(again?'  (double: roll again)':''));}if(sc[p]>=100)g4.winner=p;}
+else{const f=die();let turn=f,detail='rolls '+f;if(f===6){const s=die();detail+=' and '+s;if(s===6){turn=0;detail+=' (6 again: no score)';}else turn=6+s;}if(sc[p]+turn>100)detail+=' (over 100: not counted)';else sc[p]+=turn;g4.log.push(`${n} ${detail} -> ${sc[p]}`);if(sc[p]===100)g4.winner=p;}
+if(g4.winner>=0){g4.log.push(`${n} wins with ${sc[p]} points!`);q4Show(`${n} wins after ${g4.turns} turns.`);}else{g4.p=1-p;q4Show(`${g4.names[g4.p]} to play.`);}}
+function q4Show(msg){byId('q4Out').textContent=g4.log.join('\n');byId('q4Out').scrollTop=1e9;byId('q4Say').textContent=msg;
+byId('q4Bars').replaceChildren(...g4.names.map((n,i)=>{const d=mk('div');d.style.margin='8px 0';d.append(mk('b',`${n}: ${g4.scores[i]}${g4.game==='2'?' / 100 exactly':' / 100'}`));const bar=mk('div',undefined,'rangebar');const fill=mk('div');fill.style.cssText=`position:absolute;top:0;bottom:0;left:0;width:${Math.min(100,g4.scores[i])}%;background:${i===g4.winner?'#087f83':'#175db0'};opacity:.75`;bar.style.position='relative';bar.style.height='16px';bar.style.background='#e4ebf3';bar.style.borderRadius='8px';bar.style.overflow='hidden';bar.appendChild(fill);d.appendChild(bar);return d;}));}
+byId('q4Turn').addEventListener('click',q4Turn);
+byId('q4Play').addEventListener('click',()=>{if(!g4||g4.winner>=0)q4New();let guard=0;while(g4.winner<0&&guard++<5000)q4Turn();});
+byId('q4New').addEventListener('click',q4New);['q4Game','q4P1','q4P2'].forEach(id=>byId(id).addEventListener('change',q4New));q4New();
+document.querySelectorAll(".downloadJava").forEach(b=>b.onclick=()=>download(programs[b.dataset.program],b.dataset.program));
+
+</script>
+</body>
+</html>

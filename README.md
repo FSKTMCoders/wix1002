@@ -12,7 +12,7 @@ Interactive course materials for **WIX1002 Fundamentals of Programming** at the 
 
 ## Available materials
 
-The website currently contains materials for **Weeks 1–11** in all three sections, with notice pages for the weeks that have no tutorial, lab or lecture: Week 6 has no tutorial or lab because it is the **release of the Viva 1 questions**, Week 8 has no lecture because it is the **online mid-semester test**, and Week 9 has no tutorial or lab because it is the **Viva 2 session**. Weeks 12–14 have availability pages and are marked **Coming soon**. The homepage's **NEW** banners currently highlight **Week 10**: the **Classes and Objects** lecture, **Tutorial 7**, and **Lab 7**.
+The website currently contains materials for **Weeks 1–12** in all three sections, with notice pages for the weeks that have no tutorial, lab or lecture: Week 6 has no tutorial or lab because it is the **release of the Viva 1 questions**, Week 8 has no lecture because it is the **online mid-semester test**, and Week 9 has no tutorial or lab because it is the **Viva 2 session**. Weeks 13–14 have availability pages and are marked **Coming soon**. The homepage's **NEW** banners currently highlight **Week 10**: the **Classes and Objects** lecture, **Tutorial 7**, and **Lab 7**.
 
 | Teaching week | Lecture | Tutorial | Lab |
 | --- | --- | --- | --- |
@@ -27,15 +27,16 @@ The website currently contains materials for **Weeks 1–11** in all three secti
 | 9 | [File Input and Output & Vibe Coding](https://fsktmcoders.github.io/wix1002/lectures/week9/) | Viva 2 session (no tutorial) | Viva 2 session (no lab) |
 | 10 | [Classes and Objects & Vibe Coding](https://fsktmcoders.github.io/wix1002/lectures/week10/) | [Tutorial 7 · File Input and Output](https://fsktmcoders.github.io/wix1002/tutorials/week10/) | [Lab 7 · File Input and Output](https://fsktmcoders.github.io/wix1002/labs/week10/) |
 | 11 | [Inheritance & Vibe Coding](https://fsktmcoders.github.io/wix1002/lectures/week11/) | [Tutorial 8 · Class](https://fsktmcoders.github.io/wix1002/tutorials/week11/) | [Lab 8 · Class](https://fsktmcoders.github.io/wix1002/labs/week11/) |
+| 12 | [Polymorphism & Vibe Coding](https://fsktmcoders.github.io/wix1002/lectures/week12/) | [Tutorial 9 · Inheritance](https://fsktmcoders.github.io/wix1002/tutorials/week12/) | [Lab 9 · Inheritance](https://fsktmcoders.github.io/wix1002/labs/week12/) |
 
-**Numbering:** tutorials and labs practise the previous week's lecture. Teaching Week 1 starts with Tutorial 0 and Lab 0; Week 2 contains Tutorial 1 and Lab 1; Week 3 contains Tutorial 2 and Lab 2; Week 4 contains Tutorial 3 and Lab 3; Week 5 contains Tutorial 4 and Lab 4. Week 6 is the Viva 1 week with no tutorial or lab, so from Week 7 the worksheet number is the teaching week minus 2: Week 7 contains Tutorial 5 and Lab 5, and Week 8 contains Tutorial 6 and Lab 6. Week 9 is the Viva 2 week, also with no tutorial or lab, so from Week 10 the worksheet number is the teaching week minus 3: Week 10 contains Tutorial 7 and Lab 7, and Week 11 contains Tutorial 8 and Lab 8. Website folders always follow the **teaching week**, so Tutorial 2 is at `tutorials/week3/`, and Lab 2 is at `labs/week3/`.
+**Numbering:** tutorials and labs practise the previous week's lecture. Teaching Week 1 starts with Tutorial 0 and Lab 0; Week 2 contains Tutorial 1 and Lab 1; Week 3 contains Tutorial 2 and Lab 2; Week 4 contains Tutorial 3 and Lab 3; Week 5 contains Tutorial 4 and Lab 4. Week 6 is the Viva 1 week with no tutorial or lab, so from Week 7 the worksheet number is the teaching week minus 2: Week 7 contains Tutorial 5 and Lab 5, and Week 8 contains Tutorial 6 and Lab 6. Week 9 is the Viva 2 week, also with no tutorial or lab, so from Week 10 the worksheet number is the teaching week minus 3: Week 10 contains Tutorial 7 and Lab 7, Week 11 contains Tutorial 8 and Lab 8, and Week 12 contains Tutorial 9 and Lab 9. Website folders always follow the **teaching week**, so Tutorial 2 is at `tutorials/week3/`, and Lab 2 is at `labs/week3/`.
 
 ## Learning features
 
 - Lectures include reading and teaching views, fullscreen and print controls, worked examples, interactive activities, self-checks, and guided AI-assisted programming exercises.
 - Tutorial 0 includes a 40-mark practice activity with feedback and saved progress. Later tutorials include planning exercises, answer checks, interactive models, and Java solutions.
-- Labs cover IDE setup, Git and GitHub, Java programs, visual explanations, and interactive calculation traces. Labs 2–8 also offer individual Java downloads and a ZIP of all the models; Lab 7 also provides its data files, and Tutorial 8 also offers a ZIP of its models.
-- Original worksheet PDFs are available from the tutorial and lab pages of Weeks 2–5, 7, 8, 10, and 11.
+- Labs cover IDE setup, Git and GitHub, Java programs, visual explanations, and interactive calculation traces. Labs 2–9 also offer individual Java downloads and a ZIP of all the models; Labs 7 and 9 also provide their data files, and Tutorials 8 and 9 also offer a ZIP of their models.
+- Original worksheet PDFs are available from the tutorial and lab pages of Weeks 2–5, 7, 8, and 10–12.
 - Selected activities save notes or progress in the current browser and provide exports. Browser activities illustrate behaviour; run Java programs separately using JDK 27.
 
 See the [student guide](docs/student-guide.md) for setup, saved progress, downloads, and the recommended study workflow.

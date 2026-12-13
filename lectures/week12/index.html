@@ -1,1 +1,753 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="WIX1002 Week 12 lectures materials."><title>Week 12 Lectures · WIX1002</title><link rel="stylesheet" href="../../assets/course.css"></head><body><header><div class="topbar"><a href="../../" aria-label="WIX1002 course home"><img class="logo" src="https://portal.um.edu.my/frontpage-umportal/assets/images/img-logo-UM-new.webp" alt="Universiti Malaya"></a><span class="courselabel">WIX1002 · LECTURES</span><nav class="topnav" aria-label="Course navigation"><a href="../../lectures/" aria-current="page">Lectures</a><a href="../../labs/">Labs</a><a href="../../tutorials/">Tutorials</a></nav></div></header><main><div class="placeholder"><div class="eyebrow">WIX1002 · LECTURES · WEEK 12</div><h1>Lecture notes<br><span>coming soon</span></h1><p>Week 12 lectures materials have not been released yet.</p><div class="actions"><a class="open" href="../">All weekly lectures</a><a class="secondary" href="../../">Course home</a></div></div></main><footer><span>Faculty Of Computer Science and Information Technology<br>Universiti Malaya</span><span>WIX1002 · Fundamentals of Programming</span></footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="WIX1002 Week 12 polymorphism for JDK 27: late and early binding, a dynamic-dispatch stepper, upcasting and safe downcasting with instanceof and pattern matching, clone and copy constructors, abstract classes and the rules javac checks, interfaces, abstract class or interface, Comparable and a compareTo sort stepper, inner, static nested, local and anonymous classes, common errors, and vibe coding review."><title>Week 12 · Polymorphism &amp; Vibe Coding · WIX1002</title><style>
+:root{--ink:#18304b;--navy:#092b58;--blue:#175db0;--teal:#087f83;--gold:#efbd44;--paper:#f5f8fc;--line:#d7e3ee;--muted:#51657b}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;font:18px/1.65 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}a{color:var(--blue)}button,input{font:inherit}button,a.button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ecad27;outline-offset:4px}header{height:82px;background:white;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 30px;border-bottom:1px solid var(--line);gap:20px}.brand{display:flex;align-items:center;gap:20px}.brand img{width:188px;height:55px;object-fit:contain}.brand small{font-size:13px;line-height:1.45;color:var(--muted);border-left:1px solid var(--line);padding-left:20px}.tools{display:flex;gap:8px;align-items:center}.secondary{background:white;border:1px solid #b7cce0;color:var(--navy);border-radius:8px;padding:8px 15px;font-size:14px}.button{background:var(--navy);color:white;border:0;border-radius:8px;padding:11px 20px;display:inline-block;text-decoration:none;font-size:16px}.progress{height:3px;background:var(--gold);position:fixed;top:81px;left:0;z-index:30;width:0}.layout{display:grid;grid-template-columns:275px minmax(0,1fr);max-width:1600px;margin:auto}aside{position:sticky;top:85px;height:calc(100vh - 85px);overflow:auto;padding:26px 20px 40px;border-right:1px solid var(--line)}aside h3{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin:0 12px 16px}nav a{display:flex;gap:12px;padding:10px 12px;font-size:13px;line-height:1.4;color:var(--muted);text-decoration:none;border-radius:7px}nav a span{font-weight:700;color:#899aaf}nav a:hover,nav a.active{background:#e5eef9;color:var(--navy)}main{min-width:0;padding:34px 45px 80px}.lesson{background:white;border:1px solid var(--line);border-radius:16px;padding:44px;margin-bottom:32px;box-shadow:0 4px 14px #15375504;scroll-margin-top:100px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:3px;color:var(--teal)}.eyebrow span{color:#8b9eb3}h2{font-size:clamp(30px,3vw,46px);line-height:1.2;letter-spacing:-1.2px;color:var(--navy);margin:14px 0 18px}h3{font-size:21px;line-height:1.35;color:var(--navy);margin:16px 0 10px}p{margin:12px 0}.lead{font-size:21px;line-height:1.55;color:var(--muted);margin-bottom:28px}.accent{color:var(--teal)}.instructor{font-size:22px;font-weight:650}.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}.bigidea{font-size:26px;line-height:1.4;margin:28px 0}.heroart{padding:35px;background:#edf5fb;border-radius:20px;text-align:center}.orbit{border:1px solid #b8cce0;border-radius:10px;background:white;padding:14px;font-size:18px;font-weight:600}.orbit.dark{color:white;background:var(--navy);border:0}.linkline{width:2px;height:25px;background:var(--teal);margin:auto}.heroart p{font-size:14px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}.cards article{border-top:3px solid var(--teal);padding:8px 19px 18px;background:#f4f8fc;border-radius:0 0 9px 9px}.cards p{margin-bottom:0}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin:22px 0}.split>div{min-width:0}.callout{border-left:4px solid var(--teal);background:#eaf7f5;border-radius:0 8px 8px 0;padding:18px 22px;margin:24px 0}.activity{border:1px solid #eed58e;background:#fff9e8;padding:20px 24px;border-radius:10px;margin:24px 0}.activity>b{color:#80601a}.note,.source{font-size:14px;color:var(--muted);margin:20px 0}.note{padding-top:15px;border-top:1px solid var(--line)}pre{background:#102943;color:#e4f2ff;border-radius:10px;padding:22px;overflow:auto;font:15px/1.8 Consolas,"Courier New",monospace;tab-size:4;margin:15px 0}code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:#eaf0f7;padding:2px 5px;border-radius:4px;color:#164880}pre code{background:none;padding:0;color:inherit;font-size:inherit}.tablewrap{overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:16px;text-align:left}th{background:#edf3fa;color:var(--navy);font-size:13px;letter-spacing:.3px}th,td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600}details{border:1px solid var(--line);border-radius:8px;margin:15px 0;background:#fbfdff}summary{cursor:pointer;font-weight:600;padding:15px 19px;color:var(--navy)}details>div,details>p,details>pre{margin:0;padding:0 20px 20px}details>pre{margin:10px 20px 20px;padding:16px}ul,ol{padding-left:24px}li{padding-left:5px;margin:8px 0}.steps{list-style:none;counter-reset:step;padding:0}.steps li{counter-increment:step;position:relative;border-bottom:1px solid var(--line);padding:16px 0 16px 58px;margin:0}.steps li::before{content:counter(step);position:absolute;left:0;top:18px;width:34px;height:34px;border-radius:50%;background:#e7f1fb;color:var(--blue);font-weight:700;text-align:center;line-height:34px}.steps p{margin:5px 0}.ipo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.ipo article{background:#edf4fb;padding:22px;border-radius:12px}.ipo article:nth-child(2){background:#e9f7f4}.ipo article:nth-child(3){background:#fff6da}.ipo span{font-size:12px;letter-spacing:2px;font-weight:700}.ipo label{display:block;font-size:14px}.ipo input{width:100%;border:1px solid #b9cddd;border-radius:6px;padding:10px;background:white}.result{font-size:23px;font-weight:700;color:var(--navy);display:block;margin-top:20px;overflow-wrap:anywhere}.symbols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;text-align:center;font-size:14px}.symbols svg{width:100%;height:90px;fill:#edf4fb;stroke:#175db0;stroke-width:2}.symbols p{margin:5px 0}.flowchart{width:100%;max-height:650px;background:#f7faff;border-radius:12px;padding:10px}.flowchart rect,.flowchart g path{fill:#e4f1fa;stroke:#244f80;stroke-width:2}.flowchart g:has(path) path{fill:#edf8f1}.flowchart text{font:17px "Segoe UI",sans-serif;fill:#18304b}.flowchart .arrow{fill:none;stroke:#244f80;stroke-width:2}.tint{background:#eef4fa;padding:20px;border-radius:10px}.quizitem{padding:24px 0;border-bottom:1px solid var(--line)}.quizitem h3{font-size:19px}.answers{display:grid;gap:8px}.answers button{text-align:left;background:white;border:1px solid #bfd2e4;border-radius:7px;padding:12px 16px;color:var(--ink);font-size:16px}.answers button.selected{border:2px solid var(--blue);background:#eef5ff}.feedback{font-size:16px;padding:12px 0}.correct{color:#076d50}.incorrect{color:#8c431c}.bottomnav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);padding:10px 30px;display:none;align-items:center;justify-content:center;gap:22px;z-index:30}.bottomnav span{font-size:14px;color:var(--muted)}body.teach .layout{display:block;max-width:1250px}body.teach aside{display:none}body.teach main{padding:26px 35px 95px}body.teach .lesson{display:none;margin:0;min-height:calc(100vh - 215px)}body.teach .lesson.current{display:block}body.teach .bottomnav{display:flex}body.teach h2{font-size:42px}footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 50px}#menuButton{display:none}
+@media(max-width:1100px){.layout{grid-template-columns:230px minmax(0,1fr)}main{padding:25px}.lesson{padding:30px}.three,.ipo{grid-template-columns:1fr}.three pre{font-size:14px}.hero{grid-template-columns:1fr}.heroart{display:none}.symbols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){body{font-size:17px}header{padding:10px 15px;height:76px}.brand img{width:145px;height:48px}.brand small{display:none}.tools{gap:5px}.secondary{padding:7px 9px;font-size:12px}.progress{top:75px}#menuButton{display:block}.layout{display:block}aside{display:none;position:fixed;top:76px;left:0;background:white;z-index:19;width:min(340px,90vw);height:calc(100vh - 76px)}body.menu-open aside{display:block}main{padding:18px 12px 50px}.lesson{padding:24px 19px;border-radius:10px}.cards,.split{grid-template-columns:1fr;gap:16px}h2,body.teach h2{font-size:31px}.lead{font-size:19px}.symbols{grid-template-columns:repeat(2,1fr)}body.teach main{padding:18px 12px 90px}.bottomnav{padding:10px}pre{font-size:13px;padding:16px}th,td{padding:12px;font-size:14px}.instructor{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,aside,.tools,.progress,.bottomnav,footer,.button,.secondary{display:none!important}.layout{display:block}main{padding:0}.lesson,body.teach .lesson{display:block!important;min-height:0;border:0;box-shadow:none;padding:16px 0;margin:0 0 30px;break-inside:auto}h2{font-size:27px}.lead{font-size:17px}body{background:white;font-size:13px}pre{white-space:pre-wrap;background:#f0f4f9;color:#162c43;font-size:11px}h2,h3,summary{break-after:avoid}tr,pre,.cards article,.activity{break-inside:avoid}.flowchart{max-height:430px}details>div,details>p{display:block}.heroart{display:none}table{font-size:12px}.quizitem{break-inside:avoid}}
+
+/* Larger lecture typography and explicit form contrast. */
+:root{color-scheme:light}body{font-size:22px;line-height:1.65}.layout{max-width:1800px;grid-template-columns:270px minmax(0,1fr)}main{padding:32px}.lesson{padding:40px}h2,body.teach h2{font-size:clamp(38px,3.5vw,54px)}h3{font-size:26px}.lead{font-size:26px}.instructor{font-size:27px}.bigidea{font-size:31px}.eyebrow{font-size:15px}nav a{font-size:16px}nav a span{font-size:14px}.note,.source{font-size:18px}.brand small{font-size:15px}.secondary{font-size:16px}.button{font-size:20px}.bottomnav span{font-size:18px}pre{font-size:19px;line-height:1.8}table{font-size:20px}th{font-size:17px}.symbols{font-size:19px}.symbols svg{height:110px}.result{font-size:30px}.ipo label{font-size:19px}.ipo span{font-size:16px}.quizitem h3{font-size:24px}.answers button,.feedback{font-size:21px}.orbit{font-size:23px}.heroart p{font-size:18px}.flowchart text{font-size:20px}body.teach .layout{max-width:1600px}.three{grid-template-columns:1fr}.three article{display:grid;grid-template-columns:1fr 1.5fr;column-gap:25px}.three article h3{grid-column:1;grid-row:1}.three article p{grid-column:1;grid-row:2}.three article pre{grid-column:2;grid-row:1 / span 3;font-size:19px;white-space:pre-wrap}.ipo input,.circlelab input{color:#092b58!important;-webkit-text-fill-color:#092b58!important;caret-color:#092b58;opacity:1;color-scheme:light;background:#fff!important;border:2px solid #829fbc;border-radius:8px;font:700 27px/1.4 "Segoe UI",Arial,sans-serif;width:100%;min-height:64px;padding:12px 16px}.ipo input::selection,.circlelab input::selection{background:#cfe5ff;color:#092b58}input:focus-visible{outline:3px solid #e4af29;outline-offset:3px}#screenStatus:not(:empty){position:fixed;top:90px;right:25px;max-width:420px;background:#fff7df;border:1px solid #e3c471;padding:15px;z-index:100;font-size:18px;border-radius:8px}.newvisual{background:#f3f8fe;border:1px solid #cbdced;border-radius:15px;padding:26px;margin:28px 0 34px}.newvisual>svg{display:block;width:100%;height:auto}.newvisual figcaption{font-size:18px;color:#4d647c;margin-top:20px;line-height:1.6}.vtitle{font:700 23px "Segoe UI",Arial,sans-serif;fill:#092b58}.vsub{font:20px "Segoe UI",Arial,sans-serif;fill:#3d5872}.visualkicker,.languagevisual span,.javajourney span,.aiworkflow span,.formularesult span{font-size:15px;color:#087f83;letter-spacing:1.3px;font-weight:700;display:block;margin-bottom:10px}.languagevisual,.javajourney,.aiworkflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.languagevisual>div,.javajourney>div,.aiworkflow>div{padding:20px;background:#fff;border:1px solid #cfdeee;border-radius:10px;min-width:0}.languagevisual strong,.javajourney strong,.aiworkflow strong{display:block;font-size:25px;color:#092b58;margin-bottom:15px}.languagevisual code,.javajourney code{display:block;overflow-wrap:anywhere;font-size:18px;margin-bottom:15px}.languagevisual p,.aiworkflow p{font-size:20px}.languagevisual figcaption{grid-column:1 / -1}.binary{font:23px Consolas,monospace;letter-spacing:2px;color:#175db0;padding:8px;background:#eef5fd}.javajourney small{font-size:19px;display:block;color:#4d647c}.javajourney small code{display:inline;font-size:inherit}.platforms{margin:20px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px;font-size:20px}.platforms span{padding:8px 20px;border:1px solid #aac6e1;border-radius:6px;background:#fff}.selectionlab,.circlelab{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.selectionlab figcaption,.circlelab figcaption{grid-column:1 / -1}.selectionlab label,.circlelab label{font-size:22px;font-weight:600;display:block}.selectionlab input{width:100%;margin:22px 0 4px;accent-color:#175db0;min-height:25px}.rangelabels{display:flex;justify-content:space-between;font-size:18px}.decisionoutput{border-left:4px solid #087f83;padding:20px;background:#e2f5ee;border-radius:0 12px 12px 0}.decisionoutput strong{display:block;font-size:27px;margin:15px 0}.decisionoutput p{font-size:20px}.classframe{padding:22px;border:3px solid #175db0;border-radius:12px;color:#175db0}.methodframe{padding:20px;border:3px solid #087f83;border-radius:10px;margin-top:18px;color:#087f83}.statementframe{padding:18px;border-left:5px solid #bb870b;background:#fff6d9;color:#18304b;margin-top:18px}.statementframe code{font-size:22px;overflow-wrap:anywhere}.statementframe p{font-size:20px}.feedbackstrip{background:#e1f2ed;border-left:5px solid #087f83;padding:18px;margin-top:20px;font-size:21px}.circlelab svg{width:100%;height:auto}.formularesult{padding:18px;background:white;border-radius:9px;margin-top:18px;border:1px solid #cbdced}.formularesult output{font-size:28px;font-weight:700;color:#092b58}#circleFeedback{font-size:19px}.heroart{display:block}
+@media(max-width:1200px){.languagevisual,.javajourney,.aiworkflow{grid-template-columns:1fr}.languagevisual figcaption{grid-column:1}.newvisual>svg{min-width:650px}.newvisual:has(>svg){overflow-x:auto}.ipo{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.heroart{padding:20px}.newvisual .vsub{font-size:21px}.symbols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){body{font-size:20px}header{height:auto;min-height:112px;flex-wrap:wrap;padding:10px 14px;gap:9px}.brand{width:100%}.brand img{width:165px;height:45px}.tools{width:100%;justify-content:space-between}.secondary{font-size:13px;padding:7px 9px}.progress{top:111px}aside{top:112px;height:calc(100vh - 112px)}html{scroll-padding-top:128px}.lesson{scroll-margin-top:128px;padding:25px 20px}main{padding:16px 12px}.lead{font-size:23px}h2,body.teach h2{font-size:36px}h3{font-size:25px}.instructor{font-size:23px}.bigidea{font-size:26px}pre{font-size:17px}.note,.source{font-size:17px}th,td{font-size:18px;padding:12px}.selectionlab,.circlelab{grid-template-columns:1fr}.selectionlab figcaption,.circlelab figcaption{grid-column:1}.three article{display:block}.three article pre{font-size:17px}.newvisual{padding:18px;margin:25px 0}.statementframe code{font-size:17px}.classframe,.methodframe{padding:15px}.heroart p{font-size:18px}.symbols{font-size:17px;grid-template-columns:repeat(2,1fr)}.button{font-size:18px}body.teach main{padding-bottom:100px}.bottomnav span{font-size:16px}}
+@media print{.newvisual{break-inside:avoid;padding:15px;margin:16px 0}.newvisual>svg{min-width:0;max-height:240px}.newvisual figcaption{font-size:11px}.languagevisual,.javajourney,.aiworkflow{grid-template-columns:repeat(3,1fr)}.languagevisual strong,.javajourney strong,.aiworkflow strong{font-size:16px}.newvisual p,.newvisual small{font-size:12px}.newvisual span,.languagevisual code,.javajourney code{font-size:10px}body{font-size:13px}h2,body.teach h2{font-size:27px}h3{font-size:18px}.lead{font-size:17px}table,th,td{font-size:12px}pre,.three article pre{font-size:11px}.note{font-size:11px}.circlelab{grid-template-columns:1fr 1fr}.formularesult output{font-size:18px}.ipo input,.circlelab input{font-size:18px;min-height:40px}#screenStatus{display:none}}
+.facultyname{font-size:25px;line-height:1.55;color:var(--navy);margin:0 0 25px}.facultyname strong{font-weight:700;display:inline-block;margin-top:8px}@media(max-width:760px){.facultyname{font-size:22px}}@media print{.facultyname{font-size:17px}}.coursehome{display:inline-block;color:#087f83;font-size:20px;font-weight:650;text-decoration:none;margin:0 0 22px;padding:8px 0}body.teach .coursehome{font-size:18px;margin-bottom:8px}@media print{.coursehome{display:none}}
+input[type=number],select{color:#092b58;background:#fff;border:2px solid #829fbc;border-radius:8px;font:700 25px/1.4 Arial;padding:12px;width:100%;max-width:340px;display:block;margin:12px 0}input[type=checkbox]{width:23px;height:23px;accent-color:#087f83;vertical-align:middle;margin-right:8px}label{font-size:22px;display:block}.controls{display:flex;flex-wrap:wrap;gap:25px}.trace{display:grid;gap:10px;margin:20px 0}.trace div{padding:12px 16px;border-left:4px solid #9fb3c9;background:#e9f0f7;font-size:21px}.trace div.taken{border-color:#087f83;background:#e2f4ee}.trace div.skipped{opacity:.65}.prompt{border:1px solid #cbdced;background:#f0f6fd;border-radius:12px;padding:25px}.download{margin-bottom:15px}pre{tab-size:4}.heroart .cards{font-size:20px}body.teach .lesson{height:auto} @media print{details{break-inside:auto}.download{display:none}.trace{display:block}}@media(max-width:760px){header{height:125px;display:grid;grid-template-columns:1fr;gap:4px;padding:8px 15px}.brand img{height:45px}.tools{display:flex;justify-content:flex-start;gap:5px}.tools .secondary{font-size:12px;padding:7px 8px}.progress{top:124px}aside{top:125px;height:calc(100vh - 125px)}.lesson{scroll-margin-top:140px}html{scroll-padding-top:140px}.controls{display:block}.controls label{margin:10px 0}.trace div{font-size:18px}label{font-size:20px}}
+@media print{body{font-size:13px}.lead{font-size:17px}h2,body.teach h2{font-size:27px}h3{font-size:18px}pre{font-size:11px}th,td{font-size:12px}.eyebrow,.note,.source{font-size:11px}.newvisual{padding:12px}.result{font-size:17px}.trace div{font-size:13px}.facultyname,.instructor{font-size:17px}input[type=number],select{font-size:15px}.cards{display:block}.cards article{margin-bottom:12px}}
+
+.countcells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:20px 0}.countcells span{display:block;text-align:center;padding:10px 0;border-radius:6px;font-weight:700;border:2px solid #b7cce0;background:#fff;color:#092b58}.countcells .added,.labelgrid .added{background:#e2f4ee;border-color:#087f83}.countcells .jump,.labelgrid .jump{background:#fff1d0;border-color:#bb870b}.countcells .skipped,.labelgrid .skipped{opacity:.45;background:#eef2f6}.labelgrid{display:grid;grid-template-columns:repeat(5,34px);grid-auto-rows:22px;gap:4px;margin:20px 0}.labelgrid span{border:2px solid #b7cce0;border-radius:4px;background:#fff}.newvisual>svg.compact{min-width:0;max-width:380px;margin:auto}#bugCode{min-height:150px}.controls input[type=number]{max-width:200px}.controls select{max-width:200px}#sentinelInput{color:#092b58;background:#fff;border:2px solid #829fbc;border-radius:8px;font:700 25px/1.4 Consolas,monospace;padding:12px;width:100%;margin:12px 0}@media(max-width:760px){.countcells{grid-template-columns:repeat(5,minmax(0,1fr))}#sentinelInput{font-size:19px}}@media print{.countcells span{padding:4px 0;font-size:12px}.labelgrid{grid-template-columns:repeat(5,20px);grid-auto-rows:12px}#sentinelInput{font-size:13px}}
+
+p code,li code,.callout code,.note code,td code{overflow-wrap:anywhere}.arr{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.arr span{min-width:62px;text-align:center;border:2px solid #b7cce0;border-radius:7px;background:#fff;padding:6px 6px 4px;font:700 22px/1.3 Consolas,"Courier New",monospace;color:#092b58}.arr span small{display:block;font:600 14px/1.3 "Segoe UI",Arial,sans-serif;color:#51657b}.arr span.hit{background:#e2f4ee;border-color:#087f83}.arr span.cmp{background:#fff1d0;border-color:#bb870b}.arr span.swap{background:#ffe3d6;border-color:#c0562a}.arr span.sorted{background:#e5eef9;border-color:#175db0}.arr span.final{color:#175db0;border-color:#175db0;background:#e5eef9}.arr span.out{opacity:.38}.arr span.bad{background:#fde6e1;border-color:#b5432a}.arr.small{gap:4px}.arr.small span{min-width:34px;font-size:16px;padding:3px 4px}.passes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.passes .arr{margin:6px 0;flex-wrap:nowrap}.passes .arr span{min-width:46px;font-size:19px}.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:17px;color:var(--muted);margin-top:10px}.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;border:2px solid;vertical-align:-2px;margin-right:6px}.grid2d{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:6px;max-width:640px;margin:15px 0}.grid2d .hdr{font-size:15px;color:#51657b;text-align:center;align-self:center;font-weight:600}.grid2d button{border:2px solid #b7cce0;border-radius:7px;background:#fff;padding:10px 4px;font:700 20px Consolas,monospace;color:#092b58}.grid2d button.rowsel{background:#eef5ff}.grid2d button.colsel{background:#f3f8ee}.grid2d button.hit{background:#e2f4ee;border-color:#087f83}.ragged>div{margin:4px 0;font-size:18px}.clock{display:grid;gap:10px}.clock div{font:19px/1.5 Consolas,monospace;background:#102943;color:#e4f2ff;padding:12px 16px;border-radius:8px;overflow-wrap:anywhere}.clock b{color:#efbd44;font:600 15px "Segoe UI",Arial,sans-serif;display:block}input[type=text]{color:#092b58;background:#fff;border:2px solid #829fbc;border-radius:8px;font:700 22px/1.4 Consolas,monospace;padding:12px;width:100%;display:block;margin:12px 0}textarea.inputbox{width:100%;min-height:130px;font:700 21px/1.5 Consolas,monospace;color:#092b58;border:2px solid #829fbc;border-radius:8px;padding:12px;background:#fff;margin:12px 0}.controls>div{min-width:0}select{max-width:100%!important}
+@media(max-width:760px){.arr span{min-width:44px;font-size:18px}.passes{grid-template-columns:1fr}.passes .arr span{min-width:38px;font-size:16px}.grid2d button{font-size:16px;padding:8px 2px}input[type=text],textarea.inputbox{font-size:18px}}
+@media print{.arr span{font-size:12px;min-width:28px;padding:2px}.arr span small{font-size:9px}.passes .arr span{font-size:12px;min-width:28px}.grid2d button{font-size:12px;padding:3px}.clock div{font-size:11px;background:#f0f4f9;color:#162c43}input[type=text],textarea.inputbox{font-size:13px;min-height:0}.legend{font-size:11px}}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.parts span{background:#fff;border:2px solid #b7cce0;border-radius:9px;padding:10px 12px;font-weight:600;color:#092b58;font-size:16px}.parts b{display:inline-block;width:26px;height:26px;border-radius:50%;background:#087f83;color:#fff;text-align:center;line-height:26px;margin-right:8px;font-size:14px}
+.memory{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}.memref{display:flex;gap:8px;align-items:center;font:700 20px Consolas,monospace;color:#092b58;padding-top:10px}.memrows>div{display:flex;gap:10px;align-items:center;margin:4px 0}.memrows>div>span{color:#51657b}.memrows .arr{margin:4px 0}.memory figcaption{flex-basis:100%}
+table.mini{font-size:15px}table.mini td,table.mini th{padding:8px 10px}
+.grid2d>span:not(.hdr){border:2px solid #b7cce0;border-radius:7px;background:#fff;padding:8px 4px;font:700 20px Consolas,monospace;color:#092b58;text-align:center}.grid2d>span small{display:block;font:600 13px "Segoe UI",Arial,sans-serif;color:#51657b}.grid2d>span.rowsel{background:#eef5ff}.grid2d>span.hit{background:#e2f4ee;border-color:#087f83}.grid2d.tot{grid-template-columns:auto repeat(3,minmax(0,1fr));max-width:560px}.grid2d.four{grid-template-columns:auto repeat(4,minmax(0,1fr));max-width:520px}.grid2d button.hdrbtn{font:600 14px "Segoe UI",Arial,sans-serif;padding:8px 6px;background:#edf3fa}.grid2d button.hdrbtn.on{background:#fff1d0;border-color:#bb870b}
+.passtable td{vertical-align:middle}.passtable .arr{margin:0}
+.bars{display:grid;gap:8px;margin-top:16px}.bars div{display:grid;grid-template-columns:minmax(120px,240px) 1fr auto;gap:10px;align-items:center;font-size:14px}.bars i{display:block;height:16px;background:#175db0;border-radius:4px}.bars b{font:600 14px Consolas,monospace}
+.rangebar{position:relative;height:22px;background:#e4ebf3;border-radius:11px;margin:18px 0 6px;overflow:hidden}.rangebar.slim{height:10px;margin:4px 0 12px}#gRange,#bvRange{position:absolute;top:0;bottom:0;background:#087f83;opacity:.75;transition:left .35s,width .35s}#gMark{position:absolute;top:-2px;bottom:-2px;width:4px;background:#bb870b}
+tr.hitrow td{background:#e2f4ee;font-weight:700}tr.cmprow td{background:#fff9e8}
+.stepgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}.stepgrid>div{min-width:0}
+pre.codelines{padding:14px 0;font-size:14px;line-height:1.55;white-space:pre}pre.codelines .line{display:block;padding:1px 16px;border-left:4px solid transparent}pre.codelines .line.now{background:#2d4a6b;border-left-color:#efbd44;color:#fff}
+.vars{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.vars span{background:#fff;border:1px solid #b7cce0;border-radius:7px;padding:5px 10px;font:700 17px Consolas,monospace;color:#092b58}.vars small{display:block;font:600 12px "Segoe UI",Arial,sans-serif;color:#51657b}
+.holdbox{display:inline-block;border:2px dashed #c0562a;border-radius:8px;padding:6px 12px;font:600 15px "Segoe UI",Arial,sans-serif;color:#8c431c;background:#fff}.holdbox span{font:700 20px Consolas,monospace;margin-left:6px}
+.say{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid #087f83;background:#e2f4ee;font-size:19px;line-height:1.5;color:#123}
+.ask{border:1px solid #eed58e;background:#fff9e8;border-radius:10px;padding:14px 18px;margin:14px 0}.ask>b{display:block;margin-bottom:10px;color:#5d4612}
+.qline{font-size:19px;font-weight:600;color:#092b58}.emptyrow{font-size:14px;color:#51657b;margin:4px 0}.result.bad{color:#8c431c}
+.arr.ptrs span small{white-space:nowrap}
+@media(max-width:900px){.stepgrid{grid-template-columns:1fr}}
+@media(max-width:760px){.parts{grid-template-columns:1fr}.grid2d>span:not(.hdr){font-size:16px;padding:6px 2px}.bars div{grid-template-columns:1fr;gap:4px}.say{font-size:16px}.vars span{font-size:15px}pre.codelines{font-size:12px}}
+@media print{.grid2d>span:not(.hdr){font-size:12px;padding:3px}.vars span{font-size:11px}.say{font-size:12px}pre.codelines{font-size:10px}.ask,.controls button{display:none}}
+/* Week 7 · methods visuals */
+.anat{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.anat button{font:700 22px/1.3 Consolas,"Courier New",monospace;border:2px solid #b7cce0;border-radius:8px;background:#fff;color:#092b58;padding:8px 12px}.anat button[aria-pressed=true]{background:#fff1d0;border-color:#bb870b}
+.frames{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}.frame{border:2px solid #b7cce0;border-radius:10px;background:#fff;padding:8px 12px}.frame>b{font:700 17px Consolas,monospace;color:#175db0}.frame.top{border-color:#087f83;box-shadow:0 0 0 3px #e2f4ee}.frame .vars{margin-top:6px}.vars span.chg{background:#e2f4ee;border-color:#087f83}.frame .fnote{display:block;font-size:14px;color:#51657b;margin-top:4px}
+.heap{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}.hobj{border:2px dashed #175db0;border-radius:10px;background:#fff;padding:8px 12px}.hobj>b{display:block;font:700 15px Consolas,monospace;color:#175db0}.hobj.gone{opacity:.45;border-color:#9fb3c9}.hobj .arr{margin:6px 0 0}.hobj .vars{margin-top:6px}.hobj .str{font:700 19px Consolas,monospace;color:#092b58;margin-top:4px;padding:2px 6px;border-radius:5px}.hobj .str.hit{background:#e2f4ee}
+pre.console{background:#102943;color:#e4f2ff;font:16px/1.6 Consolas,"Courier New",monospace;border-radius:8px;padding:10px 14px;min-height:46px;white-space:pre-wrap;margin:6px 0}
+.argmap{display:grid;gap:10px}.argmap code{font-size:21px;display:inline-block;padding:8px 12px;background:#fff;border:1px solid #cfdeee;overflow-wrap:anywhere}.argmap i{font-style:normal;padding:1px 5px;border-radius:5px}.argmap i.a1{background:#fff1d0;outline:2px solid #bb870b}.argmap i.a2{background:#e2f4ee;outline:2px solid #087f83}.argarrow{color:#51657b;font-weight:700;font-size:18px}
+.memline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}.cellbox,.objbox{display:inline-block;border:2px solid #175db0;border-radius:9px;background:#fff;padding:6px 14px;font:700 22px Consolas,monospace;color:#092b58;text-align:center}.cellbox small,.objbox small{display:block;font:600 14px "Segoe UI",Arial,sans-serif;color:#51657b}.objbox{border-style:dashed}.memline .arrow{font-size:28px;color:#087f83;font-weight:700}
+.chart{display:grid;gap:14px;justify-items:center}.chart .node{border:2px solid #175db0;border-radius:10px;background:#fff;padding:8px 14px;font:700 17px Consolas,monospace;color:#092b58;text-align:center}.chart .node small{display:block;font:500 14px "Segoe UI",Arial,sans-serif;color:#51657b}.chart .root{background:#092b58;color:#fff;border-color:#092b58}.chart .root small{color:#d6e4f3}.chart .kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;width:100%;border-top:3px solid #9fb3c9;padding-top:14px}.chart .leaf{margin-top:10px;border-style:dashed}
+.srline{font:600 17px Consolas,"Courier New",monospace;white-space:pre}.say.bad{border-left-color:#b5432a;background:#fde6e1}
+.callcheck .quizitem{padding:12px 0}.callcheck .quizitem pre{margin:6px 0 10px}.callcheck .answers{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.callcheck .answers{grid-template-columns:1fr}}
+@media(max-width:760px){.chart .kids{grid-template-columns:1fr}.chart .node{overflow-wrap:anywhere}.anat button{font-size:17px;padding:6px 9px}.argmap code{font-size:16px}.cellbox,.objbox{font-size:18px}.srline{font-size:13px}pre.console{font-size:14px}}
+@media print{.frame>b,.hobj>b{font-size:11px}.anat button{font-size:12px;padding:2px 5px}.argmap code,.cellbox,.objbox{font-size:12px}.chart .node{font-size:11px}.chart .node small{font-size:9px}pre.console{font-size:10px;background:#f0f4f9;color:#162c43}.srline{font-size:10px}.stepper .controls,.ask{display:none}}
+/* Week 11 · inheritance visuals */
+.objrow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:start;margin-top:12px}.objrow>div{min-width:0}
+.tree{display:grid;gap:12px;justify-items:center;margin:8px 0}.tree .node{border:2px solid #175db0;border-radius:10px;background:#fff;padding:8px 14px;font:700 18px Consolas,monospace;color:#092b58;text-align:center;cursor:pointer}.tree .node small{display:block;font:500 14px "Segoe UI",Arial,sans-serif;color:#51657b}.tree .node.root{background:#eef2f6;border-color:#9fb3c9;color:#51657b}.tree .node.sel{background:#fff1d0;border-color:#bb870b}.tree .kids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;border-top:3px solid #9fb3c9;padding-top:12px}.tree .arrowup{color:#51657b;font:600 15px "Segoe UI",Arial,sans-serif}
+table.members td{font-family:Consolas,monospace}table.members td.own{color:#087f83;font-weight:700}table.members td.inh{color:#175db0}table.members td.ovr{color:#8c431c;font-weight:700}table.members td.hid{color:#8b9eb3}
+.cmpgrid td.yes{color:#076d50;font-weight:700}.cmpgrid td.no{color:#8c431c;font-weight:700}.cmpgrid td{font-family:Consolas,monospace}
+.verdict{display:block;margin-top:12px;padding:12px 16px;border-radius:8px;font:600 18px/1.5 "Segoe UI",Arial,sans-serif}.verdict.ok{background:#e2f4ee;border-left:4px solid #087f83;color:#123}.verdict.err{background:#fde6e1;border-left:4px solid #b5432a;color:#5a2414}
+.oplist{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.oplist button{font:700 16px Consolas,"Courier New",monospace}
+.access td{text-align:center;font-family:Consolas,monospace}.access td:first-child{text-align:left}.access td.y{color:#076d50;font-weight:700}.access td.n{color:#8c431c}
+.quizitem h3,.say,.verdict,.answers button{overflow-wrap:anywhere}
+@media(max-width:900px){.objrow{grid-template-columns:1fr}}
+@media(max-width:760px){.tree .node{font-size:15px;padding:6px 8px}.tree .kids{grid-template-columns:1fr}.oplist button{font-size:14px;padding:6px 8px}.verdict{font-size:16px}}
+@media print{.oplist{display:none}.tree .node{font-size:11px}.verdict{font-size:11px}}
+</style></head><body><header><div class="brand"><img src="https://portal.um.edu.my/frontpage-umportal/assets/images/img-logo-UM-new.webp" alt="Universiti Malaya logo"><small>WIX1002<br>Fundamentals of Programming</small></div><div class="tools"><button class="secondary" id="menuButton">Contents</button><button class="secondary" id="teachButton" aria-pressed="false">Teach mode</button><button class="secondary" id="fullscreenButton" aria-pressed="false">Fullscreen</button><button class="secondary" id="printButton">Print / PDF</button></div></header><div id="screenStatus" role="status" aria-live="polite"></div><div class="progress"></div><div class="layout"><aside><h3>Week 12 · Polymorphism</h3><nav><a href="#s1"><span>01</span>Polymorphism &amp; Vibe Coding</a><a href="#s2"><span>02</span>Learning outcomes and lesson route</a><a href="#s3"><span>03</span>Part A · One call, many behaviours</a><a href="#s4"><span>04</span>Binding: early and late</a><a href="#s5"><span>05</span>Step through late binding</a><a href="#s6"><span>06</span>Upcasting and safe downcasting</a><a href="#s7"><span>07</span>Part B · Copying objects: clone</a><a href="#s8"><span>08</span>Part C · Abstract classes</a><a href="#s9"><span>09</span>Abstract rules javac checks</a><a href="#s10"><span>10</span>Part D · Interfaces: a contract</a><a href="#s11"><span>11</span>Abstract class or interface?</a><a href="#s12"><span>12</span>The Comparable interface</a><a href="#s13"><span>13</span>Step through a compareTo sort</a><a href="#s14"><span>14</span>Part E · Inner classes</a><a href="#s15"><span>15</span>Four kinds of nested class</a><a href="#s16"><span>16</span>Practice: predict the output</a><a href="#s17"><span>17</span>Common polymorphism errors</a><a href="#s18"><span>18</span>Vibe coding: specify, then review</a><a href="#s19"><span>19</span>Self-check and exit ticket</a><a href="#s20"><span>20</span>Key takeaways, practice, and references</a></nav></aside><main><a class="coursehome" href="../">← All weekly lectures</a><section id="s1" class="lesson"><div class="eyebrow">WEEK 12 <span>/ 01</span></div><h2>Polymorphism &amp; Vibe Coding</h2><p class="lead">Week 12 · WIX1002 Fundamentals of Programming · JDK 27</p><div class="hero"><div><p class="facultyname">Faculty Of Computer Science and Information Technology<br><strong>Universiti Malaya</strong></p><p class="instructor">Ts. Dr. Mohamad Hazim Md Hanif</p><p>Year 1 · Semester 1 · Bachelor of Computer Science</p><p class="bigidea">One remote control, one “on” button: the TV starts the movie, the air conditioner starts cooling, the radio plays music. Polymorphism lets one method call mean the right thing for each kind of object, decided while the program runs.</p><a class="button" href="#s2">Start the lecture</a></div><div class="heroart"><div class="orbit dark">Animal a = new Dog(); a.makeSound();</div><div class="linkline"></div><div class="parts"><span><b>A</b>Late binding and casting</span><span><b>B</b>Copying with clone</span><span><b>C</b>Abstract classes</span><span><b>D</b>Interfaces and Comparable</span><span><b>E</b>Inner classes</span></div><p>Write the call once; let each object answer in its own way.</p></div></div></section><section id="s2" class="lesson"><div class="eyebrow">WEEK 12 <span>/ 02</span></div><h2>Learning outcomes and lesson route</h2><p class="lead">From “a subclass can override” to “one call, many behaviours”.</p><ol><li>Explain polymorphism, binding, early binding and late (dynamic) binding, and say which methods are not late-bound.</li><li>Trace which method runs when a base-class variable refers to a derived-class object.</li><li>Upcast automatically and downcast safely with <code>instanceof</code> and pattern matching.</li><li>Copy objects with a copy constructor and a <code>clone</code> method, and explain why <code>clone</code> keeps the object's real class.</li><li>Define abstract classes and abstract methods, and apply the rules javac checks.</li><li>Define and implement interfaces, including constants, several interfaces per class, and <code>Comparable&lt;T&gt;</code>.</li><li>Use regular inner, static nested, local and anonymous classes, and choose between them.</li><li>Review an AI-generated hierarchy that uses an abstract class and an interface.</li></ol><div class="callout">Route: Week 11 recap → <b>A</b> one call, many behaviours, early and late binding, a dispatch stepper, safe downcasting → <b>B</b> <code>clone</code> and copy constructors → <b>C</b> abstract classes and a rule checker → <b>D</b> interfaces, abstract class or interface, <code>Comparable</code> and a <code>compareTo</code> sort stepper → <b>E</b> inner classes → practice, errors → vibe coding review → self-check.</div><div class="activity"><b>Try it first · Week 11 recap</b><p>Week 11 recap. <code>Employee e = new HourlyEmployee("Aina", "S101", 12.5, 80);</code> Which class's <code>getPay()</code> runs for <code>e.getPay()</code>, and does <code>e.getHours()</code> compile?</p></div><details><summary>Reveal answer</summary><div><p><code>HourlyEmployee</code>'s <code>getPay()</code> runs, because the <strong>object</strong> is an HourlyEmployee. <code>e.getHours()</code> does not compile, because javac checks the <strong>variable's</strong> type, Employee, which has no <code>getHours</code>. This week explains the mechanism behind that rule (late binding) and builds on it: abstract methods, interfaces and inner classes.</p></div></details><p class="note">This week's <a href="../../tutorials/week12/">Tutorial 9</a> and <a href="../../labs/week12/">Lab 9</a> practise the Week 11 lecture, Inheritance.</p></section><section id="s3" class="lesson"><div class="eyebrow">WEEK 12 <span>/ 03</span></div><h2>Part A · One call, many behaviours</h2><p class="lead">The same button, but each device behaves differently.</p><div class="split"><div><figure class="newvisual"><span class="visualkicker">ONE REMOTE, THREE DEVICES</span><div class="tree"><div class="node root">“on” button<small>one message: makeSound(), getPay(), start()</small></div><span class="arrowup">↓ sent to whichever object is there</span><div class="kids"><div class="node">TV<small>starts the movie</small></div><div class="node">Air conditioner<small>starts cooling</small></div><div class="node">Radio<small>plays music</small></div></div></div><figcaption>The caller does not need to know which device it has. Each object answers the same message in its own way.</figcaption></figure></div><div><ul><li><strong>Polymorphism</strong> (“many forms”) is the ability to associate many meanings with one method name.</li><li>A base-class variable can refer to an object of any derived class. Calling an overridden method through it runs the version in the <strong>object's own class</strong>.</li><li>Code written for the base class (a loop over <code>Animal[]</code>, a method with an <code>Employee</code> parameter) keeps working when a new subclass is added. Nothing in that code changes.</li></ul></div></div><pre><code>class Animal {
+    void makeSound() {
+        System.out.println("Some sound...");
+    }
+}
+
+class Dog extends Animal {
+    @Override
+    void makeSound() {
+        System.out.println("Woof!");
+    }
+}
+
+class Cat extends Animal {
+    @Override
+    void makeSound() {
+        System.out.println("Meow!");
+    }
+}
+
+class Cow extends Animal {
+    @Override
+    void makeSound() {
+        System.out.println("Moo!");
+    }
+}
+
+public class AnimalSounds {
+    public static void main(String[] args) {
+        Animal a1 = new Dog();
+        Animal a2 = new Cat();
+        Animal a3 = new Cow();
+        a1.makeSound();   // Woof!
+        a2.makeSound();   // Meow!
+        a3.makeSound();   // Moo!
+    }
+}</code></pre><button class="secondary download" data-name="AnimalSounds.java">Download AnimalSounds.java</button><h3>Output</h3><pre class="console">Woof!
+Meow!
+Moo!</pre><p>All three variables have the type <code>Animal</code>, and the three calls look identical, yet each prints a different line. The decision is made from the object, not from the variable.</p></section><section id="s4" class="lesson"><div class="eyebrow">WEEK 12 <span>/ 04</span></div><h2>Binding: early and late</h2><p class="lead">When is a method call connected to a method body?</p><ul><li><strong>Binding</strong> associates a method invocation with the method definition that will run.</li><li><strong>Early (static) binding</strong> makes that association when the code is <strong>compiled</strong>.</li><li><strong>Late (dynamic) binding</strong> makes it when the method is <strong>invoked</strong>, at run time, using the object's class. Polymorphism relies on late binding.</li><li>Java uses late binding for ordinary instance methods. It does <strong>not</strong> use late binding for <code>private</code> methods, <code>static</code> methods, or <code>final</code> methods: a private or static method cannot be overridden, and a final method has only one possible version.</li></ul><div class="tablewrap"><table><thead><tr><th>Method</th><th>Bound</th><th>Decided by</th><th>Can a subclass replace it?</th></tr></thead><tbody><tr><td>Instance method (not private, not final)</td><td>Late, at run time</td><td>The object's class</td><td>Yes: override</td></tr><tr><td><code>static</code> method</td><td>Early, at compile time</td><td>The variable's (or class name's) type</td><td>No: a same-header static method in the subclass only <em>hides</em> it</td></tr><tr><td><code>private</code> method</td><td>Early</td><td>The class that declares the call</td><td>No: not inherited, so not overridden</td></tr><tr><td><code>final</code> method</td><td>Only one version exists</td><td>—</td><td>No: overriding is a compile error</td></tr></tbody></table></div><pre><code>class Parent {
+    static String kind() { return "Parent.kind (static)"; }
+    String name() { return "Parent.name"; }
+    private String secret() { return "Parent.secret"; }
+    String callSecret() { return secret(); }
+}
+
+class Child extends Parent {
+    static String kind() { return "Child.kind (static)"; }   // hides, does not override
+    @Override
+    String name() { return "Child.name"; }                   // overrides
+    private String secret() { return "Child.secret"; }       // a new, unrelated method
+}
+
+public class Binding {
+    public static void main(String[] args) {
+        Parent p = new Child();
+        System.out.println(p.name());        // late binding: the object's class decides
+        System.out.println(p.kind());        // early binding: the variable's type decides
+        System.out.println(p.callSecret());  // private: bound to Parent's secret()
+    }
+}</code></pre><button class="secondary download" data-name="Binding.java">Download Binding.java</button><h3>Output</h3><pre class="console">Child.name
+Parent.kind (static)
+Parent.secret</pre><p><code>p.kind()</code> is legal but misleading: javac binds it to <code>Parent.kind()</code> from the variable's type, and <code>javac -Xlint:static</code> warns that it should be written <code>Parent.kind()</code>. Call static methods through the class name.</p></section><section id="s5" class="lesson"><div class="eyebrow">WEEK 12 <span>/ 05</span></div><h2>Step through late binding</h2><p class="lead">javac checks the variable's type; the JVM picks the method from the object.</p><div class="newvisual stepper"><h3>for (Animal a : zoo) a.makeSound();</h3><div class="controls"><button class="button" id="dpNext" type="button">Next step</button><button class="secondary" id="dpBack" type="button">Back</button><button class="secondary" id="dpPlay" type="button" aria-pressed="false">Play</button><button class="secondary" id="dpReset" type="button">Reset</button></div><label style="margin-top:12px"><input id="dpPredict" type="checkbox">Predict mode: I type each output line before it is shown</label><div id="dpAsk" class="ask" hidden><b id="dpQ"></b><div class="controls"><input id="dpAns" type="text" autocomplete="off" aria-labelledby="dpQ"><button class="button" id="dpCheck" type="button">Check</button><button class="secondary" id="dpShow" type="button">Show me</button></div><div id="dpFeedback" class="feedback" aria-live="polite"></div></div><div class="stepgrid"><pre class="codelines" aria-label="DispatchLoop program with the current line highlighted"><code id="dpCode"></code></pre><div><span class="visualkicker">CALL STACK (TOP FRAME FIRST)</span><div id="dpStack" class="frames" aria-live="polite"></div><span class="visualkicker" style="margin-top:14px">HEAP (OBJECTS)</span><div id="dpHeap" class="heap"></div><span class="visualkicker" style="margin-top:14px">CONSOLE OUTPUT</span><pre class="console" id="dpOut"></pre></div></div><output id="dpSay" class="say" aria-live="polite"></output><p id="dpCount" class="note"></p></div><p>The line <code>a.makeSound();</code> is compiled once, but at run time it reaches four different method bodies. For the plain <code>Animal</code> object, no subclass version exists, so the base version runs.</p><details><summary>Full program: DispatchLoop.java</summary><div><pre><code>class Animal {
+    void makeSound() { System.out.println("Some sound..."); }
+}
+class Dog extends Animal {
+    @Override void makeSound() { System.out.println("Woof!"); }
+}
+class Cat extends Animal {
+    @Override void makeSound() { System.out.println("Meow!"); }
+}
+class Cow extends Animal {
+    @Override void makeSound() { System.out.println("Moo!"); }
+}
+
+public class DispatchLoop {
+    public static void main(String[] args) {
+        Animal[] zoo = { new Dog(), new Cat(), new Cow(), new Animal() };
+        for (Animal a : zoo) {
+            a.makeSound();
+        }
+    }
+}</code></pre><button class="secondary download" data-name="DispatchLoop.java">Download DispatchLoop.java</button><h3>Output</h3><pre class="console">Woof!
+Meow!
+Moo!
+Some sound...</pre></div></details></section><section id="s6" class="lesson"><div class="eyebrow">WEEK 12 <span>/ 06</span></div><h2>Upcasting and safe downcasting</h2><p class="lead">Going up is automatic. Going down needs a test.</p><div class="split"><div><ul><li>An object of a derived class has the type of its base class too. Assigning it to a base-class variable is <strong>upcasting</strong>: automatic and always safe.</li><li>Assigning a base-class reference to a derived-class variable is <strong>downcasting</strong>. It needs an explicit cast, and it fails at run time (<code>ClassCastException</code>) unless the object really is of that class.</li><li>Test first with <code>instanceof</code>. Since Java 16, <strong>pattern matching</strong> tests and casts in one step: <code>if (a instanceof Dog d)</code>.</li></ul></div><div><pre><code>Animal general = new Animal();
+Dog rex = new Dog();
+general = rex;          // upcasting: automatic
+
+Animal obj1 = new Dog();
+Dog obj = null;
+if (obj1 instanceof Dog) {
+    obj = (Dog) obj1;   // downcasting after a test
+}
+
+if (obj1 instanceof Dog d) {   // pattern matching
+    d.fetch();
+}</code></pre></div></div><div class="newvisual"><h3>Safe-downcast checker</h3><div class="controls"><div><label for="dcVar">Variable type</label><select id="dcVar"><option>Animal</option><option>Object</option><option>Cat</option></select></div><div><label for="dcObj">Object created</label><select id="dcObj"><option>Dog</option><option>Cat</option><option>Animal</option></select></div><div><label for="dcTo">Cast to</label><select id="dcTo"><option>Dog</option><option>Cat</option></select></div><div><label for="dcHow">Style</label><select id="dcHow"><option value="plain">plain cast</option><option value="test">instanceof, then cast</option><option value="pattern">pattern matching</option></select></div></div><pre><code id="dcCode"></code></pre><output id="dcVerdict" class="verdict" aria-live="polite"></output></div><details><summary>Full program: Casting.java</summary><div><pre><code>class Animal {
+    void makeSound() { System.out.println("Some sound..."); }
+}
+
+class Dog extends Animal {
+    @Override
+    void makeSound() { System.out.println("Woof!"); }
+    void fetch() { System.out.println("The dog fetches the ball."); }
+}
+
+class Cat extends Animal {
+    @Override
+    void makeSound() { System.out.println("Meow!"); }
+}
+
+public class Casting {
+    public static void main(String[] args) {
+        Animal a = new Dog();          // upcasting: automatic and always safe
+        a.makeSound();                 // Woof!
+        // a.fetch();                  // does not compile: Animal has no fetch()
+
+        if (a instanceof Dog) {        // downcasting: test first
+            Dog d = (Dog) a;
+            d.fetch();
+        }
+
+        Animal c = new Cat();
+        if (c instanceof Dog d) {      // pattern matching: test and cast in one step
+            d.fetch();
+        } else {
+            System.out.println("c is not a Dog, so it is not cast.");
+        }
+    }
+}</code></pre><button class="secondary download" data-name="Casting.java">Download Casting.java</button><h3>Output</h3><pre class="console">Woof!
+The dog fetches the ball.
+c is not a Dog, so it is not cast.</pre></div></details><div class="callout"><b>Corrections to the slides.</b> <code>new BaseClass;</code> needs parentheses: <code>new BaseClass()</code>. The downcasting example used <code>obj1</code> without declaring it and missed a semicolon; the version above declares it and adds the pattern-matching form.</div></section><section id="s7" class="lesson"><div class="eyebrow">WEEK 12 <span>/ 07</span></div><h2>Part B · Copying objects: clone</h2><p class="lead">A copy constructor copies a Sale. clone copies whatever the object really is.</p><ul><li>Every class inherits a <code>clone</code> method from <code>Object</code>. Object's version is <code>protected</code>, returns <code>Object</code>, and only works for classes that implement <code>Cloneable</code>.</li><li>A simple, safe approach: override it as a <code>public</code> method that returns your own class and calls your copy constructor: <code>return new Sale(this);</code>. An override may widen access and narrow the return type.</li><li>Each subclass overrides <code>clone</code> again with its own copy constructor.</li><li>Why bother? A copy constructor is chosen by the <strong>variable's</strong> type at compile time: <code>new Sale(s)</code> always builds a plain Sale. <code>s.clone()</code> is late-bound, so it builds a copy of the <strong>object's</strong> real class.</li></ul><pre><code>class Sale {
+    private String name;
+    private double price;
+
+    public Sale(String name, double price) {
+        this.name = name;
+        this.price = price;
+    }
+
+    public Sale(Sale original) {           // copy constructor
+        this(original.name, original.price);
+    }
+
+    @Override
+    public Sale clone() {                  // overrides Object's protected clone()
+        return new Sale(this);
+    }
+
+    public double bill() { return price; }
+
+    public String getName() { return name; }
+
+    public double getPrice() { return price; }
+}
+
+class DiscountSale extends Sale {
+    private double discount;               // percent
+
+    public DiscountSale(String name, double price, double discount) {
+        super(name, price);
+        this.discount = discount;
+    }
+
+    public DiscountSale(DiscountSale original) {
+        super(original);
+        this.discount = original.discount;
+    }
+
+    @Override
+    public DiscountSale clone() {
+        return new DiscountSale(this);
+    }
+
+    @Override
+    public double bill() { return getPrice() * (1 - discount / 100); }
+}
+
+public class SaleCopy {
+    public static Sale doCopy(Sale a) {
+        Sale b = a.clone();
+        return b;
+    }
+
+    public static void main(String[] args) {
+        Sale[] items = { new Sale("pen", 2.0), new DiscountSale("bag", 50.0, 10) };
+        for (Sale s : items) {
+            Sale byConstructor = new Sale(s);
+            Sale byClone = doCopy(s);
+            System.out.printf("%-4s copy constructor: %-12s RM %5.2f | clone: %-12s RM %5.2f%n",
+                    s.getName(),
+                    byConstructor.getClass().getSimpleName(), byConstructor.bill(),
+                    byClone.getClass().getSimpleName(), byClone.bill());
+        }
+    }
+}</code></pre><button class="secondary download" data-name="SaleCopy.java">Download SaleCopy.java</button><h3>Output</h3><pre class="console">pen  copy constructor: Sale         RM  2.00 | clone: Sale         RM  2.00
+bag  copy constructor: Sale         RM 50.00 | clone: DiscountSale RM 45.00</pre><p>The bag was a <code>DiscountSale</code>. Copied with <code>new Sale(s)</code> it lost its discount and became a <code>Sale</code>; copied with <code>clone()</code> it stayed a <code>DiscountSale</code>. The copies are new objects, so changing one does not change the original.</p><div class="callout"><b>Corrections to the slides.</b> <code>doCopy</code> was declared to return a <code>Sale</code> but had no <code>return</code> statement, which does not compile (“missing return statement”); it now returns <code>b</code>. The slide's <code>public ClassName clone()</code> works only as an override of Object's protected method, as shown here; it does not call <code>super.clone()</code>, so the class need not implement <code>Cloneable</code>.</div></section><section id="s8" class="lesson"><div class="eyebrow">WEEK 12 <span>/ 08</span></div><h2>Part C · Abstract classes</h2><p class="lead">Can you draw “a geometric shape”? Only a circle, a triangle or a square.</p><ul><li>An <strong>abstract class</strong> has some methods without complete definitions. It is declared <code>public abstract class ClassName</code>. A class with no abstract methods (and not declared abstract) is a <strong>concrete class</strong>.</li><li>You cannot create an object of an abstract class with <code>new</code>, but it still has constructors: its subclasses call them with <code>super(…)</code>.</li><li>An <strong>abstract method</strong> is a placeholder for a method that a descendant class must define. It has a header and no body: <code>public abstract double getPay();</code></li><li>An abstract method cannot be <code>private</code> (nothing could override it), <code>static</code> or <code>final</code>.</li><li>A concrete subclass must define every inherited abstract method, or it must be declared abstract itself.</li></ul><figure class="newvisual"><span class="visualkicker">SHAPE IS ABSTRACT; ITS CHILDREN ARE CONCRETE</span><div class="tree"><div class="node root">abstract Shape<small>colour · getColour() · abstract area()</small></div><span class="arrowup">↑ extends</span><div class="kids"><div class="node">Circle<small>area() = πr²</small></div><div class="node">Triangle<small>area() = ½ × base × height</small></div><div class="node">Square<small>area() = side²</small></div></div></div><figcaption>The abstract class holds what every shape shares and promises what every shape must be able to do.</figcaption></figure><h3>The Employee example</h3><p>In Week 11, Employee's <code>getPay()</code> returned 0.0, a meaningless value. Make it abstract instead: every real employee must say how they are paid.</p><pre><code>abstract class Employee {
+    private String name;
+
+    public Employee(String name) {
+        this.name = name;
+    }
+
+    public String getName() { return name; }
+
+    public abstract double getPay();       // no body: each subclass must define it
+
+    @Override
+    public String toString() {
+        return String.format("%-6s RM %8.2f", name, getPay());
+    }
+}
+
+class HourlyEmployee extends Employee {
+    private double wageRate;
+    private double hours;
+
+    public HourlyEmployee(String name, double wageRate, double hours) {
+        super(name);
+        this.wageRate = wageRate;
+        this.hours = hours;
+    }
+
+    @Override
+    public double getPay() { return wageRate * hours; }
+}
+
+class SalariedEmployee extends Employee {
+    private double salary;                 // per year
+
+    public SalariedEmployee(String name, double salary) {
+        super(name);
+        this.salary = salary;
+    }
+
+    @Override
+    public double getPay() { return salary / 12; }
+}
+
+public class Payroll {
+    public static void main(String[] args) {
+        // Employee e = new Employee("Chen");   // error: Employee is abstract; cannot be instantiated
+        Employee[] staff = {
+            new HourlyEmployee("Aina", 12.5, 80),
+            new SalariedEmployee("Ben", 54000)
+        };
+        double total = 0;
+        for (Employee e : staff) {
+            System.out.println(e);
+            total += e.getPay();
+        }
+        System.out.printf("Total  RM %8.2f%n", total);
+    }
+}</code></pre><button class="secondary download" data-name="Payroll.java">Download Payroll.java</button><h3>Output</h3><pre class="console">Aina   RM  1000.00
+Ben    RM  4500.00
+Total  RM  5500.00</pre><p>Employee's <code>toString</code> calls <code>getPay()</code> even though Employee never defines it. Late binding runs the subclass's version, whichever it is.</p></section><section id="s9" class="lesson"><div class="eyebrow">WEEK 12 <span>/ 09</span></div><h2>Abstract rules javac checks</h2><p class="lead">Choose a declaration and read javac's verdict.</p><div class="newvisual"><h3>Does it compile?</h3><div class="controls"><div style="flex:1 1 460px"><label for="arCase">Declaration or statement</label><select id="arCase"><option value="0">Employee e = new Employee();   (Employee is abstract)</option><option value="1">class Hourly extends Employee { }   (no getPay)</option><option value="2">public abstract double getPay() { return 0; }</option><option value="3">private abstract double getPay();</option><option value="4">abstract static double area();</option><option value="5">abstract final class Shape { }</option><option value="6">abstract class with a constructor and concrete methods</option><option value="7">abstract class Blank { void hello() { } }   (no abstract methods)</option><option value="8">new Blank();</option><option value="9">Drivable d = new Drivable();   (Drivable is an interface)</option></select></div></div><pre class="console" id="arOut"></pre><output id="arSay" class="say" aria-live="polite"></output></div><p class="note">Messages are from javac 27; the first line of each error is shown.</p></section><section id="s10" class="lesson"><div class="eyebrow">WEEK 12 <span>/ 10</span></div><h2>Part D · Interfaces: a contract</h2><p class="lead">Anyone with a driving licence can start, stop and drive. How they do it is their business.</p><ul><li>A Java <strong>interface</strong> specifies a set of methods that any class implementing it must have. It is a type that groups unrelated classes by a common set of method headings.</li><li>Declared with <code>public interface InterfaceName</code>. It has <strong>no instance variables</strong>. Its fields are constants: automatically <code>public static final</code>.</li><li>Its abstract method headings are automatically <code>public abstract</code>, so an implementing class must make those methods <code>public</code>.</li><li>A class <code>implements</code> an interface and must define all its abstract methods (or be abstract). A class that implements an interface automatically gets its constants.</li><li>A class has only one base class, but it can implement any number of interfaces: <code>class ElectricCar extends Car implements Chargeable</code>.</li><li>Since Java 8 an interface may also contain <code>default</code> and <code>static</code> methods with bodies (and, since Java 9, <code>private</code> helper methods). The abstract methods remain the contract.</li></ul><pre><code>public interface InterfaceName {
+    int MAX = 100;                         // public static final
+
+    ReturnType methodName(ParamType p);    // public abstract
+}
+
+public class ClassName implements InterfaceName, OtherInterface { … }</code></pre><pre><code>interface Drivable {
+    int MAX_SPEED = 110;                   // automatically public static final
+
+    void start();                          // automatically public abstract
+    void stop();
+    void drive(int km);
+}
+
+interface Chargeable {
+    int batteryPercent();
+}
+
+class Car implements Drivable {
+    protected String plate;
+
+    public Car(String plate) { this.plate = plate; }
+
+    @Override
+    public void start() { System.out.println(plate + ": engine on"); }
+
+    @Override
+    public void stop() { System.out.println(plate + ": engine off"); }
+
+    @Override
+    public void drive(int km) {
+        System.out.println(plate + ": drives " + km + " km, at most " + MAX_SPEED + " km/h");
+    }
+}
+
+class ElectricCar extends Car implements Chargeable {
+    private int battery = 80;
+
+    public ElectricCar(String plate) { super(plate); }
+
+    @Override
+    public void start() { System.out.println(plate + ": silent start"); }
+
+    @Override
+    public void drive(int km) {
+        super.drive(km);
+        battery -= km / 5;
+    }
+
+    @Override
+    public int batteryPercent() { return battery; }
+}
+
+public class Fleet {
+    public static void main(String[] args) {
+        Drivable[] fleet = { new Car("WXY 1002"), new ElectricCar("EV 27") };
+        for (Drivable d : fleet) {
+            d.start();
+            d.drive(50);
+            d.stop();
+            if (d instanceof Chargeable c) {
+                System.out.println("battery: " + c.batteryPercent() + "%");
+            }
+        }
+        System.out.println("Drivable.MAX_SPEED = " + Drivable.MAX_SPEED);
+    }
+}</code></pre><button class="secondary download" data-name="Fleet.java">Download Fleet.java</button><h3>Output</h3><pre class="console">WXY 1002: engine on
+WXY 1002: drives 50 km, at most 110 km/h
+WXY 1002: engine off
+EV 27: silent start
+EV 27: drives 50 km, at most 110 km/h
+EV 27: engine off
+battery: 70%
+Drivable.MAX_SPEED = 110</pre><div class="callout"><b>Corrections to the slides.</b> “When a <em>method</em> implements the interface, it automatically gets the defined constant” should read “when a <em>class</em> implements…”. “An interface has … no method definitions” was true before Java 8; today it may define <code>default</code>, <code>static</code> and <code>private</code> methods, though it still has no instance variables.</div></section><section id="s11" class="lesson"><div class="eyebrow">WEEK 12 <span>/ 11</span></div><h2>Abstract class or interface?</h2><p class="lead">Share code and state with an abstract class; share a capability with an interface.</p><div class="tablewrap"><table><thead><tr><th></th><th>Abstract class</th><th>Interface</th></tr></thead><tbody><tr><td>Instance variables</td><td>Yes</td><td>No (constants only)</td></tr><tr><td>Constructors</td><td>Yes, called by <code>super(…)</code></td><td>No</td></tr><tr><td>Method bodies</td><td>Any concrete methods</td><td><code>default</code>, <code>static</code>, <code>private</code> methods only</td></tr><tr><td>Abstract methods' access</td><td>public, protected or package</td><td>Always public</td></tr><tr><td>How many per class</td><td>One (<code>extends</code>)</td><td>Many (<code>implements A, B</code>)</td></tr><tr><td>Relationship</td><td>“is a” kind of (HourlyEmployee is an Employee)</td><td>“can do” (a Car is Drivable; a Student is Comparable)</td></tr><tr><td>Can you write <code>new</code>?</td><td>No</td><td>No</td></tr><tr><td>Can it be a variable or parameter type?</td><td>Yes</td><td>Yes</td></tr></tbody></table></div><div id="aiQuiz"></div><output id="aiScore" class="result" aria-live="polite"></output></section><section id="s12" class="lesson"><div class="eyebrow">WEEK 12 <span>/ 12</span></div><h2>The Comparable interface</h2><p class="lead">One method, <code>compareTo</code>, tells Java how to order your objects.</p><ul><li><code>Comparable&lt;T&gt;</code> has one method: <code>public int compareTo(T other)</code>.</li><li>It returns a <strong>negative</strong> number if the calling object comes before <code>other</code>, <strong>zero</strong> if they are equal in order, and a <strong>positive</strong> number if it comes after.</li><li>Library methods such as <code>Arrays.sort</code> call <code>compareTo</code> for you, so sorting your own class needs only this one method.</li><li>Compare numbers with <code>Integer.compare(a, b)</code> or <code>Double.compare(a, b)</code>, not with subtraction: <code>a - b</code> can overflow for large ints, and casting a double difference to int turns 0.4 into 0.</li></ul><pre><code>import java.util.Arrays;
+
+class Student implements Comparable&lt;Student&gt; {
+    private String name;
+    private int mark;
+
+    public Student(String name, int mark) {
+        this.name = name;
+        this.mark = mark;
+    }
+
+    @Override
+    public int compareTo(Student other) {
+        return Integer.compare(mark, other.mark);   // negative, zero or positive
+    }
+
+    @Override
+    public String toString() { return name + "(" + mark + ")"; }
+}
+
+public class ComparableDemo {
+    public static void main(String[] args) {
+        Student[] list = {
+            new Student("Aina", 78), new Student("Ben", 64),
+            new Student("Chen", 91), new Student("Dina", 64)
+        };
+        System.out.println(list[0].compareTo(list[1]));   // 1: Aina comes after Ben
+        System.out.println(list[1].compareTo(list[2]));   // -1: Ben comes before Chen
+        System.out.println(list[1].compareTo(list[3]));   // 0: same mark
+        Arrays.sort(list);                                 // uses compareTo
+        System.out.println(Arrays.toString(list));
+    }
+}</code></pre><button class="secondary download" data-name="ComparableDemo.java">Download ComparableDemo.java</button><h3>Output</h3><pre class="console">1
+-1
+0
+[Ben(64), Dina(64), Aina(78), Chen(91)]</pre><div class="callout"><b>Correction to the slides.</b> The slides show the pre-Java 5 raw form <code>public int compareTo(Object other)</code>. Implement the generic <code>Comparable&lt;Student&gt;</code> and write <code>compareTo(Student other)</code>: no cast, and comparing a Student with a String is caught by javac instead of failing at run time. A class that implements <code>Comparable&lt;Student&gt;</code> but writes <code>compareTo(Object)</code> does not compile.</div></section><section id="s13" class="lesson"><div class="eyebrow">WEEK 12 <span>/ 13</span></div><h2>Step through a compareTo sort</h2><p class="lead">The sort never looks at marks. It only asks each object: do you come after your neighbour?</p><div class="newvisual stepper"><h3>sort(list): bubble sort with compareTo</h3><div class="controls"><button class="button" id="scNext" type="button">Next step</button><button class="secondary" id="scBack" type="button">Back</button><button class="secondary" id="scPlay" type="button" aria-pressed="false">Play</button><button class="secondary" id="scReset" type="button">Reset</button></div><label style="margin-top:12px"><input id="scPredict" type="checkbox">Predict mode: I type each compareTo result (-1, 0 or 1) before it is shown</label><div id="scAsk" class="ask" hidden><b id="scQ"></b><div class="controls"><input id="scAns" type="text" autocomplete="off" aria-labelledby="scQ"><button class="button" id="scCheck" type="button">Check</button><button class="secondary" id="scShow" type="button">Show me</button></div><div id="scFeedback" class="feedback" aria-live="polite"></div></div><div class="stepgrid"><pre class="codelines" aria-label="SortByCompare program with the current line highlighted"><code id="scCode"></code></pre><div><span class="visualkicker">CALL STACK (TOP FRAME FIRST)</span><div id="scStack" class="frames" aria-live="polite"></div><span class="visualkicker" style="margin-top:14px">HEAP (OBJECTS)</span><div id="scHeap" class="heap"></div><span class="visualkicker" style="margin-top:14px">CONSOLE OUTPUT</span><pre class="console" id="scOut"></pre></div></div><output id="scSay" class="say" aria-live="polite"></output><p id="scCount" class="note"></p></div><p>Change <code>compareTo</code> to <code>other.name.compareTo(name)</code> and the same <code>sort</code> method orders the students by name, in reverse. The ordering rule lives in the class; the algorithm stays general.</p><details><summary>Full program: SortByCompare.java</summary><div><pre><code>class Student implements Comparable&lt;Student&gt; {
+    private String name;
+    private int mark;
+
+    public Student(String name, int mark) {
+        this.name = name;
+        this.mark = mark;
+    }
+
+    @Override
+    public int compareTo(Student other) {
+        return Integer.compare(mark, other.mark);
+    }
+
+    @Override
+    public String toString() { return name + "(" + mark + ")"; }
+}
+
+public class SortByCompare {
+    static void sort(Student[] a) {
+        for (int pass = 1; pass &lt; a.length; pass++) {
+            for (int i = 0; i &lt; a.length - pass; i++) {
+                if (a[i].compareTo(a[i + 1]) &gt; 0) {
+                    Student temp = a[i];
+                    a[i] = a[i + 1];
+                    a[i + 1] = temp;
+                }
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        Student[] list = { new Student("Aina", 78), new Student("Ben", 64),
+                           new Student("Chen", 91), new Student("Dina", 55) };
+        sort(list);
+        System.out.println(java.util.Arrays.toString(list));
+    }
+}</code></pre><button class="secondary download" data-name="SortByCompare.java">Download SortByCompare.java</button><h3>Output</h3><pre class="console">[Dina(55), Ben(64), Aina(78), Chen(91)]</pre></div></details></section><section id="s14" class="lesson"><div class="eyebrow">WEEK 12 <span>/ 14</span></div><h2>Part E · Inner classes</h2><p class="lead">An Engine cannot exist without its Car, so put the Engine inside the Car.</p><ul><li>An <strong>inner class</strong> is a class defined inside another class. The outer and inner classes can access each other's <code>private</code> members.</li><li>A regular inner class object belongs to one outer object: <code>Engine</code> can read and change its own Car's <code>model</code> and <code>speed</code>.</li><li>Making the inner class <code>private</code> hides a helper that only the outer class needs.</li><li>A nested class must have a different name from the class that encloses it.</li></ul><pre><code>public class Car {
+    private String model;
+
+    private class Engine {        // inner class: a different name from Car
+        void start() {
+            System.out.println(model + " starts");   // outer private field
+        }
+    }
+}</code></pre><div class="callout"><b>Correction to the slides.</b> The slide's template names the inner class the same as the outer class (<code>public class ClassName { private class ClassName { } }</code>). javac rejects that: <code>error: class Car is already defined in package unnamed package</code>. Use a different name, such as <code>Engine</code> inside <code>Car</code>.</div></section><section id="s15" class="lesson"><div class="eyebrow">WEEK 12 <span>/ 15</span></div><h2>Four kinds of nested class</h2><p class="lead">Regular, static, local and anonymous: where it lives decides what it can reach.</p><pre><code>public class Car {
+    private String model;
+    private int speed;
+    private static int carsBuilt = 0;
+    private Engine engine;
+
+    public Car(String model) {
+        this.model = model;
+        carsBuilt++;
+        engine = new Engine(1.5);           // the Car creates its own Engine
+    }
+
+    // 1. Regular inner class: each Engine belongs to one Car object
+    private class Engine {
+        private double litres;
+
+        Engine(double litres) { this.litres = litres; }
+
+        void start() {
+            speed = 10;                     // reads and changes the Car's private field
+            System.out.println(model + " engine (" + litres + " L) starts: speed " + speed);
+        }
+    }
+
+    // 2. Static nested class: no Car object needed
+    public static class Manufacturer {
+        private String name;
+
+        public Manufacturer(String name) { this.name = name; }
+
+        public String info() {
+            return name + " has built " + carsBuilt + " car(s)";   // outer static field: allowed
+        }
+    }
+
+    public void start() {
+        engine.start();
+        System.out.println("Car reads engine.litres = " + engine.litres);   // inner private: allowed
+    }
+
+    public void navigate(String destination) {
+        // 3. Local class: exists only inside this method
+        class Gps {
+            String route() { return model + " -&gt; " + destination; }
+        }
+        System.out.println("GPS route: " + new Gps().route());
+    }
+
+    public void upgrade() {
+        // 4. Anonymous class: a one-time class with no name
+        Runnable turbo = new Runnable() {
+            @Override
+            public void run() {
+                speed += 50;
+                System.out.println("Turbo upgrade: speed " + speed);
+            }
+        };
+        turbo.run();
+    }
+
+    public static void main(String[] args) {
+        Car myvi = new Car("Myvi");
+        myvi.start();
+        myvi.navigate("FSKTM");
+        myvi.upgrade();
+        Car.Manufacturer maker = new Car.Manufacturer("Perodua");
+        System.out.println(maker.info());
+        Runnable hello = new Runnable() {   // anonymous class in static main: no Car object
+            @Override
+            public void run() { System.out.println("An anonymous class in main needs no Car object."); }
+        };
+        hello.run();
+    }
+}</code></pre><button class="secondary download" data-name="Car.java">Download Car.java</button><h3>Output</h3><pre class="console">Myvi engine (1.5 L) starts: speed 10
+Car reads engine.litres = 1.5
+GPS route: Myvi -&gt; FSKTM
+Turbo upgrade: speed 60
+Perodua has built 1 car(s)
+An anonymous class in main needs no Car object.</pre><div class="tablewrap"><table class="cmpgrid"><thead><tr><th>Feature</th><th>Regular inner</th><th>Static nested</th><th>Local</th><th>Anonymous</th></tr></thead><tbody><tr><td>Example here</td><td>Engine inside Car</td><td>Manufacturer inside Car</td><td>Gps inside navigate()</td><td>turbo in upgrade()</td></tr><tr><td>Has a name</td><td class="yes">yes</td><td class="yes">yes</td><td class="yes">yes</td><td class="no">no</td></tr><tr><td>Uses outer instance variables</td><td class="yes">yes</td><td class="no">no (static members only)</td><td class="yes">yes, if declared in an instance method</td><td class="yes">yes, if created in an instance method</td></tr><tr><td>Needs an outer object</td><td class="yes">yes</td><td class="no">no</td><td>only in an instance method</td><td>only in an instance method</td></tr><tr><td>Uses local variables</td><td class="no">no</td><td class="no">no</td><td class="yes">yes, effectively final ones</td><td class="yes">yes, effectively final ones</td></tr><tr><td>Where defined</td><td>inside a class</td><td>inside a class, with <code>static</code></td><td>inside a method</td><td>inside an expression: <code>new Type() { … }</code></td></tr><tr><td>Reused by name</td><td class="yes">yes</td><td class="yes">yes</td><td>only in its method</td><td class="no">no</td></tr></tbody></table></div><div class="tablewrap"><table><thead><tr><th>Kind</th><th>In one line</th><th>Use it when</th></tr></thead><tbody><tr><td>Regular inner</td><td>A class inside a class that shares its object's data</td><td>The helper needs the outer object's instance variables</td></tr><tr><td>Static nested</td><td>A class inside a class that works independently</td><td>The helper does not need an outer object</td></tr><tr><td>Local</td><td>A class inside a method: born and dies there</td><td>The class is needed only inside one method</td></tr><tr><td>Anonymous</td><td>A one-time class with no name: use and forget</td><td>You need one object of a one-off subclass or interface implementation</td></tr></tbody></table></div><div class="callout"><b>Corrections to the slides' table.</b> A static nested class cannot use the outer class's <em>instance</em> variables, but it can use its <em>static</em> members (Manufacturer reads <code>carsBuilt</code>). Local and anonymous classes need an outer object only when they are created inside an instance method; inside static <code>main</code> they need none. An anonymous class is written inside an expression, not “anywhere”. A static nested class may have non-static instance variables and methods; its objects simply have no connection to an outer object.</div><div id="ncQuiz"></div><output id="ncScore" class="result" aria-live="polite"></output></section><section id="s16" class="lesson"><div class="eyebrow">WEEK 12 <span>/ 16</span></div><h2>Practice: predict the output</h2><p class="lead">Use the classes from this lecture. Predict, then choose.</p><div id="prQuiz"></div><output id="prScore" class="result" aria-live="polite"></output></section><section id="s17" class="lesson"><div class="eyebrow">WEEK 12 <span>/ 17</span></div><h2>Common polymorphism errors</h2><p class="lead">Read the javac message, then pick the cause.</p><div id="errQuiz"></div><output id="errScore" class="result" aria-live="polite"></output></section><section id="s18" class="lesson"><div class="eyebrow">WEEK 12 <span>/ 18</span></div><h2>Vibe coding: specify, then review an abstract hierarchy</h2><p class="lead">Ask for the contract you want, then test through the abstract type.</p><div class="prompt"><span class="visualkicker">A PROMPT WITH EXPLICIT CONSTRAINTS</span><p>Write Java 27 classes for a ride fleet. <code>Vehicle</code> is an <code>abstract</code> class that implements <code>Comparable&lt;Vehicle&gt;</code>; it has a private <code>plate</code>, a constructor, <code>getPlate()</code>, and an abstract method <code>double fare(int km)</code>. <code>compareTo</code> orders vehicles by <code>fare(10)</code> using <code>Double.compare</code>. <code>Taxi</code> (fare RM 4.00 + RM 0.84 per km, plus a method <code>surcharge()</code> returning RM 2.00) and <code>Bus</code> (flat RM 12.00) extend Vehicle; both are concrete, call <code>super(plate)</code>, and mark every override with <code>@Override</code>. Do not use raw types or unchecked casts. Write a tester that sorts a <code>Vehicle[]</code> with <code>Arrays.sort</code>, prints each plate and 10 km fare, and adds the surcharges of the taxis only, using pattern matching with <code>instanceof</code>.</p></div><h3>Review: three bugs an AI assistant might produce</h3><div class="cards three"><article><h3>1 · compareTo by subtraction</h3><pre><code>public int compareTo(Vehicle o) {
+    return (int) (fare(10) - o.fare(10));
+}</code></pre><p>RM 12.40 and RM 12.00 differ by 0.4, which becomes 0: “equal”, so the sort leaves them in the wrong order.</p></article><article><h3>2 · An abstract Bus</h3><pre><code>abstract class Bus extends Vehicle {
+    public double fare(double km) {
+        return 12.0;
+    }
+}</code></pre><p><code>fare(double)</code> is an overload. To silence javac, Bus was made abstract, and now <code>new Bus(…)</code> fails.</p></article><article><h3>3 · An unchecked downcast</h3><pre><code>for (Vehicle v : fleet) {
+    total += ((Taxi) v).surcharge();
+}</code></pre><p>The first Bus throws <code>ClassCastException</code>.</p></article></div><details><summary>Reveal the corrections</summary><div><pre><code>// 1: compare doubles with Double.compare
+@Override
+public int compareTo(Vehicle other) {
+    return Double.compare(fare(10), other.fare(10));
+}
+
+// 2: a concrete class with the exact abstract header, checked by @Override
+class Bus extends Vehicle {
+    public Bus(String plate) { super(plate); }
+
+    @Override
+    public double fare(int km) { return 12.0; }
+}
+
+// 3: test and cast in one step
+for (Vehicle v : fleet) {
+    if (v instanceof Taxi t) {
+        total += t.surcharge();
+    }
+}</code></pre></div></details><details><summary>Corrected program: FleetReview.java</summary><div><pre><code>import java.util.Arrays;
+
+abstract class Vehicle implements Comparable&lt;Vehicle&gt; {
+    private String plate;
+
+    public Vehicle(String plate) { this.plate = plate; }
+
+    public String getPlate() { return plate; }
+
+    public abstract double fare(int km);
+
+    @Override
+    public int compareTo(Vehicle other) {
+        return Double.compare(fare(10), other.fare(10));
+    }
+}
+
+class Taxi extends Vehicle {
+    public Taxi(String plate) { super(plate); }
+
+    @Override
+    public double fare(int km) { return 4.0 + 0.84 * km; }
+
+    public double surcharge() { return 2.0; }
+}
+
+class Bus extends Vehicle {
+    public Bus(String plate) { super(plate); }
+
+    @Override
+    public double fare(int km) { return 12.0; }
+}
+
+public class FleetReview {
+    public static void main(String[] args) {
+        Vehicle[] fleet = { new Taxi("TX 1"), new Bus("BU 2") };
+        Arrays.sort(fleet);
+        double surcharges = 0;
+        for (Vehicle v : fleet) {
+            System.out.printf("%s RM %.2f%n", v.getPlate(), v.fare(10));
+            if (v instanceof Taxi t) {
+                surcharges += t.surcharge();
+            }
+        }
+        System.out.println("Surcharges: RM " + surcharges);
+    }
+}</code></pre><button class="secondary download" data-name="FleetReview.java">Download FleetReview.java</button><h3>Output</h3><pre class="console">BU 2 RM 12.00
+TX 1 RM 12.40
+Surcharges: RM 2.0</pre></div></details><h3>Test table for an abstract hierarchy</h3><div class="tablewrap"><table><thead><tr><th>Test</th><th>Input idea</th><th>What it reveals</th></tr></thead><tbody><tr><td>Create one of each concrete class</td><td><code>new Taxi("TX 1")</code>, <code>new Bus("BU 2")</code></td><td>Subclasses made abstract to hide a missing override</td></tr><tr><td>Close values</td><td>Fares that differ by less than RM 1</td><td>compareTo by subtraction and truncation</td></tr><tr><td>Equal values</td><td>Two vehicles with the same fare</td><td>compareTo returning non-zero for equals</td></tr><tr><td>Mixed array</td><td>Taxi and Bus in one <code>Vehicle[]</code>, in both orders</td><td>Unchecked downcasts and code that only works for one subclass</td></tr><tr><td>Call through the abstract type</td><td><code>Vehicle v = new Bus(…); v.fare(10)</code></td><td>Overloads written instead of overrides</td></tr><tr><td>Compile with warnings</td><td><code>javac -Xlint:all</code></td><td>Raw <code>Comparable</code> and unchecked calls</td></tr></tbody></table></div><p class="note">Follow-up prompt: “For each class, list the abstract methods it must define and the line where it defines each one. Show a sort of three vehicles whose fares differ by RM 0.10.”</p></section><section id="s19" class="lesson"><div class="eyebrow">WEEK 12 <span>/ 19</span></div><h2>Self-check and exit ticket</h2><p class="lead">Predict first, then reveal.</p><div class="activity"><b>Try it first</b><p>1. Which methods does Java <em>not</em> bind late, and why?</p></div><details><summary>Reveal answer</summary><div><p><code>private</code>, <code>static</code> and <code>final</code> methods. Private and static methods cannot be overridden (a same-header static method only hides), and a final method has exactly one version, so the compiler already knows which body runs.</p></div></details><div class="activity"><b>Try it first</b><p>2. <code>Object o = new Dog();</code> Which line is safe? (a) <code>Dog d = o;</code> (b) <code>Dog d = (Dog) o;</code> (c) <code>if (o instanceof Dog d) d.fetch();</code></p></div><details><summary>Reveal answer</summary><div><p>(c). (a) does not compile: Object cannot be converted to Dog without a cast. (b) compiles and works here, but would throw <code>ClassCastException</code> if <code>o</code> referred to a Cat. (c) tests and casts in one step.</p></div></details><div class="activity"><b>Try it first</b><p>3. An abstract class <code>Shape</code> declares <code>abstract double area();</code> and a constructor <code>Shape(String colour)</code>. Can Shape have a constructor if no Shape object can be created?</p></div><details><summary>Reveal answer</summary><div><p>Yes. <code>new Shape("red")</code> is a compile error, but <code>Circle</code>'s constructor calls <code>super(colour)</code>, which runs Shape's constructor to set up the Shape part of every Circle.</p></div></details><div class="activity"><b>Try it first</b><p>4. What does <code>new Student("Ali", 70).compareTo(new Student("Bo", 85))</code> return, with compareTo ordering by mark using <code>Integer.compare</code>?</p></div><details><summary>Reveal answer</summary><div><p>A negative number (-1): Ali's 70 comes before Bo's 85.</p></div></details><div class="activity"><b>Try it first</b><p>5. <code>Sale s = new DiscountSale("bag", 50, 10);</code> What class is <code>new Sale(s)</code>, and what class is <code>s.clone()</code>?</p></div><details><summary>Reveal answer</summary><div><p><code>new Sale(s)</code> is a <code>Sale</code>: the constructor is chosen at compile time. <code>s.clone()</code> is a <code>DiscountSale</code>: clone is late-bound, so DiscountSale's override runs.</p></div></details><div class="activity"><b>Exit ticket · 3 minutes</b><ol><li>Explain early and late binding with one example of each.</li><li>Give one situation for an abstract class and one for an interface, and say why.</li><li>Name the four kinds of nested class and when you would use each.</li></ol></div></section><section id="s20" class="lesson"><div class="eyebrow">WEEK 12 <span>/ 20</span></div><h2>Key takeaways, practice, and references</h2><p class="lead">Write the call once; let each object answer in its own way.</p><div class="cards"><article><h3>Polymorphism and binding</h3><p>javac checks a call against the variable's type; at run time the object's class picks the method (late binding). Private, static and final methods are bound early. Upcast freely; downcast only after <code>instanceof</code>, ideally with pattern matching.</p></article><article><h3>clone</h3><p>Override <code>clone</code> as public, returning your class, with <code>return new ClassName(this);</code>, in every subclass. Unlike a copy constructor, <code>clone</code> keeps the object's real class.</p></article><article><h3>Abstract classes</h3><p><code>abstract</code> classes cannot be instantiated but have constructors, fields and concrete methods. Abstract methods have no body and cannot be private, static or final. Concrete subclasses define them all.</p></article><article><h3>Interfaces and nested classes</h3><p>An interface is a contract of public methods plus constants; a class implements any number. <code>Comparable&lt;T&gt;</code> gives <code>compareTo</code> for sorting. Inner, static nested, local and anonymous classes keep helpers close to where they are used.</p></article></div><h3>Practice before the next tutorial and lab</h3><ol><li>Make your Week 11 <code>Shape</code> abstract with an abstract <code>getArea()</code>, and print the areas of a <code>Shape[]</code> holding a Circle, a Rectangle and a Square.</li><li>Make <code>Shape</code> implement <code>Comparable&lt;Shape&gt;</code> by area and sort the array with <code>Arrays.sort</code>.</li><li>Write an interface <code>Payable</code> with <code>double amountDue()</code>, implemented by an <code>Invoice</code> class and by your <code>Employee</code> hierarchy, and total a <code>Payable[]</code> array.</li><li>Add <code>clone</code> methods to a two-level hierarchy and show, with <code>getClass()</code>, that cloning an array of base-class references keeps each object's class.</li><li>Rewrite a <code>Comparator&lt;String&gt;</code> that orders strings by length as an anonymous class, and use it with <code>Arrays.sort</code>.</li></ol><h3>Sources and further reading</h3><ul><li>Course material: Lecture-1002-10_NEW.ppt, Chapter 10: Polymorphism. All supplied topics are covered (polymorphism and binding, upcasting and downcasting, the clone method, abstract classes, interfaces, the Comparable interface, inner classes), with the slides' remote-control, Animal, shape, Employee, driving-licence and Car/Engine examples. Additions: a late-binding stepper, a safe-downcast checker, an abstract-rule checker, a compareTo sort stepper, a copy-constructor versus clone comparison, error activities and an AI review. Corrections to the slides are marked in the sections where they occur: missing parentheses in <code>new BaseClass</code>; the undeclared <code>obj1</code> and missing semicolon; <code>doCopy</code> without a return; a nested class named like its outer class; the raw <code>compareTo(Object)</code>; “when a method implements” (a class implements); interfaces may now contain default, static and private methods; and three entries in the nested-class table.</li><li><a href="../week11/">Week 11 lecture: Inheritance &amp; Vibe Coding</a></li><li><a href="../week13/">Week 13 lecture</a> (when released)</li><li><a href="https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html">The Java Tutorials: polymorphism</a></li><li><a href="https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html">The Java Tutorials: abstract methods and classes</a></li><li><a href="https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html">The Java Tutorials: interfaces</a></li><li><a href="https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html">The Java Tutorials: nested classes</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Comparable.html">Java SE 27 API: Comparable</a></li><li><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Object.html#clone()">Java SE 27 API: Object.clone</a></li><li><a href="https://openjdk.org/jeps/394">JEP 394: Pattern Matching for instanceof</a></li></ul><p class="note">Prepared December 2026 for JDK 27. Examples use established language features with no preview flags and keep the conventional class/main structure. Browser models use JavaScript; run downloaded Java programs with the course JDK. Tutorial 9 and Lab 9 this week practise the Week 11 lecture, Inheritance.</p></section></main></div><div class="bottomnav"><button class="secondary" id="prev">← Previous</button><span id="pageCount"></span><button class="button" id="next">Next →</button></div><footer>Universiti Malaya · Ts. Dr. Mohamad Hazim Md Hanif · WIX1002 · Week 12 · JDK 27</footer><script>
+const lessons=[...document.querySelectorAll('.lesson')];let current=0,teach=false;
+const links=[...document.querySelectorAll('nav a')];
+function go(n){current=Math.max(0,Math.min(lessons.length-1,n));lessons.forEach((s,i)=>s.classList.toggle('current',i===current));links.forEach((a,i)=>a.classList.toggle('active',i===current));document.querySelector('#pageCount').textContent=`${current+1} / ${lessons.length}`;document.querySelector('#prev').disabled=current===0;document.querySelector('#next').disabled=current===lessons.length-1;if(teach){history.replaceState(null,'',`#s${current+1}`);window.scrollTo({top:0,behavior:'instant'});}document.querySelector('.progress').style.width=`${(current+1)/lessons.length*100}%`;}
+links.forEach((a,i)=>a.addEventListener('click',e=>{document.body.classList.remove('menu-open');if(teach){e.preventDefault();go(i)}}));
+document.querySelector('#teachButton').onclick=()=>{teach=!teach;document.body.classList.toggle('teach',teach);document.querySelector('#teachButton').textContent=teach?'Reading mode':'Teach mode';document.querySelector('#teachButton').setAttribute('aria-pressed',String(teach));go(current);if(!teach)lessons[current].scrollIntoView();};
+document.querySelector('#menuButton').onclick=()=>document.body.classList.toggle('menu-open');
+document.querySelector('#printButton').onclick=()=>{const ds=[...document.querySelectorAll('details')];const states=ds.map(d=>d.open);ds.forEach(d=>d.open=true);window.print();ds.forEach((d,i)=>d.open=states[i]);};
+document.querySelector('#prev').onclick=()=>go(current-1);document.querySelector('#next').onclick=()=>go(current+1);
+document.addEventListener('keydown',e=>{if(!teach||/INPUT|TEXTAREA|SELECT|SUMMARY/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(current+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(current-1)}if(e.key==='Escape'&&!document.fullscreenElement)document.querySelector('#teachButton').click();});
+const observer=new IntersectionObserver(entries=>{if(teach)return;const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);if(visible.length)go(lessons.indexOf(visible[0].target));},{rootMargin:'-85px 0px -40% 0px',threshold:[0,.1,.3]});lessons.forEach(s=>observer.observe(s));
+const initial=Number(location.hash.replace('#s',''))-1;go(Number.isFinite(initial)&&initial>=0?initial:0);
+const fullscreenButton=document.querySelector('#fullscreenButton');
+fullscreenButton.addEventListener('click',async()=>{try{document.querySelector('#screenStatus').textContent='';if(document.fullscreenElement){await document.exitFullscreen();}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();}else{throw new Error('unsupported');}}catch(error){document.querySelector('#screenStatus').textContent='Fullscreen is unavailable in this viewer. Open the HTML file in a browser tab, then try again.';}});
+document.addEventListener('fullscreenchange',()=>{const active=!!document.fullscreenElement;fullscreenButton.textContent=active?'Exit fullscreen':'Fullscreen';fullscreenButton.setAttribute('aria-pressed',String(active));});
+document.querySelectorAll('.download').forEach(b=>b.addEventListener('click',()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([b.previousElementSibling.textContent+'\n'],{type:'text/plain'}));a.href=u;a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}));
+document.querySelector('a.button[href="#s2"]').addEventListener('click',e=>{if(teach){e.preventDefault();go(1);}});
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function readInt(e){if(e.value.trim()==='')return null;const n=Number(e.value);return Number.isInteger(n)&&n>=-2147483648&&n<=2147483647?n:null;}
+function trace(target,rows){document.querySelector(target).replaceChildren(...rows.map(([text,state])=>{const d=el('div',text);if(state)d.className=state;return d;}));}
+function codeLines(target,lines,now){document.querySelector(target).replaceChildren(...lines.map((t,k)=>el('span',t===''?' ':t,'line'+(now.includes(k)?' now':''))));}
+function rowsOf(target,rows){document.querySelector(target).replaceChildren(...rows.map(r=>{const tr=document.createElement('tr');r.forEach(c=>{const td=document.createElement('td');if(c instanceof Node)td.appendChild(c);else td.textContent=c;tr.appendChild(td);});return tr;}));}
+const norm=s=>s.replace(/\r\n/g,'\n').trim().replace(/[ \t]+/g,' ').replace(/^"(.*)"$/s,'$1');
+function mcq(target,scoreTarget,items){const box=document.querySelector(target),right=new Set();function score(){document.querySelector(scoreTarget).textContent=`${right.size} / ${items.length} correct`;}items.forEach((it,k)=>{const d=el('div',undefined,'quizitem');if(it.q)d.appendChild(el('h3',`${k+1}. ${it.q}`));if(it.code){const pre=el('pre');pre.appendChild(el('code',it.code));if(!it.q)pre.setAttribute('aria-label',`Item ${k+1}`);d.appendChild(pre);}const ans=el('div',undefined,'answers'),fb=el('p','','feedback');fb.setAttribute('aria-live','polite');it.options.forEach((o,j)=>{const b=el('button',o);b.type='button';b.addEventListener('click',()=>{ans.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');const ok=j===it.answer;fb.className='feedback '+(ok?'correct':'incorrect');fb.textContent=ok?'Correct. '+it.why:'Not quite. '+it.hint;if(ok)right.add(k);else right.delete(k);score();});ans.appendChild(b);});d.append(ans,fb);box.appendChild(d);});score();}
+function makePlayer(p,getLines,build){let steps=[],k=0,timer=null,pending=-1,answered=new Set(),lines=[];const $=s=>document.getElementById(p+s);const predictOn=()=>$('Predict')&&$('Predict').checked;
+function render(){const st=steps[k];codeLines('#'+p+'Code',lines,[].concat(st.line));const fr=st.frames.slice().reverse();$('Stack').replaceChildren(...(fr.length?fr.map((f,i)=>{const d=el('div',undefined,'frame'+(i===0?' top':''));d.appendChild(el('b',f.name));if(f.vars&&f.vars.length){const v=el('div',undefined,'vars');f.vars.forEach(([n,val,c])=>{const s=el('span',undefined,c||'');s.appendChild(el('small',n));s.append(String(val));v.appendChild(s);});d.appendChild(v);}if(f.note)d.appendChild(el('small',f.note,'fnote'));return d;}):[el('p','(empty: the program has ended)','emptyrow')]));if($('Heap')){const h=st.heap||[];$('Heap').replaceChildren(...(h.length?h.map(o=>{const d=el('div',undefined,'hobj'+(o.gone?' gone':''));d.appendChild(el('b',`${o.id} · ${o.type}`+(o.gone?' · no references':'')));if(o.cells){const a=el('div',undefined,'arr small');o.cells.forEach((v,j)=>{const s=el('span',String(v),(o.hit||[]).includes(j)?'hit':'');s.appendChild(el('small',`[${j}]`));a.appendChild(s);});d.appendChild(a);}if(o.fields){const v=el('div',undefined,'vars');o.fields.forEach(([n,val,c])=>{const s=el('span',undefined,c||'');s.appendChild(el('small',n));s.append(String(val));v.appendChild(s);});d.appendChild(v);}if(o.text!==undefined)d.appendChild(el('div',o.text,'str'+(o.hitText?' hit':'')));return d;}):[el('p','(nothing on the heap yet)','emptyrow')]));}$('Out').textContent=st.out||'';$('Say').textContent=st.say;$('Count').textContent=`Step ${k+1} of ${steps.length}`;$('Back').disabled=k===0;$('Next').disabled=k>=steps.length-1||pending>=0;}
+function stop(){if(timer){clearInterval(timer);timer=null;}$('Play').textContent='Play';$('Play').setAttribute('aria-pressed','false');}
+function hideAsk(){pending=-1;if($('Ask'))$('Ask').hidden=true;}
+function next(){if(pending>=0||k>=steps.length-1){stop();return;}const nx=steps[k+1];if(nx.ask&&predictOn()&&!answered.has(k+1)){stop();pending=k+1;$('Q').textContent=nx.ask.q;$('Ans').value='';$('Feedback').textContent='';$('Feedback').className='feedback';$('Ask').hidden=false;$('Next').disabled=true;$('Ans').focus();return;}if($('Ask'))$('Ask').hidden=true;k++;render();if(k>=steps.length-1)stop();}
+function advanceAfterAsk(msg,ok){const f=$('Feedback');f.className='feedback '+(ok?'correct':'incorrect');f.textContent=msg;answered.add(pending);const target=pending;pending=-1;k=target;render();$('Ask').hidden=false;}
+function reset(){stop();hideAsk();answered=new Set();lines=getLines();steps=build();k=0;render();}
+$('Next').addEventListener('click',next);$('Back').addEventListener('click',()=>{stop();hideAsk();if(k>0){k--;render();}});$('Reset').addEventListener('click',reset);
+$('Play').addEventListener('click',()=>{if(timer){stop();return;}if(k>=steps.length-1)reset();$('Play').textContent='Pause';$('Play').setAttribute('aria-pressed','true');next();timer=setInterval(next,1300);});
+if($('Check')){const check=()=>{if(pending<0)return;const a=steps[pending].ask,raw=$('Ans').value;if(raw.trim()===''){$('Feedback').className='feedback incorrect';$('Feedback').textContent='Type your prediction first.';return;}if(norm(raw)===norm(a.a))advanceAfterAsk(`Correct: ${a.a}. ${a.why||''}`,true);else{$('Feedback').className='feedback incorrect';$('Feedback').textContent=`Not ${raw.trim()}. ${a.hint||'Trace the copies in each frame, then try again or choose Show me.'}`;}};$('Check').addEventListener('click',check);$('Ans').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check();}});$('Show').addEventListener('click',()=>{if(pending<0)return;const a=steps[pending].ask;advanceAfterAsk(`The answer is ${a.a}. ${a.why||''}`,false);});$('Predict').addEventListener('change',()=>{if(!predictOn()){hideAsk();render();}});}
+return {reset};}
+const q=s=>document.querySelector(s);
+function javaDouble(x){if(Number.isNaN(x))return 'NaN';if(!Number.isFinite(x))return x>0?'Infinity':'-Infinity';if(Object.is(x,-0))return '-0.0';const a=Math.abs(x);if(a!==0&&(a>=1e7||a<1e-3)){let [m,e]=x.toExponential().split('e');if(!m.includes('.'))m+='.0';return `${m}E${Number(e)}`;}return Number.isInteger(x)?x.toFixed(1):String(x);}
+function javaFixed(x,d){if(Number.isNaN(x))return 'NaN';if(!Number.isFinite(x))return x>0?'Infinity':'-Infinity';const neg=x<0||Object.is(x,-0);let [m,e]=Math.abs(x).toExponential().split('e');let digits=m.replace('.',''),point=Number(e)+1;if(point<=0){digits='0'.repeat(1-point)+digits;point=1;}const need=point+d;digits=digits.padEnd(need+1,'0');const arr=digits.slice(0,need).split('').map(Number);if(digits[need]>='5'){let i=arr.length-1;while(i>=0&&arr[i]===9){arr[i]=0;i--;}if(i<0){arr.unshift(1);point++;}else arr[i]++;}const s=arr.join(''),ip=s.slice(0,point).replace(/^0+(?=\d)/,''),fp=s.slice(point);return (neg?'-':'')+ip+(d>0?'.'+fp:'');}
+const padR=(s,w)=>s+' '.repeat(Math.max(0,w-s.length)),padL=(s,w)=>' '.repeat(Math.max(0,w-s.length))+s;
+const DP_LINES=["class Animal {", "    void makeSound() { System.out.println(\"Some sound...\"); }", "}", "class Dog extends Animal {", "    @Override void makeSound() { System.out.println(\"Woof!\"); }", "}", "class Cat extends Animal {", "    @Override void makeSound() { System.out.println(\"Meow!\"); }", "}", "class Cow extends Animal {", "    @Override void makeSound() { System.out.println(\"Moo!\"); }", "}", "", "public class DispatchLoop {", "    public static void main(String[] args) {", "        Animal[] zoo = { new Dog(), new Cat(), new Cow(), new Animal() };", "        for (Animal a : zoo) {", "            a.makeSound();", "        }", "    }", "}"];
+const SC_LINES=["class Student implements Comparable<Student> {", "    private String name;", "    private int mark;", "", "    public Student(String name, int mark) {", "        this.name = name;", "        this.mark = mark;", "    }", "", "    @Override", "    public int compareTo(Student other) {", "        return Integer.compare(mark, other.mark);", "    }", "", "    @Override", "    public String toString() { return name + \"(\" + mark + \")\"; }", "}", "", "public class SortByCompare {", "    static void sort(Student[] a) {", "        for (int pass = 1; pass < a.length; pass++) {", "            for (int i = 0; i < a.length - pass; i++) {", "                if (a[i].compareTo(a[i + 1]) > 0) {", "                    Student temp = a[i];", "                    a[i] = a[i + 1];", "                    a[i + 1] = temp;", "                }", "            }", "        }", "    }", "", "    public static void main(String[] args) {", "        Student[] list = { new Student(\"Aina\", 78), new Student(\"Ben\", 64),", "                           new Student(\"Chen\", 91), new Student(\"Dina\", 55) };", "        sort(list);", "        System.out.println(java.util.Arrays.toString(list));", "    }", "}"];
+// ---- s5 late-binding stepper
+makePlayer('dp',()=>DP_LINES,()=>{const zoo={id:'#5',type:'Animal[]',cells:['→ #1','→ #2','→ #3','→ #4']},objs=[{id:'#1',type:'Dog'},{id:'#2',type:'Cat'},{id:'#3',type:'Cow'},{id:'#4',type:'Animal'}];
+const H=hit=>[Object.assign({},zoo,{hit:hit<0?[]:[hit]})].concat(objs);
+const M=(i,a)=>({name:'main',vars:[['args','empty String[]'],['zoo','→ #5']].concat(i<0?[]:[['a',a]])});
+const kinds=[['Dog',4,'Woof!'],['Cat',7,'Meow!'],['Cow',10,'Moo!'],['Animal',1,'Some sound...']];
+const st=[{line:14,frames:[{name:'main',vars:[['args','empty String[]']]}],heap:[],say:'main starts.'},
+{line:15,frames:[M(-1)],heap:H(-1),say:'Four objects are created, and the array zoo holds a reference to each. Every element has the type Animal, whatever the object really is.'}];
+let out='';kinds.forEach(([cls,body,text],i)=>{const a=`→ #${i+1} (type Animal)`;
+st.push({line:16,frames:[M(i,a)],heap:H(i),out,say:`a now refers to zoo[${i}]. The variable's type is Animal; the object #${i+1} is ${/^[AEIOU]/.test(cls)?'an':'a'} ${cls}.`});
+st.push({line:17,frames:[M(i,a)],heap:H(i),out,say:'javac accepted a.makeSound() because Animal has makeSound(). Now, at run time, the JVM looks at the object\'s class to choose the body.'});
+out+=text+'\n';
+st.push({line:body,frames:[M(i,a),{name:cls+'.makeSound()',vars:[['this',`→ #${i+1}`]],note:cls==='Animal'?'Animal has no subclass version here: the base body runs':`${cls}'s override runs`}],heap:H(i),out,say:cls==='Animal'?'The object is a plain Animal, so Animal\'s own makeSound() runs.':`Late binding: the object is ${/^[AEIOU]/.test(cls)?'an':'a'} ${cls}, so ${cls}'s makeSound() runs, not Animal's.`,ask:{q:`zoo[${i}] is ${/^[AEIOU]/.test(cls)?'an':'a'} ${cls}. Which line does a.makeSound() print?`,a:text,why:`The object's class, ${cls}, decides.`,hint:'Look at the object in the heap, not the variable\'s type.'}});});
+st.push({line:19,frames:[],heap:H(-1),out,say:'main ends. One call in the source reached four different method bodies.'});return st;}).reset();
+
+// ---- s6 safe-downcast checker
+function dc(){const V=q('#dcVar').value,O=q('#dcObj').value,T=q('#dcTo').value,how=q('#dcHow').value,v=q('#dcVerdict');
+const body={plain:`${T} y = (${T}) x;\ny.makeSound();`,test:`if (x instanceof ${T}) {\n    ${T} y = (${T}) x;\n    y.makeSound();\n} else {\n    System.out.println("not a ${T}");\n}`,pattern:`if (x instanceof ${T} y) {\n    y.makeSound();\n} else {\n    System.out.println("not a ${T}");\n}`}[how];
+q('#dcCode').textContent=`${V} x = new ${O}();\n${body}`;
+const say={Dog:'Woof!',Cat:'Meow!'};const err=m=>{v.className='verdict err';v.textContent=m;};
+if(V==='Cat'&&O!=='Cat'){err(`Does not compile: error: incompatible types: ${O} cannot be converted to Cat. A Cat variable can only refer to a Cat (or a subclass of Cat).`);return;}
+if(V==='Cat'&&T==='Dog'){err(`Does not compile: error: incompatible types: Cat cannot be converted to Dog. Cat and Dog are siblings, so javac can prove that a Cat variable never refers to a Dog${how==='plain'?'':', and rejects even the instanceof test'}.`);return;}
+if(O===T){v.className='verdict ok';v.textContent=`Compiles and runs. The object is ${O==='Animal'?'an':'a'} ${O}, so ${how==='plain'?'the cast succeeds':'the test is true and y refers to it'}. Prints: ${say[T]}`+(V===T?` (The variable is already a ${T}, so the cast or test is redundant.)`:'');return;}
+if(how==='plain'){err(`Compiles, because ${V==='Object'?'an Object':'an Animal'} variable might refer to ${T==='Dog'?'a Dog':'a Cat'}. At run time: Exception in thread "main" java.lang.ClassCastException: class ${O} cannot be cast to class ${T} (${O} and ${T} are in unnamed module of loader 'app'). Test first.`);return;}
+v.className='verdict ok';v.textContent=`Compiles and runs safely. The object is ${O==='Animal'?'an':'a'} ${O}, not ${T==='Dog'?'a Dog':'a Cat'}, so the test is false and no cast happens. Prints: not a ${T}`;}
+['#dcVar','#dcObj','#dcTo','#dcHow'].forEach(s=>q(s).addEventListener('change',dc));dc();
+
+// ---- s9 abstract rule checker
+const AR=[{out:'error: Employee is abstract; cannot be instantiated',say:'An abstract class is incomplete, so new is not allowed. Create a concrete subclass object instead: Employee e = new HourlyEmployee(…);'},
+{out:'error: Hourly is not abstract and does not override abstract method getPay() in Employee',say:'A concrete subclass must define every inherited abstract method. Either write getPay() or declare Hourly abstract too.'},
+{out:'error: abstract methods cannot have a body',say:'An abstract method is only a heading ending in a semicolon. Remove the body, or remove abstract.'},
+{out:'error: illegal combination of modifiers: abstract and private',say:'A private method is invisible to subclasses, so no one could ever define it.'},
+{out:'error: illegal combination of modifiers: abstract and static',say:'Static methods are bound early by class name; an abstract method needs a subclass override found at run time.'},
+{out:'error: illegal combination of modifiers: abstract and final',say:'An abstract class exists to be extended; a final class can never be extended.'},
+{out:'(compiles)',say:'Abstract classes may have instance variables, constructors and complete methods. Subclass constructors call the constructor with super(…).',ok:true},
+{out:'(compiles)',say:'A class may be declared abstract even with no abstract methods. It simply cannot be instantiated.',ok:true},
+{out:'error: Blank is abstract; cannot be instantiated',say:'Declaring the class abstract is enough to forbid new, even if every method is complete.'},
+{out:'error: Drivable is abstract; cannot be instantiated',say:'An interface is like a completely abstract class: it can be a variable type (Drivable d = new Car(…);), never the target of new.'}];
+function arc(){const c=AR[Number(q('#arCase').value)];q('#arOut').textContent=c.out;q('#arSay').textContent=c.say;q('#arSay').classList.toggle('bad',!c.ok);}
+q('#arCase').addEventListener('change',arc);arc();
+
+// ---- s13 compareTo sort stepper
+makePlayer('sc',()=>SC_LINES,()=>{const L=t=>SC_LINES.findIndex(s=>s.includes(t));
+const lMain=L('public static void main'),lList=L('Student[] list ='),lCall=L('sort(list);'),lPrint=L('Arrays.toString'),lSort=L('static void sort'),lIf=L('a[i].compareTo'),lSwap=L('Student temp'),lCmp=L('Integer.compare'),lEnd=SC_LINES.length-1;
+let arr=[['Aina',78],['Ben',64],['Chen',91],['Dina',55]];const ids=['#1','#2','#3','#4'];let ref=[0,1,2,3];
+const cells=()=>ref.map(r=>`${arr[r][0]} ${arr[r][1]}`);
+const heap=hit=>[{id:'#5',type:'Student[]',cells:cells(),hit}];
+const M={name:'main',vars:[['args','empty String[]'],['list','→ #5']]};
+const S=(pass,i,extra)=>({name:'sort(a)',vars:[['a','→ #5'],['pass',pass],['i',i]].concat(extra||[])});
+const st=[{line:lMain,frames:[{name:'main',vars:[['args','empty String[]']]}],heap:[],say:'main starts.'},
+{line:[lList,lList+1],frames:[M],heap:heap([]),say:'Four Student objects are created; the array #5 holds references to them (shown here by name and mark).'},
+{line:lCall,frames:[M,S('–','–')],heap:heap([]),say:'sort(list) receives a copy of the reference, so it sorts the same array that main sees.'}];
+const n=4;for(let pass=1;pass<n;pass++){for(let i=0;i<n-pass;i++){const A=arr[ref[i]],B=arr[ref[i+1]],r=Math.sign(A[1]-B[1]);
+st.push({line:lCmp,frames:[M,S(pass,i),{name:`${A[0]}.compareTo(${B[0]})`,vars:[['this',A[0]+' '+A[1]],['other',B[0]+' '+B[1]]],note:`Integer.compare(${A[1]}, ${B[1]}) returns ${r}`}],heap:heap([i,i+1]),say:`sort only asks a[${i}].compareTo(a[${i+1}]). Inside, Integer.compare(${A[1]}, ${B[1]}) returns ${r}.`,ask:{q:`What does ${A[0]}(${A[1]}).compareTo(${B[0]}(${B[1]})) return: -1, 0 or 1?`,a:String(r),why:r>0?`${A[1]} > ${B[1]}, so ${A[0]} comes after ${B[0]}.`:`${A[1]} < ${B[1]}, so ${A[0]} already comes first.`,hint:'Negative if this comes first, positive if this comes after.'}});
+if(r>0){[ref[i],ref[i+1]]=[ref[i+1],ref[i]];st.push({line:[lSwap,lSwap+1,lSwap+2],frames:[M,S(pass,i,[['temp',A[0]]])],heap:heap([i,i+1]),say:`The result ${r} is greater than 0, so the two references swap: ${B[0]} moves to a[${i}] and ${A[0]} to a[${i+1}].`});}
+else st.push({line:lIf,frames:[M,S(pass,i)],heap:heap([i,i+1]),say:`The result ${r} is not greater than 0, so nothing moves.`});}}
+st.push({line:lPrint,frames:[M],heap:heap([]),out:'[Dina(55), Ben(64), Aina(78), Chen(91)]\n',say:'sort returns. The array now holds the students in order of mark, and Arrays.toString calls each toString().'});
+st.push({line:lEnd,frames:[],heap:heap([]),out:'[Dina(55), Ben(64), Aina(78), Chen(91)]\n',say:'main ends. The sort compared objects six times without ever reading a mark itself.'});return st;}).reset();
+
+// ---- quizzes
+mcq('#aiQuiz','#aiScore',[
+{q:'Circle, Triangle and Square all need a colour field, a getColour() method and their own area(). Which fits best?',options:['An abstract class Shape','An interface Shape','Three unrelated classes'],answer:0,why:'They share state (colour) and code (getColour); only area() differs. That is an abstract class with an abstract area().',hint:'Can an interface hold an instance variable?'},
+{q:'ElectricCar already extends Car. It must also report its battery level. Which fits best?',options:['A second superclass Battery','An interface Chargeable','Copy the method into Car'],answer:1,why:'A class extends only one class, but it may implement any number of interfaces.',hint:'How many classes can appear after extends?'},
+{q:'Student, Product and Shape are unrelated classes, but a library method must be able to sort each of them. Which fits best?',options:['Make them extend one abstract class','Each implements Comparable<T>','Give each a static sort method'],answer:1,why:'Comparable describes a capability shared by unrelated classes: “can be ordered”.',hint:'Is a Student a kind of Shape?'},
+{q:'Every employee must store a name, set by a constructor, and say how they are paid. Which fits best?',options:['An interface Payable','An abstract class Employee with abstract getPay()','A concrete Employee whose getPay() returns 0'],answer:1,why:'A constructor and an instance variable need a class; abstract getPay() forces each subclass to define its pay.',hint:'Which one has constructors?'}]);
+mcq('#ncQuiz','#ncScore',[
+{q:'Which nested class in Car.java uses the method parameter destination?',options:['Engine','Manufacturer','Gps'],answer:2,why:'A local class can use the effectively final local variables and parameters of the method that declares it.',hint:'Which class is declared inside navigate(String destination)?'},
+{q:'Manufacturer.info() reads carsBuilt. Could it also read model?',options:['Yes, all outer fields','No: a static nested class has no outer Car object, so only static members are reachable','Only if model is public'],answer:1,why:'model belongs to one Car object; a Manufacturer is not tied to any Car.',hint:'Is carsBuilt static? Is model?'},
+{q:'You need one object that implements Runnable, used once, right where it is created. Which kind fits?',options:['Anonymous class','Static nested class','A new public top-level class'],answer:0,why:'An anonymous class declares and creates a one-off implementation in a single expression.',hint:'“Use and forget.”'},
+{q:'Which line creates a static nested object from main?',code:'// A\nCar.Manufacturer m = new Car.Manufacturer("Perodua");\n// B\nCar.Engine e = new Car.Engine(1.5);\n// C\nRunnable r = new Car.Runnable();',options:['A','B','C'],answer:0,why:'A static nested class is created through the outer class name, with no outer object. Engine is a private inner class and needs a Car; Car has no member called Runnable.',hint:'Which one is declared static?'}]);
+mcq('#prQuiz','#prScore',[
+{q:'What is printed? (Parent and Child from section 4)',code:'Parent p = new Child();\nSystem.out.println(p.name() + " " + p.kind());',options:['Child.name Child.kind (static)','Child.name Parent.kind (static)','Parent.name Parent.kind (static)'],answer:1,why:'name() is late-bound (the object is a Child); kind() is static, bound early from the variable\'s type, Parent.',hint:'Which of the two methods is static?'},
+{q:'What is printed?',code:'System.out.println(new Child().callSecret());',options:['Child.secret','Parent.secret','It does not compile'],answer:1,why:'callSecret() is in Parent and calls Parent\'s private secret(). Child\'s secret() is a separate private method, not an override.',hint:'Can a private method be overridden?'},
+{q:'What is printed? (Sale and DiscountSale from section 7)',code:'Sale s = new DiscountSale("bag", 50.0, 10);\nSystem.out.println(s.clone().bill() + " " + new Sale(s).bill());',options:['45.0 45.0','45.0 50.0','50.0 50.0'],answer:1,why:'clone() is late-bound and makes a DiscountSale (10% off). new Sale(s) always makes a plain Sale.',hint:'Which copy keeps the object\'s real class?'},
+{q:'What is printed? (Animal, Dog and Cat from section 6)',code:'Animal a = new Cat();\nif (a instanceof Dog d) d.fetch(); else a.makeSound();',options:['The dog fetches the ball.','Meow!','A ClassCastException'],answer:1,why:'The pattern test is false, so no cast happens; makeSound() is late-bound to Cat\'s version.',hint:'Is a Cat a Dog?'},
+{q:'What is printed? (Student compares by mark with Integer.compare)',code:'Student x = new Student("Ali", 70), y = new Student("Bo", 85);\nSystem.out.println(x.compareTo(y) + " " + y.compareTo(x) + " " + x.compareTo(x));',options:['-1 1 0','1 -1 0','-15 15 0'],answer:0,why:'Integer.compare returns -1, 0 or 1: Ali (70) comes before Bo (85).',hint:'Negative means “this comes first”.'},
+{q:'What is printed?',code:'Animal r = new Animal() {\n    @Override\n    void makeSound() { System.out.println("Roar!"); }\n};\nr.makeSound();',options:['Some sound...','Roar!','It does not compile: Animal has no name here'],answer:1,why:'The anonymous class is an unnamed subclass of Animal that overrides makeSound(); late binding runs it.',hint:'An anonymous class can extend a class, not only implement an interface.'}]);
+mcq('#errQuiz','#errScore',[
+{q:'javac: Employee is abstract; cannot be instantiated. What is the fix?',code:'Employee e = new Employee("Chen");',options:['Create a concrete subclass object: new HourlyEmployee(…)','Add a constructor to Employee','Cast: (Employee) new Employee("Chen")'],answer:0,why:'An abstract class can be a variable type, but new needs a concrete class.',hint:'Can new create an abstract class?'},
+{q:'javac: Taxi is not abstract and does not override abstract method fare(int) in Vehicle. Why?',code:'class Taxi extends Vehicle {\n    public double fare(double km) { return 4.0 + 0.84 * km; }\n}',options:['fare must be static','fare(double) is an overload; the abstract fare(int) is still undefined','Taxi must implement Comparable'],answer:1,why:'The parameter type must match exactly. Write fare(int km) with @Override.',hint:'Compare the parameter types.'},
+{q:'javac: start() in Car cannot implement start() in Drivable; attempting to assign weaker access privileges; was public. Why?',code:'class Car implements Drivable {\n    void start() { … }\n}',options:['Interface methods are public, so the implementation must be public','start() must be abstract','Car must extend Drivable'],answer:0,why:'Abstract methods in an interface are automatically public; an implementation cannot reduce access.',hint:'What access do interface methods have?'},
+{q:'javac: Student is not abstract and does not override abstract method compareTo(Student) in Comparable (plus a name clash). Why?',code:'class Student implements Comparable<Student> {\n    public int compareTo(Object other) { … }\n}',options:['compareTo must return boolean','With Comparable<Student>, the method must be compareTo(Student other)','Comparable cannot be generic'],answer:1,why:'The generic interface fixes the parameter type. compareTo(Object) is the old raw form from the slides.',hint:'What is T in Comparable<T>?'},
+{q:'javac: cannot assign a value to static final variable MAX_SPEED. Why?',code:'Drivable.MAX_SPEED = 120;',options:['Interface fields are constants: public static final','MAX_SPEED must be accessed through an object','120 is too large for an int'],answer:0,why:'Every field in an interface is automatically public static final.',hint:'What modifiers does an interface field get?'},
+{q:'javac: non-static variable this cannot be referenced from a static context. Why?',code:'// inside Car\npublic static void main(String[] args) {\n    Engine e = new Engine(1.5);\n}',options:['Engine must be public','Engine is a regular inner class: it needs a Car object, and static main has none','Inner classes cannot have constructors'],answer:1,why:'Create it through a Car (myvi.new Engine(1.5)), or let Car create it, or make Engine static if it needs no Car.',hint:'Which object would the Engine belong to?'},
+{q:'javac: \'{\' expected. Why?',code:'class ElectricCar extends Car, Battery { }',options:['A class extends at most one class; make Battery an interface and use implements','Class names cannot contain capital letters','The braces are empty'],answer:0,why:'class ElectricCar extends Car implements Chargeable.',hint:'How many classes can follow extends?'},
+{q:'javac: incompatible types: Cat cannot be converted to Dog. Why?',code:'Cat c = new Cat();\nDog d = (Dog) c;',options:['Casts need instanceof to compile','Cat and Dog are siblings, so a Cat variable can never refer to a Dog','Dog has no constructor'],answer:1,why:'javac rejects casts that can never succeed. Casts between a class and its descendants compile and are checked at run time.',hint:'Is Dog a subclass of Cat?'}]);
+</script></body></html>
